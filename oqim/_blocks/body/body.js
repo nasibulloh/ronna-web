@@ -447,6 +447,9 @@
     deps.push(loadJS('portfolio/block.js', function () { return !!(window.RonnaBlocks && RonnaBlocks.portfolio); }));
     if (opts.process === 'path') { loadCSS('path/block.css'); deps.push(loadJS('path/block.js', function () { return !!(window.RonnaBlocks && RonnaBlocks.path); })); }
     if (kind !== 'grid') { loadCSS(kind + '/block.css'); deps.push(loadJS(kind + '/block.js', function () { return !!(window.RonnaBlocks && RonnaBlocks[kind]); })); }
+    // opts.koinot: extra star-dust scenes after the services, e.g. ['soha','portfolio','jarayon']
+    if (opts.koinot && kind !== 'koinot') { loadCSS('koinot/block.css'); deps.push(loadJS('koinot/block.js', function () { return !!(window.RonnaBlocks && RonnaBlocks.koinot); })); }
+    if (opts.koinot || kind === 'koinot') deps.push(catReady);
     deps[0].then(function () { paintPics(root); });
     Promise.all(deps).then(function () {
       var RB = window.RonnaBlocks || {};
@@ -457,6 +460,9 @@
           var host = document.createElement('div'); host.className = 'rb-slot__host'; slot.appendChild(host);   // some blocks replace their host element
           state.cat = RB[kind].mount(host, o); slot.classList.add('rb-slot--on'); slot.setAttribute('data-kind', kind);
         } catch (err) { console.warn('RonnaBody: category block failed', kind, err); }
+      }
+      if (opts.koinot && RB.koinot && slot) {
+        try { var kh = document.createElement('div'); kh.className = 'rb-slot__host rb-koi-host'; slot.appendChild(kh); state.koi = RB.koinot.mount(kh, { sahna: opts.koinot }); } catch (err) { console.warn('RonnaBody: koinot failed', err); }
       }
       var steps = root.querySelector('#jarayon .rb-steps');
       if (opts.process === 'path' && RB.path && steps) {
