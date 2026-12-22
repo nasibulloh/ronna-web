@@ -1,13 +1,13 @@
 """Turns the five reviewed static designs into five separate React apps (apps/<id>). Source: ../sites. Run again after a design changes."""
 import re, os, shutil, json
 R=os.path.dirname(os.path.abspath(__file__)); S=os.path.join(R,'..','sites')
-D={'signal':('signal-v2','Signal'),'galaktika':('galaxy-v3/live','Galaktika'),'galaktika-a':('galaxy-v3/variants/a','Galaktika A'),'galaktika-b':('galaxy-v3/variants/b','Galaktika B'),'oqim':('oqim-v3','Oqim'),'batafsil':('batafsil','Batafsil')}
+D={'signal':('signal-v2','Signal'),'galaktika':('galaxy-v3/live','Galaktika'),'galaktika-a':('galaxy-v3/variants/a','Galaktika A'),'galaktika-b':('galaxy-v3/variants/b','Galaktika B'),'oqim':('oqim-v3','Oqim'),'oqim-2':('oqim-v3','Oqim 2'),'batafsil':('batafsil','Batafsil')}
 A=os.path.join(R,'apps')
 def cp(a,b):
     os.makedirs(os.path.dirname(b),exist_ok=True); shutil.copy2(a,b)
 def shared(P):
     # shared blocks: only live files (no backups, no unused picture sets)
-    for d in ('body','shared','catalog','scenes','deck','ring','path','portfolio','search'):
+    for d in ('body','shared','catalog','scenes','deck','ring','path','portfolio','search','almashuv'):
         for f in os.listdir(f'{S}/_blocks/{d}'):
             if re.fullmatch(r'[\w-]+\.(js|css)',f) and not f.startswith('_'): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
     cp(f'{S}/_blocks/pics/pics.js',f'{P}/_blocks/pics/pics.js')
@@ -22,6 +22,7 @@ def page(app,name,src,title):
     P=f'{A}/{app}/public'; sub=name=='batafsil'; up='../' if sub else './'
     h=open(f'{S}/{src}/index.html').read(); out=f'{A}/{app}/src/{name if sub else "page"}'; os.makedirs(out,exist_ok=True)
     h=re.sub(r'(\.\./)+(_blocks|_ds)/',up+r'\2/',h).replace('../../live/app-icon.svg','app-icon.svg').replace('../signal-v2/app-icon.svg','../app-icon.svg').replace('../signal-v2/','../')
+    if name=='oqim-2': assert h.count("categories: 'ring'")==1; h=h.replace("categories: 'ring'","categories: 'almashuv'")   # same opening, the jacket-style service change
     head=re.search(r'<head>(.*?)</head>',h,re.S).group(1); body=re.search(r'<body([^>]*)>(.*)</body>',h,re.S); battr,body=body.group(1),body.group(2); hattr=re.search(r'<html([^>]*)>',h).group(1)
     css='\n'.join(re.findall(r'<style[^>]*>(.*?)</style>',head,re.S)); steps=[]; mod=None
     def take(m):

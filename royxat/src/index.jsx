@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { start } from './start.jsx';
 
 const DESIGNS = [
-  { id: 'oqim', name: 'Oqim', text: "Sariq nur oqimi. Ish qanday yurishini so'zlar nurning o'zida ko'rsatadi." },
+  { id: 'oqim', name: 'Oqim', text: "Sariq nur oqimi. Mijozning muammolari nurga kiradi, oxirida yechilgan holda chiqadi." },
+  { id: 'oqim-2', name: 'Oqim 2', text: "Kirish sahnasi Oqim bilan bir xil. Xizmatlar burchakdan uchib kelib almashadi, xona rangi o'zgaradi." },
   { id: 'signal', name: 'Signal', text: "Tarqoq yorug'lik iplari yig'ilib, R belgisiga aylanadi." },
   { id: 'galaktika', name: 'Galaktika', text: "Galaktika, qora tuynuk va zarrachalardan yig'ilgan Ronna." },
   { id: 'galaktika-a', name: 'Galaktika A', text: 'Qora tuynukdan boshlanadi, shakllar almashib boradi.' },

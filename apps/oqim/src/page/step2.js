@@ -569,14 +569,17 @@
   /* ================= free layout: words that ride the stream ================= */
   const flw = document.getElementById('flw'), flS = flw.querySelector('svg');
   // scene, words; t = place on the stream (0..1), z = size in vw, dx/dy = offset from it (fractions of the screen)
+  // every word has a job: scene 1 says what we build, scene 2 names the client's own problems, scene 4 shows the same four solved
+  const IC = { phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>', web: '<rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19"/>', auto: '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5"/>', ai: '<rect x="4" y="7.5" width="16" height="12" rx="4"/><path d="M12 3.5v4M9 12.5v2M15 12.5v2"/>',
+    doc: '<path d="M6 3h8l4 4v14H6Z"/><path d="M9 12h6M9 16h6"/>', bag: '<path d="M5 8h14l1 13H4Z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/>', chat: '<path d="M4 5h16v11H11l-5 4v-4H4Z"/>', box: '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>', ok: '<circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.3 3 3 6-6.4"/>' };
   const FW = [
-    { s: 0, w: 'Ariza keladi', t: .335, z: 2.5, dx: .045 }, { s: 0, w: 'Tizim tekshiradi', t: .505, z: 2.5, dx: .05 }, { s: 0, w: 'Javob ketadi', t: .675, z: 2.5, dx: .045 },
-    { s: 1, w: "Qo'ng'iroq", t: .49, z: 3.9, dx: .05, dy: .165 }, { s: 1, w: 'Telegram', t: .62, z: 3.0, dx: .13, dy: .02 }, { s: 1, w: 'Daftar', t: .36, z: 2.8, dx: -.02, dy: .13 }, { s: 1, w: 'Excel', t: .72, z: 2.3, dx: .10, dy: -.05 }, { s: 1, w: 'Ombor', t: .43, z: 2.1, dx: -.10, dy: -.20 },
-    { s: 3, w: 'Muammo', t: .735, z: 1.8, dx: -.035 }, { s: 3, w: 'Yechim', t: .64, z: 2.2, dx: -.045 }, { s: 3, w: 'Namuna', t: .53, z: 2.7, dx: -.055 }, { s: 3, w: 'Tizim', t: .42, z: 3.2, dx: -.06 }, { s: 3, w: 'Yordam', t: .315, z: 3.8, dx: -.06 }
+    { s: 0, w: 'Mobil ilova', ic: 'phone', t: .30, z: 2.3, dx: .045 }, { s: 0, w: 'Sayt', ic: 'web', t: .43, z: 2.3, dx: .05 }, { s: 0, w: 'Avtomatlashtirish', ic: 'auto', t: .565, z: 2.3, dx: .05 }, { s: 0, w: "Sun'iy intellekt", ic: 'ai', t: .70, z: 2.3, dx: .045 },
+    { s: 1, w: 'Mijoz javob kutib qoladi', ic: 'chat', t: .50, z: 2.25, dx: .035, dy: .175 }, { s: 1, w: "Buyurtma yo'qoladi", ic: 'bag', t: .42, z: 2.0, dx: -.155, dy: -.175 }, { s: 1, w: "Hisobot qo'lda yig'iladi", ic: 'doc', t: .33, z: 2.0, dx: -.05, dy: .15 }, { s: 1, w: 'Ombor hisobi chalkash', ic: 'box', t: .72, z: 1.8, dx: .10, dy: -.03 },
+    { s: 3, w: "Hisobot o'zi tayyor bo'ladi", ic: 'ok', t: .665, z: 1.95, dx: -.05 }, { s: 3, w: 'Buyurtma nazoratda', ic: 'ok', t: .55, z: 2.2, dx: -.06 }, { s: 3, w: 'Mijoz darrov javob oladi', ic: 'ok', t: .44, z: 2.4, dx: -.065 }, { s: 3, w: 'Ombor hisobi aniq', ic: 'ok', t: .33, z: 2.6, dx: -.06 }
   ];
-  if (FREE) FW.forEach((f, i) => { f.i = i; f.el = document.createElement('span'); f.el.className = 'fw'; f.el.textContent = f.w; f.d = document.createElement('i'); f.d.className = 'fd'; flw.append(f.el, f.d); if (f.s === 1) { f.p = document.createElementNS(NSV, 'path'); flS.append(f.p); } });
+  if (FREE) FW.forEach((f, i) => { f.i = i; f.el = document.createElement('span'); f.el.className = 'fw'; f.el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[f.ic]}</svg>${f.w}`; f.d = document.createElement('i'); f.d.className = 'fd'; flw.append(f.el, f.d); if (f.s === 1) { f.p = document.createElementNS(NSV, 'path'); flS.append(f.p); } });
   const beads = FREE ? [0, 1, 2].map(() => { const b = document.createElement('i'); b.className = 'fd'; flw.append(b); return b; }) : [];
-  function fsize() { if (FREE) FW.forEach(f => { f.el.style.fontSize = Math.max(MOBILE ? 18 : 22, f.z * (MOBILE ? 2.1 : 1) * W / 100).toFixed(1) + 'px'; f.bw = f.el.offsetWidth; f.bh = f.el.offsetHeight; }); }
+  function fsize() { if (FREE) FW.forEach(f => { f.el.style.fontSize = Math.max(MOBILE ? 15 : 20, f.z * (MOBILE ? 1.9 : 1) * W / 100).toFixed(1) + 'px'; f.bw = f.el.offsetWidth; f.bh = f.el.offsetHeight; }); }
   fsize(); addEventListener('resize', () => setTimeout(fsize, 0)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fsize);
   function flow(s, it, dt) {
     const O = [textOf(0, s) * eo((it - 1700) / 700), textOf(1, s), 0, textOf(3, s) * (s > NST - .25 ? 1 - cl((s - NST + .25) / .3) : 1)];
@@ -585,8 +588,8 @@
       const o = O[f.s]; if (o <= .001) { if (f.o !== 0) { f.o = 0; f.el.style.opacity = f.d.style.opacity = 0; if (f.p) f.p.style.opacity = 0; } continue; }
       f.o = o; const q = crJS(f.t), fl = s - f.s, k = f.i % 6; let wake = 1, dx = f.dx * W, dy = (f.dy || 0) * H;
       if (MOBILE) { dx *= f.s === 1 ? .9 : .8; dy *= .55; }
-      if (f.s === 0) wake = .42 + .58 * Math.exp(-Math.pow(((ride * 1.3 - .1 - f.t + 1.5) % 1 - .5) / .13, 2)); 
-      if (f.s === 3) wake = cl((fl + .10 - (f.i - 8) * .075) / .08);
+      if (f.s === 0) wake = .64 + .36 * Math.exp(-Math.pow(((ride * 1.3 - .1 - f.t + 1.5) % 1 - .5) / .13, 2)); 
+      if (f.s === 3) wake = cl((fl + .10 - (f.i - 7) * .085) / .08);
       if (f.s === 1) { dx += Math.sin(time * .5 + f.i * 1.7) * W * .006; dy += Math.cos(time * .43 + f.i * 2.1) * H * .010; }
       let x = q[0] + dx, y = q[1] + dy, left = f.s === 3; if (!left && x + f.bw > W - 14) { if (f.s === 1) x = W - 14 - f.bw; else { x = q[0] - Math.abs(dx); left = true; } } if (left) x -= f.bw; x = Math.max(14, x);
       const a = cl(o * 1.6 - k * .1) * (f.s === 3 ? .12 + .88 * wake : wake), rise = (1 - o) * 40;

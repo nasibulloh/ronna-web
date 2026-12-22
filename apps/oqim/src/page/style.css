@@ -291,6 +291,7 @@ body.oq{margin:0;background:#050505;color:var(--ink);font-family:var(--font-sans
 [data-karta="erkin"] .pnl{display:none}
 .flw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.flw path{fill:none;stroke:url(#flg);stroke-width:1.6}
 .fw{position:absolute;left:0;top:0;white-space:nowrap;font-weight:800;letter-spacing:-.04em;line-height:1;color:#FFF6E6;will-change:transform,opacity;opacity:0;text-shadow:0 0 34px rgba(5,5,5,.95),0 0 10px rgba(5,5,5,.8)}
+.fw svg{position:static;display:inline-block;width:1.15em;height:1.15em;margin-right:.42em;vertical-align:-.24em;fill:none;stroke:#FFC36B;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .fd{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#FFF3D6;will-change:transform,opacity;opacity:0;box-shadow:0 0 14px 4px rgba(255,190,90,.95),0 0 60px 16px rgba(255,150,40,.5)}
 [data-karta="erkin"] .card{inset:0;left:0;right:0;top:0;bottom:0;border-radius:0;box-shadow:none;padding:0 6vw;background:radial-gradient(circle at var(--cx,50%) var(--cy,50%),#fff 0,#FFFBF2 26%,#FFE9C2 52%,#FFC36B 82%,#F39A2B 112%)}
 [data-karta="erkin"] .cbrand{display:none}[data-karta="erkin"] .card h2,[data-karta="erkin"] .card p{color:#0B0B0C}[data-karta="erkin"] .card h2{font-size:clamp(56px,8.4vw,148px);max-width:none}[data-karta="erkin"] .card h2 em{color:#E10014;font-weight:800}[data-karta="erkin"] .card p{font-size:clamp(20px,1.9vw,30px);max-width:34ch}

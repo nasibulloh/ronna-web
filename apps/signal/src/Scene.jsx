@@ -30,6 +30,7 @@ export default function Scene({ markup, steps }) {
     if (started.current) return; started.current = true;
     (async () => {
       if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
+      if (window.RonnaTheme) window.RonnaTheme.refresh();   // theme.js ran before React: give its button an icon now
       const flush = lateEvents();
       try { for (const s of steps) await (s.load ? s.load() : addScript(s)); } finally { flush(); }
     })().catch(e => console.error(e));
