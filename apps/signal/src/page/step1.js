@@ -114,12 +114,15 @@
     const [px, py] = pan(f / (N - 1));
     const X = fit.x + px * cv.width, Y = fit.y + py * cv.height, W = fit.w, H = fit.h;
     // the picture moves aside for the words: what it uncovers is filled with its own mirrored edge, so the stream never ends in a cut
-    const put = im => { ctx.drawImage(im, X, Y, W, H);
+    const tall = cv.height > cv.width;   // phones: the edge melts into black as before
+    const put = im => { ctx.drawImage(im, X, Y, W, H); if (tall) return;
       const L = X > 0.5, Rr = X + W < cv.width - 0.5, T = Y > 0.5, B = Y + H < cv.height - 0.5;
       const flip = (sx, sy) => { ctx.save(); ctx.translate(sx < 0 ? 2 * X : sx > 0 ? 2 * (X + W) : 0, sy < 0 ? 2 * Y : sy > 0 ? 2 * (Y + H) : 0); ctx.scale(sx ? -1 : 1, sy ? -1 : 1); ctx.drawImage(im, X, Y, W, H); ctx.restore(); };
       if (L) flip(-1, 0); if (Rr) flip(1, 0); if (T) flip(0, -1); if (B) flip(0, 1); if (L && B) flip(-1, 1); if (Rr && B) flip(1, 1); if (L && T) flip(-1, -1); if (Rr && T) flip(1, -1); };
     ctx.globalAlpha = 1; put(bmps.get(a));
     if (b >= 0 && t > 0.003) { ctx.globalAlpha = t; put(bmps.get(b)); ctx.globalAlpha = 1; }
+    if (tall) { const fe = (y0, y1) => { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, BG); g.addColorStop(1, BGA); ctx.fillStyle = g; ctx.fillRect(0, Math.min(y0, y1), cv.width, H * 0.16 + 1); };
+      if (Y > 0.5) fe(Y - 1, Y + H * 0.16); if (Y + H < cv.height - 0.5) fe(Y + H + 1, Y + H - H * 0.16); }
     shown = f; dirty = false;
   }
 
@@ -177,7 +180,7 @@
     /* the finished R stays on screen (owner, 2026-12-23) */
   }
   /* the picture makes room for each stage's text: a gentle pan, eased between stages (fractions of the viewport) */
-  const PAN_D = [[0, 0, -0.12], [0.27, 0, -0.12], [0.33, 0, -0.15], [0.56, 0, -0.15], [0.63, -0.075, 0], [0.78, -0.075, 0], [0.84, 0.14, 0], [1, 0.14, 0]];
+  const PAN_D = [[0, 0, -0.12], [0.27, 0, -0.12], [0.33, 0, -0.15], [0.56, 0, -0.15], [0.63, -0.11, 0], [0.78, -0.11, 0.03], [0.84, 0.14, 0.05], [1, 0.14, 0.085]];
   const PAN_M = [[0, 0, -0.03], [0.27, 0, -0.03], [0.33, 0, -0.05], [0.56, 0, -0.05], [0.63, 0, 0], [1, 0, 0]];
   function pan(p) {
     const K = innerWidth > innerHeight ? PAN_D : PAN_M;
