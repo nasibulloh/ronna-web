@@ -1,0 +1,29 @@
+/* opening text from _blocks/shared/copy.js (same words on every design); Signal only decides line breaks and accents */
+(function () {
+  var C = window.RonnaCopy; if (!C) return;
+  var E = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var AR = ' <span class="rn-ar">→</span>';
+  // two lines, broken near the middle; the second line carries Signal's accent
+  function lines(h, acc) {
+    var w = String(h).split(' '); if (w.length < 2) return '<span class="ln">' + E(h) + '</span>';
+    var best = 1, half = h.length / 2;
+    for (var i = 2; i < w.length; i++) if (Math.abs(w.slice(0, i).join(' ').length - half) < Math.abs(w.slice(0, best).join(' ').length - half)) best = i;
+    var a = w.slice(0, best).join(' '), b = w.slice(best).join(' ');
+    return '<span class="ln">' + E(a) + '</span><span class="ln' + (acc === 'dim' ? ' dim' : '') + '">' + (acc === 'em' ? '<em>' + E(b) + '</em>' : E(b)) + '</span>';
+  }
+  var ACC = ['em', 'dim', 'dim', ''];
+  var btns = '<a class="rn-btn rn-btn--primary rn-btn--lg" href="' + C.cta.main[1] + '">' + E(C.cta.main[0]) + AR + '</a>' +
+    '<a class="rn-btn rn-btn--outline rn-btn--lg" href="' + C.cta.second[1] + '">' + E(C.cta.second[0]) + '</a>';
+  document.querySelectorAll('#story [data-copy]').forEach(function (st) {
+    var c = C.hero[+st.dataset.copy]; if (!c) { st.remove(); return; }
+    st.querySelector('h1,h2').innerHTML = lines(c.h, ACC[+st.dataset.copy]);
+    st.querySelector('.sub').textContent = c.s;
+    var cta = st.querySelector('[data-copy-cta]'); if (cta) cta.innerHTML = btns;
+  });
+  document.title = C.title;
+  var md = document.querySelector('meta[name="description"]'); if (md) md.content = C.description;
+  document.getElementById('story').setAttribute('aria-label', C.title);
+  var links = document.querySelector('#nav .rn-nav__links');
+  if (links) links.innerHTML = C.nav.map(function (n) { return '<a href="' + n[1] + '">' + E(n[0]) + '</a>'; }).join('');
+  var nb = document.querySelector('#nav .ntools .rn-btn'); if (nb) { nb.href = C.cta.main[1]; nb.innerHTML = E(C.cta.main[0]) + AR; }
+})();

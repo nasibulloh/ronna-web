@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="dark">
+<html lang="uz" data-theme="dark" data-shakl="oqim">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,13 +31,6 @@ window.__rbRetry = function (el) {
 };
 </script>
 <script vite-ignore src="./_blocks/shared/theme.js"></script>
-<script>
-/* preload the first frame from the same set the player will use (same rule as wantSet(): size tier + theme) */
-(function () { var d = Math.min(devicePixelRatio || 1, 2), l = document.createElement('link');
-  var lt = '';
-  l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.fetchPriority = 'high';
-  l.href = (innerWidth * d > 1500 ? 'frames' : 'frames-1280') + lt + '/f_000.webp'; document.head.appendChild(l); })();
-</script>
 <script vite-ignore src="./_blocks/shared/copy.js"></script>
 </head>
 <body class="rn">
