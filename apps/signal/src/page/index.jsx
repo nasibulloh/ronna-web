@@ -9,8 +9,7 @@ const steps = [
   { code: s0 },
   { code: s1 },
   { src: './_ds/bundle.js' },
-  { src: './_blocks/body/body.js' },
-  { load: () => import('./engine.js') }
+  { src: './_blocks/body/body.js' }
 ];
 
 export default function Signal() {
