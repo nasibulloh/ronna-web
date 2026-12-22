@@ -577,21 +577,41 @@
     { s: 1, w: 'Mijoz javob kutib qoladi', ic: 'chat', t: .50, z: 2.25, dx: .035, dy: .175 }, { s: 1, w: "Buyurtma yo'qoladi", ic: 'bag', t: .42, z: 2.0, dx: -.155, dy: -.175 }, { s: 1, w: "Hisobot qo'lda yig'iladi", ic: 'doc', t: .33, z: 2.0, dx: -.05, dy: .15 }, { s: 1, w: 'Ombor hisobi chalkash', ic: 'box', t: .72, z: 1.8, dx: .10, dy: -.03 },
     { s: 3, w: "Hisobot o'zi tayyor bo'ladi", ic: 'ok', t: .665, z: 1.95, dx: -.05 }, { s: 3, w: 'Buyurtma nazoratda', ic: 'ok', t: .55, z: 2.2, dx: -.06 }, { s: 3, w: 'Mijoz darrov javob oladi', ic: 'ok', t: .44, z: 2.4, dx: -.065 }, { s: 3, w: 'Ombor hisobi aniq', ic: 'ok', t: .33, z: 2.6, dx: -.06 }
   ];
-  if (FREE) FW.forEach((f, i) => { f.i = i; f.el = document.createElement('span'); f.el.className = 'fw'; f.el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[f.ic]}</svg>${f.w}`; f.d = document.createElement('i'); f.d.className = 'fd'; flw.append(f.el, f.d); if (f.s === 1) { f.p = document.createElementNS(NSV, 'path'); flS.append(f.p); } });
+  if (FREE) FW.forEach((f, i) => { f.i = i; f.el = document.createElement('span'); f.el.className = 'fw'; f.el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[f.ic].replace(/<(path|rect|circle) /g, '<$1 pathLength="1" ')}</svg><span class="tx">${f.w}</span><i class="cr"></i><span class="rs"></span>`; f.tx = f.el.querySelector('.tx'); f.rs = f.el.querySelector('.rs'); f.n = -1; f.ln = document.createElementNS(NSV, 'path'); flS.append(f.ln); f.d = document.createElement('i'); f.d.className = 'fd'; flw.append(f.el, f.d); if (f.s === 1) { f.p = document.createElementNS(NSV, 'path'); flS.append(f.p); } });
+  // how the words arrive (review switch, bottom left): 1 they float in, 2 the dot lights and the words are written, 3 a small block opens from the dot
+  let YZ = +root0.dataset.yozuv || 2; const yzBox = document.getElementById('yz');
+  const letters = (f, n) => { if (f.n === n) return; f.n = n; f.tx.textContent = f.w.slice(0, n); f.rs.textContent = f.w.slice(n); f.el.classList.toggle('wr', n > 0 && n < f.w.length); };
+  function setYZ(v) { YZ = v; root0.dataset.yozuv = v; if (yzBox) yzBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.value === v)); FW.forEach(f => { f.t0 = null; f.el.classList.remove('wr'); letters(f, f.w.length); f.el.style.setProperty('--ic', 0); f.ln.style.opacity = 0; }); fsize(); }
+  if (yzBox && FREE) { yzBox.hidden = false; yzBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setYZ(+b.value); }); setTimeout(() => setYZ(YZ), 0); }
   const beads = FREE ? [0, 1, 2].map(() => { const b = document.createElement('i'); b.className = 'fd'; flw.append(b); return b; }) : [];
-  function fsize() { if (FREE) FW.forEach(f => { f.el.style.fontSize = Math.max(MOBILE ? 15 : 20, f.z * (MOBILE ? 1.9 : 1) * W / 100).toFixed(1) + 'px'; f.bw = f.el.offsetWidth; f.bh = f.el.offsetHeight; }); }
-  fsize(); addEventListener('resize', () => setTimeout(fsize, 0)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fsize);
+  function fsize() { if (FREE) FW.forEach(f => { f.el.style.fontSize = Math.max(MOBILE ? 15 : 20, f.z * (YZ === 3 ? .74 : 1) * (MOBILE ? 1.9 : 1) * W / 100).toFixed(1) + 'px'; f.bw = f.el.offsetWidth; f.bh = f.el.offsetHeight; }); }
+  addEventListener('resize', () => setTimeout(fsize, 0)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fsize);
+  fsize();
+  const back = x => { const c = 1.25; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }, return0 = f => { if (YZ === 2) letters(f, 0); };
   function flow(s, it, dt) {
+    if (yzBox) tog(yzBox, 'gone', s > NST - .3);
     const O = [textOf(0, s) * eo((it - 1700) / 700), textOf(1, s), 0, textOf(3, s) * (s > NST - .25 ? 1 - cl((s - NST + .25) / .3) : 1)];
     const ride = (time * .16) % 1;                       // one bright bead travels down the stream; words wake as it passes
     for (const f of FW) {
-      const o = O[f.s]; if (o <= .001) { if (f.o !== 0) { f.o = 0; f.el.style.opacity = f.d.style.opacity = 0; if (f.p) f.p.style.opacity = 0; } continue; }
+      const o = O[f.s]; if (o <= .001) { if (f.o !== 0) { f.o = 0; f.t0 = null; f.ln.style.opacity = 0; f.el.style.opacity = f.d.style.opacity = 0; if (f.p) f.p.style.opacity = 0; } continue; }
       f.o = o; const q = crJS(f.t), fl = s - f.s, k = f.i % 6; let wake = 1, dx = f.dx * W, dy = (f.dy || 0) * H;
       if (MOBILE) { dx *= f.s === 1 ? .9 : .8; dy *= .55; }
       if (f.s === 0) wake = .64 + .36 * Math.exp(-Math.pow(((ride * 1.3 - .1 - f.t + 1.5) % 1 - .5) / .13, 2)); 
       if (f.s === 3) wake = cl((fl + .10 - (f.i - 7) * .085) / .08);
       if (f.s === 1) { dx += Math.sin(time * .5 + f.i * 1.7) * W * .006; dy += Math.cos(time * .43 + f.i * 2.1) * H * .010; }
       let x = q[0] + dx, y = q[1] + dy, left = f.s === 3; if (!left && x + f.bw > W - 14) { if (f.s === 1) x = W - 14 - f.bw; else { x = q[0] - Math.abs(dx); left = true; } } if (left) x -= f.bw; x = Math.max(14, x);
+      if (YZ > 1) {   // one after another, on their own clock
+        const first = f.s === 0 ? 0 : f.s === 1 ? 4 : 8, nth = f.i - first, gap = YZ === 2 ? .62 : .32;
+        if (f.t0 == null) { if (o < .45) { f.el.style.opacity = f.d.style.opacity = f.ln.style.opacity = 0; if (f.p) f.p.style.opacity = 0; return0(f); continue; } f.t0 = time + .15 + nth * gap; }
+        const u = time - f.t0, dot = cl(u / .3), line = eo(cl((u - .12) / .4)), ex = left ? x + f.bw + 10 : x - 10, ey = y;
+        const X0 = q[0], Y0 = q[1], X1 = X0 + (ex - X0) * line, mid = (X0 + ex) / 2;
+        if (f.s === 1) { f.p.style.opacity = 0; f.ln.setAttribute('d', `M${X0.toFixed(1)} ${Y0.toFixed(1)}C${mid.toFixed(1)} ${Y0.toFixed(1)} ${mid.toFixed(1)} ${ey.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`); f.ln.setAttribute('pathLength', 1); f.ln.style.strokeDasharray = 1; f.ln.style.strokeDashoffset = 1 - line; f.g = [ex, ey, mid, X0, Y0]; }
+        else { f.ln.style.strokeDasharray = 'none'; f.ln.setAttribute('d', `M${X0.toFixed(1)} ${Y0.toFixed(1)}L${X1.toFixed(1)} ${(Y0 + (ey - Y0) * line).toFixed(1)}`); }
+        f.ln.style.opacity = (o * .85 * dot).toFixed(3); f.d.style.opacity = (o * dot).toFixed(3); f.d.style.transform = `translate3d(${X0.toFixed(1)}px,${Y0.toFixed(1)}px,0) scale(${(.7 * back(dot)).toFixed(3)})`;
+        if (YZ === 2) { const w = cl((u - .38) / (.30 + f.w.length * .042)); f.el.style.setProperty('--ic', (1 - eo(cl((u - .32) / .6))).toFixed(3)); letters(f, Math.round(w * f.w.length)); f.el.style.opacity = u > .3 ? o.toFixed(3) : 0; f.el.style.transform = `translate3d(${x.toFixed(1)}px,${(y - f.bh / 2).toFixed(1)}px,0)`; }
+        else { const b = cl((u - .3) / .5), e = eo(b); f.el.style.opacity = (o * cl(b * 2.2)).toFixed(3); f.el.style.transformOrigin = left ? '100% 50%' : '0 50%'; f.el.style.transform = `translate3d(${x.toFixed(1)}px,${(y - f.bh / 2).toFixed(1)}px,0) scale(${(.35 + .65 * back(b)).toFixed(3)},${(.6 + .4 * e).toFixed(3)})`; }
+        continue;
+      }
       const a = cl(o * 1.6 - k * .1) * (f.s === 3 ? .12 + .88 * wake : wake), rise = (1 - o) * 40;
       f.el.style.opacity = a.toFixed(3); f.el.style.transform = `translate3d(${x.toFixed(1)}px,${(y - f.bh / 2 + rise).toFixed(1)}px,0)`;
       f.d.style.opacity = (o * (f.s === 1 ? .0 : .25 + .75 * wake)).toFixed(3); f.d.style.transform = `translate3d(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px,0) scale(${(.45 + .55 * wake).toFixed(3)})`;
