@@ -1,0 +1,84 @@
+"""Turns the five reviewed static designs into five separate React apps (apps/<id>). Source: ../sites. Run again after a design changes."""
+import re, os, shutil, json
+R=os.path.dirname(os.path.abspath(__file__)); S=os.path.join(R,'..','sites')
+D={'signal':('signal-v2','Signal'),'galaktika':('galaxy-v3/live','Galaktika'),'galaktika-a':('galaxy-v3/variants/a','Galaktika A'),'galaktika-b':('galaxy-v3/variants/b','Galaktika B'),'oqim':('oqim-v3','Oqim'),'batafsil':('batafsil','Batafsil')}
+A=os.path.join(R,'apps')
+def cp(a,b):
+    os.makedirs(os.path.dirname(b),exist_ok=True); shutil.copy2(a,b)
+def shared(P):
+    # shared blocks: only live files (no backups, no unused picture sets)
+    for d in ('body','shared','catalog','scenes','deck','ring','path','portfolio','search'):
+        for f in os.listdir(f'{S}/_blocks/{d}'):
+            if re.fullmatch(r'[\w-]+\.(js|css)',f) and not f.startswith('_'): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
+    cp(f'{S}/_blocks/pics/pics.js',f'{P}/_blocks/pics/pics.js')
+    for f in ('tokens.css','bundle.css','bundle.js'): cp(f'{S}/_ds/{f}',f'{P}/_ds/{f}')
+    # preview build: the contacts are samples, so nothing is sent anywhere
+    p=f'{P}/_blocks/body/body.js'; s=open(p).read()
+    s,n=re.subn(r"\n\s*location\.href = 'mailto:[^\n]*","\n      /* preview build: the form is not connected yet, nothing is sent */",s); assert n==1
+    for a in ('href="mailto:salom@ronna.uz"','href="https://t.me/ronna" target="_blank" rel="noopener"'): assert s.count(a)==1,a; s=s.replace(a,'href="#aloqa"')
+    for a,b in (('<b>Ariza tayyor</b>','<b>Bu namuna</b>'),('Pochta ilovangiz ochildi: xabarni yuboring.','Ariza hali ulanmagan, hech qayerga yuborilmadi.')): assert s.count(a)==1,a; s=s.replace(a,b)
+    open(p,'w').write(s)
+def page(app,name,src,title):
+    P=f'{A}/{app}/public'; sub=name=='batafsil'; up='../' if sub else './'
+    h=open(f'{S}/{src}/index.html').read(); out=f'{A}/{app}/src/{name if sub else "page"}'; os.makedirs(out,exist_ok=True)
+    h=re.sub(r'(\.\./)+(_blocks|_ds)/',up+r'\2/',h).replace('../../live/app-icon.svg','app-icon.svg').replace('../signal-v2/app-icon.svg','../app-icon.svg').replace('../signal-v2/','../')
+    head=re.search(r'<head>(.*?)</head>',h,re.S).group(1); body=re.search(r'<body([^>]*)>(.*)</body>',h,re.S); battr,body=body.group(1),body.group(2); hattr=re.search(r'<html([^>]*)>',h).group(1)
+    css='\n'.join(re.findall(r'<style[^>]*>(.*?)</style>',head,re.S)); steps=[]; mod=None
+    def take(m):
+        a,c=m.group(1),m.group(2)
+        if 'importmap' in a: return ''
+        g=re.search(r'src="([^"]+)"',a)
+        if 'type="module"' in a: steps.append({'engine':1}); return ''
+        steps.append({'src':g.group(1),'defer':' defer' in a} if g else {'code':c}); return ''
+    pre=[]
+    def keep(m):
+        a,c=m.group(1),m.group(2); g=re.search(r'src="([^"]+)"',a)
+        if 'importmap' in a: return ''
+        if g and re.search(r'theme\.js|copy\.js',g.group(1)): pre.append(m.group(0)); return ''   # must run before the first paint
+        if g: steps.append({'src':g.group(1),'defer':True}); return ''
+        pre.append(m.group(0)); return ''
+    head2=re.sub(r'<style[^>]*>.*?</style>','',head,flags=re.S); head2=re.sub(r'<script([^>]*)>(.*?)</script>',keep,head2,flags=re.S)
+    links='\n'.join(x for x in re.findall(r'<(?:link|meta)[^>]*>',head2) if 'modulepreload' not in x); ti=re.search(r'<title>(.*?)</title>',head).group(1)
+    body=re.sub(r'<style[^>]*>(.*?)</style>',lambda m:(css_extra.append(m.group(1)),'')[1],body,flags=re.S) if (css_extra:=[]) is not None else body
+    markup=re.sub(r'<script([^>]*)>(.*?)</script>',take,body,flags=re.S)
+    # deferred scripts run after the inline ones, before modules: same order as a browser
+    first=[x for x in steps if not x.get('defer') and 'engine' not in x]; steps=first+[x for x in steps if x.get('defer')]+[x for x in steps if 'engine' in x]
+    for i,x in enumerate(steps):
+        if 'code' in x: f=f'step{i}.js'; open(f'{out}/{f}','w').write(x.pop('code').strip()+'\n'); x['file']=f
+    open(f'{out}/style.css','w').write(css+'\n'.join(css_extra)); open(f'{out}/markup.html','w').write(markup.strip()+'\n')
+    eng={'galaktika':'galaxy-v3/live/journey.js','galaktika-a':'galaxy-v3/variants/morph.js','galaktika-b':'galaxy-v3/variants/b/journey.js'}.get(name)
+    if eng:
+        e=open(f'{S}/{eng}').read(); e,k=re.subn(r"import\('https://cdn\.jsdelivr\.net/npm/lenis@[^']+'\)","import('lenis')",e); assert k==1; open(f'{out}/engine.js','w').write(e)
+    imp=[f"import {'s%d'%i} from './{x['file']}?raw';" for i,x in enumerate(steps) if 'file' in x]
+    arr=',\n  '.join(('{ code: s%d }'%i) if 'file' in x else ("{ src: '%s' }"%x['src']) if 'src' in x else "{ load: () => import('./engine.js') }" for i,x in enumerate(steps))
+    comp=title.replace(' ','')
+    open(f'{out}/index.jsx','w').write(f"import './style.css';\nimport markup from './markup.html?raw';\n"+'\n'.join(imp)+f"\nimport Scene from '../Scene.jsx';\nimport {{ start }} from '../start.jsx';\n\nconst steps = [\n  {arr}\n];\n\nexport default function {comp}() {{\n  return <Scene markup={{markup}} steps={{steps}} />;\n}}\n\nstart(<{comp} />);\n")
+    page_html=f'{A}/{app}/batafsil/index.html' if sub else f'{A}/{app}/index.html'; os.makedirs(os.path.dirname(page_html),exist_ok=True)
+    # static files keep their relative addresses; vite-ignore: they live in public/
+    fix=lambda t: re.sub(r'(<(?:link|script)(?=[^>]*(?:href|src)="\.\.?/))',r'\1 vite-ignore',t)
+    links=links.replace('href="app-icon.svg"','href="./app-icon.svg"')
+    open(page_html,'w').write(f'<!DOCTYPE html>\n<html{hattr}>\n<head>\n{fix(links)}\n<meta name="robots" content="noindex,nofollow">\n<title>{ti}</title>\n{fix(chr(10).join(pre))}\n</head>\n<body{battr}>\n<div id="root" style="display:contents"></div>\n<script type="module" src="/src/{name if sub else "page"}/index.jsx"></script>\n</body>\n</html>\n')
+    if os.path.exists(f'{S}/{src}/app-icon.svg'): cp(f'{S}/{src}/app-icon.svg',f'{P}/app-icon.svg')
+    elif name.startswith('galaktika') and not sub: cp(f'{S}/galaxy-v3/live/app-icon.svg',f'{P}/app-icon.svg')
+    if os.path.isdir(f'{S}/{src}/posters'): shutil.copytree(f'{S}/{src}/posters',f'{P}/posters',dirs_exist_ok=True)
+    print(name,[k for x in steps for k in x],len(markup),len(css))
+
+for app,(src,title) in D.items():
+    if app=='batafsil': continue
+    P=f'{A}/{app}/public'; os.makedirs(P,exist_ok=True); shared(P); page(app,app,src,title); page(app,'batafsil',*D['batafsil'])
+    if app=='signal':
+        for f in ('frames','frames-1280'): shutil.copytree(f'{S}/signal-v2/{f}',f'{P}/{f}',dirs_exist_ok=True)
+    for f in ('Scene.jsx','start.jsx'): cp(f'{R}/umumiy/{f}',f'{A}/{app}/src/{f}')
+    dep={'react':'^19.3.1','react-dom':'^19.3.1'}
+    if app.startswith('galaktika'): dep.update({'three':'^0.170.0','lenis':'^1.1.18'})
+    json.dump({'name':f'ronna-{app}','private':True,'version':'0.1.0','type':'module','scripts':{'dev':'vite','build':'vite build','preview':'vite preview'},'dependencies':dep,'devDependencies':{'@vitejs/plugin-react':'^6.4.0','vite':'^8.4.5'}},open(f'{A}/{app}/package.json','w'),indent=2)
+    open(f'{A}/{app}/vite.config.js','w').write(f"""import {{ defineConfig }} from 'vite';
+import react from '@vitejs/plugin-react';
+import {{ resolve }} from 'node:path';
+const at = p => resolve(import.meta.dirname, p);
+export default defineConfig({{
+  base: '/ronna-web/{app}/',
+  plugins: [react()],
+  build: {{ chunkSizeWarningLimit: 900, rollupOptions: {{ input: {{ bosh: at('index.html'), batafsil: at('batafsil/index.html') }} }} }}
+}});
+""")

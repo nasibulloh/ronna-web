@@ -1,0 +1,6 @@
+node_modules
+dist
+site-*
+.oxirgi
+.DS_Store
+__pycache__
