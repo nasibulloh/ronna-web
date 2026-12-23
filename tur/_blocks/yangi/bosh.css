@@ -17,3 +17,7 @@
 @media (prefers-reduced-motion:reduce){.yn *{transition:none!important}}
 #aloqa.xo-f .rb-tags .rn-tag:last-child{grid-column:1/-1}
 .yn-m.o i{left:auto;right:-3px}
+/* web and mobile: only the phone itself from the mobile drawing, standing on the corner of the site */
+.yn-tel{position:absolute;right:5%;bottom:5%;height:80%;aspect-ratio:340/703;z-index:2;pointer-events:none;filter:drop-shadow(0 22px 34px rgba(0,0,0,.4))}.yn-tel .tu-uy{inset:-1.2% auto auto 50%;width:326.5%;height:102.4%;translate:-50%;border-radius:0;overflow:visible}
+.yn-tel .tu-uy :is(.tu,.tu-sah,.tu-rasm,.mo){background:none!important}.yn-tel .tu-uy :is(.mo-or,.mo-z){display:none!important}.yn-tel .tu-uy .tu-rasm::after{content:none!important}.yn-tel .mo-xt .mo-xr{display:block}
+@media (max-width:900px){.yn-tel{height:84%;right:4%}.yn-tel .tu-uy{width:114.7%}}
