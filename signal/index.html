@@ -36,10 +36,10 @@ window.__rbRetry = function (el) {
 (function () { var d = Math.min(devicePixelRatio || 1, 2), l = document.createElement('link');
   var lt = '';
   l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.fetchPriority = 'high';
-  l.href = (innerWidth * d > 1500 ? 'frames' : 'frames-1280') + lt + '/f_000.webp'; document.head.appendChild(l); })();
+  l.href = (innerWidth / innerHeight < .8 ? 'frames-m' : innerWidth * d > 1500 ? 'frames' : 'frames-1280') + lt + '/f_000.webp'; document.head.appendChild(l); })();
 </script>
 <script  src="./_blocks/shared/copy.js"></script>
-  <script type="module" crossorigin src="/ronna-web/signal/assets/bosh-bQqIKUjF.js"></script>
+  <script type="module" crossorigin src="/ronna-web/signal/assets/bosh-CdInlIkB.js"></script>
   <link rel="modulepreload" crossorigin href="/ronna-web/signal/assets/start-zBX3C4Im.js">
   <link rel="stylesheet" crossorigin href="/ronna-web/signal/assets/bosh-Celq5ncb.css">
 </head>
