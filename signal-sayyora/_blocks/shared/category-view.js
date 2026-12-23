@@ -76,7 +76,7 @@
           '<div class="rcv__media"></div>' +
           '<div class="rcv__info" aria-live="polite">' +
             '<p class="rcv__k"></p><h3 class="rcv__st"></h3><p class="rcv__sl"></p><p class="rcv__exh">Ichiga nimalar kiradi</p><ul class="rcv__ex"></ul>' +
-            '<a class="rn-btn rn-btn--primary rcv__cta" href="#aloqa">Taklif so\'rash <span class="rn-ar">' + ARROW + '</span></a>' +
+            '<a class="rn-btn rn-btn--primary rcv__cta" href="#aloqa">Loyihani boshlash <span class="rn-ar">' + ARROW + '</span></a>' +
           '</div>' +
         '</div></aside>' +
       '</div>';
