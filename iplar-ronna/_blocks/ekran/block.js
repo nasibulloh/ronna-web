@@ -71,5 +71,5 @@
   // plays only while it is on the screen
   function auto(host, o) { var m = mount(host, o); new IntersectionObserver(function (e) { e[e.length - 1].isIntersecting ? m.play() : m.pause(); }, { threshold: .2 }).observe(host); return m; }
   // block2.js adds more scenes with the same parts
-  window.RonnaEkran = { mount: mount, auto: auto, label: LABEL, add: function (key, label, sc) { NAME[key] = S.length; S.push(sc); LABEL.push(label); }, id: function (k) { return NAME[k]; }, kit: { win: win, phone: phone, ic: ic, img: img, fmt: fmt, seg: seg, eio: eio, I: I, CUR: CUR } };
+  window.RonnaEkran = { mount: mount, auto: auto, label: LABEL, add: function (key, label, sc) { NAME[key] = S.length; S.push(sc); LABEL.push(label); }, id: function (k) { return NAME[k]; }, get: function (k) { return S[NAME[k]]; }, kit: { win: win, phone: phone, ic: ic, img: img, fmt: fmt, seg: seg, eio: eio, I: I, CUR: CUR } };
 })();
