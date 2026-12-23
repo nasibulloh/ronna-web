@@ -51,21 +51,29 @@ function buildAtlas(){
 }
 
 const LOGO_SAMPLES = 256;
-const MARK_S = 0.042;   // mark is 104 x 120 units -> world units
+// <html data-belgi="soz">: the threads draw the whole word with Galaktika's moon-rim "o" instead of the R (owner, 2026-12-23)
+const SOZ = document.documentElement.dataset.belgi === 'soz', MW = SOZ ? 480 : 104, MARK_S = SOZ ? 0.0215 : 0.042;   // mark is 104 x 120 units -> world units
 // The mark is rasterised into a mask. Grey/white ribbons become horizontal scanlines across the
 // bowl+leg (the fragment shader masks them to the shape); red ribbons become vertical lines that
 // fill the thin red stem.
 function markMask(){
-  const K = 4, P = 4, c = document.createElement('canvas'); c.width = (104 + 2*P)*K; c.height = (120 + 2*P)*K;
+  const K = 4, P = 4, c = document.createElement('canvas'); c.width = (MW + 2*P)*K; c.height = (120 + 2*P)*K;
   const g = c.getContext('2d'); g.setTransform(K,0,0,K,P*K,P*K); g.fillStyle = '#fff';
   g.fill(new Path2D('M21 0H58A34 34 0 0 1 58 68H21V46H58A12 12 0 0 0 58 22H21Z'));
   g.fill(new Path2D('M50 60H76L104 120H76Z'));
   g.fillRect(-0.4, 0, 12.8, 120);
+  if (SOZ) {
+    const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const h = o.getContext('2d'); h.setTransform(K,0,0,K,P*K,P*K);
+    const gr = h.createLinearGradient(126,36,210,120); gr.addColorStop(0,'#fff'); gr.addColorStop(.5,'rgba(255,255,255,.95)'); gr.addColorStop(.85,'rgba(255,255,255,.4)'); gr.addColorStop(1,'rgba(255,255,255,.12)');
+    h.fillStyle = gr; h.beginPath(); h.arc(168,78,42,0,7); h.fill(); h.globalCompositeOperation = 'destination-out'; h.fillStyle = '#000'; h.beginPath(); h.arc(175.5,85.5,37,0,7); h.fill();
+    g.save(); g.setTransform(1,0,0,1,0,0); g.drawImage(o,0,0); g.restore();
+    g.strokeStyle = '#fff'; g.lineWidth = 15; for (const d of ['M235.5 120V36M235.5 69A25.5 25.5 0 0 1 286.5 69V120','M319.5 120V36M319.5 69A25.5 25.5 0 0 1 370.5 69V120','M472.5 36V120']) g.stroke(new Path2D(d)); g.beginPath(); g.arc(438,78,34.5,0,7); g.stroke();
+  }
   const tex = new THREE.CanvasTexture(c); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
-  const toW = (x,y) => [(x-52)*MARK_S, -(y-60)*MARK_S];
-  const [x0,y1] = toW(-P,-P), [x1,y0] = toW(104+P, 120+P);
+  const toW = (x,y) => [(x-MW/2)*MARK_S, -(y-60)*MARK_S];
+  const [x0,y1] = toW(-P,-P), [x1,y0] = toW(MW+P, 120+P);
   return { tex, box: new THREE.Vector4(x0,y0,x1,y1),
-    line:(red, f) => red ? [toW(0.5 + f*11, 120), toW(0.5 + f*11, 0)] : [toW(20.5, f*120), toW(104.5, f*120)] };
+    line:(red, f) => red ? [toW(0.5 + f*11, 120), toW(0.5 + f*11, 0)] : [toW(20.5, f*120), toW(MW+.5, f*120)] };
 }
 function resample(pts, n){
   const seg = [0]; for(let i=1;i<pts.length;i++){ seg.push(seg[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1])); }
@@ -155,7 +163,7 @@ void main(){
   vec3 view = normalize(cameraPosition - p);
   vec3 sideV = cross(view, tg);
   sideV = length(sideV) < 1e-5 ? vec3(0.0, 1.0, 0.0) : normalize(sideV);
-  float w = mix(aInfo.z, mix(0.05 + 0.02*aSeed.x, 0.07, aLogo.z), k3)*(1.0 - 0.35*k1*(1.0 - k2));
+  float w = mix(aInfo.z, mix(0.05 + 0.02*aSeed.x, 0.07, aLogo.z)*${SOZ ? '0.62' : '1.0'}, k3)*(1.0 - 0.35*k1*(1.0 - k2));
   w *= mix(1.9, 1.0, k3); vG = vec3(0., side*w*0.5, w); p += sideV*side*w*0.5;
 
   float L = mix(mix(mix(36.0, 70.0, k1), 36.0, k2), aLogo.w, k3);
@@ -293,7 +301,7 @@ sing.position.set(0,0,-76); sing.scale.setScalar(26); scene.add(sing);
 
 // the finished stem: a soft bar of light behind its threads, and a breath of red around it
 const barMat = new THREE.ShaderMaterial({ uniforms: { o: { value: 0 }, t: { value: 0 } }, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }', fragmentShader: 'varying vec2 v; uniform float o, t; void main(){ vec2 p = (v - .5)*vec2(9.6, 8.); vec2 d = max(abs(p) - vec2(.25, 2.52), 0.); float r = length(d), c = 1. - smoothstep(0., .02, r), g = exp(-r*1.5)*.085 + exp(-r*6.)*.12; float up = smoothstep(-2.6, 2.6, p.y - (o*2. - 1.)*5.2); vec3 k = vec3(.72, .0, .012)*c*(.75 + .25*exp(-p.x*p.x*60.)) + vec3(.5, 0., .01)*g*(1. - c)*(.9 + .1*sin(t)); float e = (1. - smoothstep(3.4, 4.6, abs(p.x)))*(1. - smoothstep(3., 4., abs(p.y))); gl_FragColor = vec4(k*(1. - up)*o*e, 1.); }' });
-const bar = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 8), barMat); bar.position.set((6 - 52) * MARK_S, 0, -.3); bar.renderOrder = -1; scene.add(bar);
+const bar = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 8), barMat); bar.position.set((6 - MW / 2) * MARK_S, 0, -.3); bar.scale.setScalar(MARK_S / .042); bar.renderOrder = -1; scene.add(bar);
 const composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera)); const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .7, .22, .32); composer.addPass(bloom); composer.addPass(new OutputPass());
 composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }', fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 v; float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)))*43758.5453); } void main(){ vec3 c = texture2D(tDiffuse, v).rgb; gl_FragColor = vec4(1. - (1. - c)*(1. - vec3(.02, .02, .024)) + (h(gl_FragCoord.xy) - .5)/255., 1.); }' }));
 
@@ -302,7 +310,7 @@ const MAP = [[0, 0], [.17, .1], [.32, .3], [.45, .385], [.55, .55], [.62, .65], 
 const story2 = f => { for (let i = 1; i < MAP.length; i++) if (f <= MAP[i][0]) { const a = MAP[i - 1], b = MAP[i]; return a[1] + (b[1] - a[1]) * (f - a[0]) / (b[0] - a[0]); } return MAP[MAP.length - 1][1]; };
 const KEYS = [[0, 0, 0, 10, 0, 0, 0, 0], [.09, 0, 0, 10, 0, 0, 0, 0], [.28, 0, 0, 6.5, 0, 0, -60, .35], [.4, 0, 0, 4.5, 0, 0, -60, .9], [.53, -2.4, .8, 11, .6, 0, -2, 0], [.66, -1.8, .5, 10, .6, 0, -2, 0], [.81, 0, 0, 10.5, 0, 0, 0, 0], [.87, 0, 0, 9.9, 0, 0, 0, 0]];
 const camAt = p => { let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1][0]) i++; const a = KEYS[i], b = KEYS[i + 1], f = ss(cl((p - a[0]) / (b[0] - a[0]))); return a.map((x, j) => x + (b[j] - x) * f); };
-const PAN = innerWidth > innerHeight ? [[0, .06, .12], [.2, .06, .12], [.32, -.12, .08], [.46, -.12, .08], [.55, 0, 0], [.62, -.1, 0], [.7, -.17, 0], [.79, -.17, 0], [.87, .17, 0], [1, .17, 0]] : [[0, 0, .16], [1, 0, .16]];
+const PAN = SOZ && innerWidth > innerHeight ? [[0, .06, .12], [.2, .06, .12], [.32, -.12, .08], [.46, -.12, .08], [.55, 0, 0], [.62, 0, .06], [.72, 0, .13], [1, 0, .13]] : innerWidth > innerHeight ? [[0, .06, .12], [.2, .06, .12], [.32, -.12, .08], [.46, -.12, .08], [.55, 0, 0], [.62, -.1, 0], [.7, -.17, 0], [.79, -.17, 0], [.87, .17, 0], [1, .17, 0]] : [[0, 0, .16], [1, 0, .16]];
 const panAt = f => { for (let i = 1; i < PAN.length; i++) if (f <= PAN[i][0]) { const a = PAN[i - 1], b = PAN[i], t = sm(a[0], b[0], f); return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; } return PAN[PAN.length - 1].slice(1); };
 
 /* ---------- words: one stage of text per stage of the picture ---------- */
@@ -332,9 +340,9 @@ function frame(now) {
   requestAnimationFrame(frame); if (!vis || document.hidden) return; const raw = last ? (now - last) / 1000 : 1 / 60, dt = Math.min(.05, raw); last = now; if (!RM) time += dt;
   const tg = pin !== null ? +pin : cl((scrollY - top) / len); at = RM || pin !== null ? tg : at + (tg - at) * (1 - Math.exp(-dt * 6)); if (Math.abs(tg - at) < 1e-5) at = tg;
   const f = at, p = story2(f), U = ribbonMat.uniforms, R = sm(.72, .84, p); inten += (.34 - inten) * (1 - Math.exp(-dt * 2.4));
-  U.uTime.value = time; U.uP.value = p; const yarq = Math.exp(-Math.pow((f - .845) / .028, 2)); U.uIntensity.value = inten * (1 + 1.0 * R + 2.2 * yarq); if (!RM) dustT += dt * (1 + band(p, .12, .24, .36, .46) * 16); dustMat.uniforms.uTime.value = dustT; singMat.uniforms.uTime.value = time; singMat.uniforms.uO.value = band(p, .14, .26, .4, .5) * 1.4; barMat.uniforms.o.value = sm(.825, .862, p) * (.55 + .8 * yarq); barMat.uniforms.t.value = time;
+  U.uTime.value = time; U.uP.value = p; const yarq = Math.exp(-Math.pow((f - .845) / .028, 2)); U.uIntensity.value = inten * (1 + (SOZ ? (far > 1 ? 4.6 : 2.7) : 1.0) * R + 2.2 * yarq); if (!RM) dustT += dt * (1 + band(p, .12, .24, .36, .46) * 16); dustMat.uniforms.uTime.value = dustT; singMat.uniforms.uTime.value = time; singMat.uniforms.uO.value = band(p, .14, .26, .4, .5) * 1.4; barMat.uniforms.o.value = sm(.825, .862, p) * (.55 + .8 * yarq); barMat.uniforms.t.value = time;
   bloom.strength = .56 + .5 * yarq + band(p, .2, .28, .38, .46) * .2 - R * .22;
-  const c = camAt(p), k = 1 + (far - 1) * (p > .12 && p < .46 ? 0 : 1); mS.lerp(mN, 1 - Math.exp(-dt * 4)); const par = RM ? 0 : 1 - band(p, .15, .25, .42, .5);
+  const c = camAt(p), k = (1 + (far - 1) * (p > .12 && p < .46 ? 0 : 1)) * (SOZ && far > 1 ? 1 + .42 * sm(.62, .78, p) : 1); mS.lerp(mN, 1 - Math.exp(-dt * 4)); const par = RM ? 0 : 1 - band(p, .15, .25, .42, .5);
   camera.position.set(c[4] + (c[1] - c[4]) * k + mS.x * .45 * par, c[5] + (c[2] - c[5]) * k + mS.y * .3 * par, c[6] + (c[3] - c[6]) * k); const r = c[7] + Math.sin(time * .15) * .02; camera.up.set(Math.sin(r), Math.cos(r), 0); camera.lookAt(v.set(c[4], c[5], c[6])); camera.updateProjectionMatrix();
   const [px, py] = panAt(f); camera.projectionMatrix.elements[8] -= 2 * px; camera.projectionMatrix.elements[9] -= 2 * py; camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert(); camera.updateMatrixWorld(); sing.lookAt(camera.position);
   ray.setFromCamera(mS, camera); if (ray.ray.intersectPlane(plane, hit)) U.uMouse.value.copy(hit); U.uMouseAmt.value += ((mA && !MOBILE ? 1 : 0) - U.uMouseAmt.value) * (1 - Math.exp(-dt * 3));

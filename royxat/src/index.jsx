@@ -5,6 +5,7 @@ import { start } from './start.jsx';
 const DESIGNS = [
   { id: 'signal', name: 'Signal', text: "Yulduz changidan oqim. Doim oqib turadi va R belgisini yig'adi." },
   { id: 'signal-iplar', name: 'Signal Iplar', text: "Chang iplari girdobga kiradi, to'rt oqimga ajraladi va R harfini chizadi." },
+  { id: 'iplar-ronna', name: 'Iplar Ronna', yangi: 1, text: "Signal Iplar, lekin oxirida iplar R emas, oysimon «o» harfli Ronna so'zini chizadi." },
   { id: 'signal-girdob', name: 'Signal Girdob', text: 'Yulduz changidan girdob, oxirida R ham changdan yig\'iladi.' },
   { id: 'signal-tolqin', name: "Signal To'lqin", text: "Yulduz changidan to'lqinlar ko'tarilib, R ga aylanadi." },
   { id: 'oqim', name: 'Oqim', text: "Qizg'ish kvazar: nur diski tez aylanadi, markazidan nur otiladi." },
@@ -33,11 +34,11 @@ function Bosh() {
       <div className="top"><h1>Hamma dizaynlar</h1>
         <div className="sw" role="group" aria-label="Rejim">{[['dark', 'Qora'], ['light', 'Oq']].map(([k, t]) => <button key={k} aria-pressed={theme === k} onClick={() => setTheme(k)}>{t}</button>)}</div>
       </div>
-      <a className="nam" href={`./namuna/?theme=${theme}`}><img src="./bosh/namuna.jpg" alt="" width="1280" height="720" /><span><strong>Yangi redizayn: namuna</strong><i>Signal kirish sahnasi, 5 xizmat yo'nalishi, sohalar, mahsulotlar, ish tartibi va narx, kompaniya, ariza.</i><b>Ochish</b></span></a>
-      <h2 className="bol">Hozirgi 12 ta dizayn</h2>
+      <a className="nam" href={`./namuna/?theme=${theme}`}><img src="./bosh/namuna.jpg" alt="" width="1280" height="720" /><span><strong>Yangi redizayn: namuna</strong><i>Iplar kirishi va Ronna so'zi, 5 xizmat yo'nalishi, sohalar, mahsulotlar, ish tartibi va narx, kompaniya, ariza.</i><b>Ochish</b></span></a>
+      <h2 className="bol">Hozirgi 13 ta dizayn</h2>
       <p className="iz">Har dizayn ikki holatda: <b>Varaq</b>da xizmatlar qog'ozdek ustma-ust tushadi, <b>Almashuv</b>da uchib kelib almashadi.</p>
       <ul>{DESIGNS.map(d => (
-        <li key={d.id}><a className="im" href={`./${d.id}/?theme=${theme}`}><img src={`./bosh/${d.id}.jpg`} alt="" width="1280" height="720" loading="lazy" /></a><h2>{d.name}</h2><p>{d.text}</p>
+        <li key={d.id}><a className="im" href={`./${d.id}/?theme=${theme}`}><img src={`./bosh/${d.id}.jpg`} alt="" width="1280" height="720" loading="lazy" /></a><h2>{d.name}{d.yangi && <em>Yangi</em>}</h2><p>{d.text}</p>
           <div className="two" role="group" aria-label={`${d.name}: xizmatlar o'tishi`}><a href={`./${d.id}/?theme=${theme}`}>Varaq</a><a href={`./${d.id}-2/?theme=${theme}`}>Almashuv</a></div></li>
       ))}</ul>
       <h2 className="bol">Oldingi variantlar</h2>
