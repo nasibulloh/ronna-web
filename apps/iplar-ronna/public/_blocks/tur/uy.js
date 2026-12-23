@@ -17,9 +17,9 @@
     var c = /malumot|sahna/.test(f) ? Promise.resolve() : css(f); return kut[f] = Promise.all([c, bor ? 0 : js(f)]); }
   T.yukla = function (id) { return ['tur/qism'].concat(T.fayl[id]).reduce(function (p, f) { return p.then(function () { return bir(f); }); }, Promise.resolve()); };   // one after another: later files use the earlier ones
   T.bir = bir;
-  T.uyga = function (L, id, o) {   // o: { m: product, q: only this step, ms, oq: no poster }
+  T.uyga = function (L, id, o) {   // o: { m: product, q: only this step, ms, oq: no poster, af: another poster }
     o = o || {};
-    var h = document.createElement('div'), im = new Image(), D = null, want = false, dead = false; h.className = 'tu-uy'; h.setAttribute('data-tur', id); if (!o.oq) { im.src = BASE + 'tur/afisha/' + id + '.webp'; im.alt = ''; h.appendChild(im); } L.appendChild(h);
+    var h = document.createElement('div'), im = new Image(), D = null, want = false, dead = false; h.className = 'tu-uy'; h.setAttribute('data-tur', id); if (!o.oq) { im.src = BASE + 'tur/afisha/' + (o.af || id) + '.webp'; im.alt = ''; h.appendChild(im); } L.appendChild(h);
     T.yukla(id).then(function () { if (dead) return; D = T.kichik(h, id, { m: o.m == null ? T.matn[id].uy : o.m, q: o.q, ms: o.ms }); h.classList.add('jonli'); if (want) D.play(); }, function () { console.warn('RonnaTur.uyga: files of', id, 'not loaded; the picture stays'); });
     return { play: function () { want = true; if (D) D.play(); }, pause: function () { want = false; if (D) D.pause(); }, destroy: function () { dead = true; if (D) D.destroy(); h.remove(); } };
   };

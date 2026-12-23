@@ -5,17 +5,14 @@
   var T = window.RonnaTur, Y = window.RonnaYangi = {};
   Y.yon = ['Maslahat', 'Yaratish', 'Aqlli qilish', 'Ishonchli ishlatish'];
   Y.X = [
-    { id: 'veb', y: 1, nom: 'Veb-saytlar', gap: "Kompaniya sayti, onlayn do'kon va mijoz kabineti.", uy: ['veb', 0], ich: [
+    { id: 'veb', y: 1, nom: 'Veb va mobil', gap: "Sayt, onlayn do'kon, iPhone va Android ilovalari.", uy: ['veb', 0], tel: ['mobil', 1], ich: [
       ["Onlayn do'kon", "Tanlash, to'lov va yetkazish bitta joyda.", ['tur', 'veb', 0]],
       ['Korporativ sayt', "Kompaniyangizni tanitadi va arizalarni qabul qiladi.", ['tur', 'veb', 1]],
-      ['Bron qilish', "Mijoz bo'sh joy va vaqtni o'zi tanlaydi.", ['tur', 'veb', 2]],
+      ['Mobil ilova', "iPhone va Android uchun. Buyurtma holati telefonda ko'rinadi.", ['tur', 'mobil', 1]],
+      ['Telegram Mini App', "Do'kon Telegram ichida ochiladi, ilova o'rnatish shart emas.", ['tur', 'mobil', 2]],
       ['Marketpleys', "Ko'p sotuvchi bitta maydonda, har birining o'z kabineti bor.", ['ek', 'n-market']],
       ['Startap uchun MVP', "G'oyani sinash uchun eng kerakli qismidan boshlaymiz.", ['ek', 'startap']]] },
-    { id: 'mobil', y: 1, nom: 'Mobil ilovalar', gap: "iPhone va Android uchun ilovalar hamda Telegram ichidagi do'konlar.", uy: ['mobil', 1], ich: [
-      ['Yetkazib berish', "Mijoz va kuryer bitta buyurtmani bir vaqtda ko'radi.", ['tur', 'mobil', 1]],
-      ["To'lov va o'tkazma", "Pul o'tkazish bir necha bosishda tugaydi.", ['tur', 'mobil', 0]],
-      ['Telegram Mini App', "Do'kon Telegram ichida ochiladi, ilova o'rnatish shart emas.", ['tur', 'mobil', 2]]] },
-    { id: 'erp', y: 1, nom: 'ERP va CRM', gap: "Mijoz, savdo, ombor va moliya bitta tizimda yuradi.", uy: ['erp', 1], ich: [
+    { id: 'erp', y: 1, nom: 'ERP va CRM', gap: "Mijoz, savdo, ombor va moliya bitta tizimda yuradi.", uy: ['erp', 1], af: 'crm', ich: [
       ['CRM', "Har bir mijoz va kelishuv qaysi bosqichda ekani ko'rinib turadi.", ['tur', 'erp', 1]],
       ['ERP', "Savdo, xarid, ombor va moliya bitta bazada ishlaydi.", ['ek', 'tizim']],
       ['Ombor', "Nima bor, nima tugayapti, har kuni aniq.", ['tur', 'erp', 2]],
@@ -27,18 +24,22 @@
       ['Hujjatlar', "Shartnoma va buyruq to'ldiriladi, elektron imzolanadi.", ['tur', 'erp', 0, 3]],
       ["Davomat va ta'til", "Ariza yozish va tasdiqlash telefonda o'tadi.", ['tur', 'erp', 0, 4]],
       ['Oylik', "Ish kuni, mukofot va soliq hisoblanadi.", ['tur', 'erp', 0, 5]]] },
+    { id: 'uiux', y: 1, nom: 'UI/UX dizayn', gap: "Sayt va ilova ekranlari tushunarli bo'ladi, odam adashmaydi.", uy: ['uiux', 0], ich: [
+      ['Kuzatuv', "Odam qayerda to'xtab, nimani qidirayotgani ko'rinadi.", ['tur', 'uiux', 0, 1]],
+      ['Soddalashtirish', "Har bir maydon ko'rib chiqiladi, keraksizi olib tashlanadi.", ['tur', 'uiux', 0, 2]],
+      ['Tayyor dizayn', "Ortiqcha maydonlar ketadi, vazifa bitta ekranda tugaydi.", ['tur', 'uiux', 0, 4]],
+      ['Dizayn tizimi', "Hamma sahifa bir xil uslubda, yangisi tezroq yig'iladi.", ['tur', 'uiux', 1]],
+      ['Brending', "Rang, harf va belgilar bitta uslubga keladi.", ['ek', 'n-uslub']]] },
+    { id: 'uy', y: 1, nom: 'Uy dizayni', gap: "Xona, uy va hovli qurilishdan oldin 3D da ko'rinadi.", uy: ['uiux', 2], af: 'uy', ich: [
+      ['Interyer', "Xona, mebel va ranglar ta'mirdan oldin ko'rinadi.", ['tur', 'uiux', 2]],
+      ['Eksteryer', "Uyning tashqi ko'rinishi va materiallari.", ['tur', 'uiux', 3]],
+      ['Landshaft', "Hovli, bog' va yo'laklar rejasi.", ['tur', 'uiux', 4]],
+      ["Kechki yorug'lik", "Uy kechqurun chiroqlar bilan qanday ko'rinishini oldindan bilasiz.", ['tur', 'uiux', 3, 4]]] },
     { id: 'integratsiya', y: 1, nom: 'Integratsiya', gap: "Ishlab turgan dasturlaringiz qoladi, ular orasida ma'lumot o'zi yuradi.", uy: ['ulash', 0], ich: [
       ['1C bilan ulash', "Savdo, qoldiq va hisob-faktura ikki marta yozilmaydi.", ['tur', 'ulash', 0]],
       ["Bank va to'lov tizimlari", "To'lov kelsa, buyurtma holati o'zi o'zgaradi.", ['tur', 'ulash', 1]],
       ["Telegram, SMS va qo'ng'iroq", "Mijozga kerakli xabar o'z vaqtida boradi.", ['tur', 'ulash', 2]],
       ['API', "Sayt, kassa va ombor bitta umumiy yo'l orqali gaplashadi.", ['ek', 'backend']]] },
-    { id: 'dizayn', y: 1, nom: 'Dizayn', gap: "Avval ko'rasiz, keyin quramiz: ilova va saytdan uy va hovligacha.", uy: ['uiux', 0], ich: [
-      ['UI/UX dizayn', "Ekranlar tushunarli bo'ladi, odam adashmaydi.", ['tur', 'uiux', 0]],
-      ['Dizayn tizimi', "Hamma sahifa bir xil uslubda, yangisi tezroq yig'iladi.", ['tur', 'uiux', 1]],
-      ['Brending', "Rang, harf va belgilar bitta uslubga keladi.", ['ek', 'n-uslub']],
-      ['Interyer', "Xona, mebel va yorug'lik ta'mirdan oldin ko'rinadi.", ['tur', 'uiux', 2]],
-      ['Eksteryer', "Binoning tashqi ko'rinishi va materiallari.", ['tur', 'uiux', 3]],
-      ['Landshaft', "Hovli, bog' va yo'laklar rejasi.", ['tur', 'uiux', 4]]] },
     { id: 'ai', y: 2, nom: "Sun'iy intellekt", gap: "Takroriy ishni AI bajaradi, qaror sizda qoladi.", uy: ['video', 0], ich: [
       ['Kamera va video tahlili', "Kamera ko'rganini AI tushunadi va kerak bo'lsa xabar beradi.", ['tur', 'video', 0]],
       ["Hujjat o'qish", "Skanerdagi summa va sanani o'zi topib, dasturga yozadi.", ['tur', 'avto', 0]],
@@ -84,7 +85,10 @@
   // the home blocks ask RonnaTur for their list, sheets and addresses: here they get these services
   if (T.uyga) {
     var uyga = T.uyga; Y.jonli = uyga;
-    T.uyga = function (L, id) { var x = Y.top(id); if (!x) return uyga(L, id); var r = uyga(L, x.uy[0], { m: x.uy[1], ms: x.uy[0] === 'yordam' ? 4200 : 3600 }); L.lastChild.setAttribute('data-xiz', id); return r; };
+    T.uyga = function (L, id) { var x = Y.top(id); if (!x) return uyga(L, id); var r = uyga(L, x.uy[0], { m: x.uy[1], af: x.af, q: x.tel ? 1 : 0, ms: x.tel ? 9e5 : x.uy[0] === 'yordam' ? 4200 : 3600 }); L.lastChild.setAttribute('data-xiz', id); if (!x.tel) return r;
+      // site and phone together: the phone lies over the corner of the site
+      var h = document.createElement('div'); h.className = 'yn-tel'; L.appendChild(h); var t = uyga(h, x.tel[0], { m: x.tel[1], ms: 4200, oq: 1 }); h.lastChild.setAttribute('data-xiz', id);
+      return { play: function () { r.play(); t.play(); }, pause: function () { r.pause(); t.pause(); }, destroy: function () { r.destroy(); t.destroy(); h.remove(); } }; };
     T.royxat = function () { return Y.X.map(function (x) { return { id: 'tur-' + x.id, title: x.nom, short: x.nom, en: Y.yon[x.y], lead: x.gap, tag: x.nom, items: [], ekran: 'tur-' + x.id, eg: '', tur: x.ich.map(function (k, i) { return [String(i + 1), k[0]]; }) }; }); };
     T.manzil = function (id, k) { return Y.manzil(id, k); };
     addEventListener('click', function (e) {
