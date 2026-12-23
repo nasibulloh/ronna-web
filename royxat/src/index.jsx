@@ -38,6 +38,7 @@ function Bosh() {
       <a className="nam" href="./xizmatlar/"><img src="./bosh/xizmatlar.jpg" alt="" width="1280" height="720" /><span><strong>Xizmatlar: 6 variant</strong><i>Haqiqiy sayt, mobil ilova va boshqaruv tizimi ekranlari. Hammasi o'zi ishlab turadi.</i><b>Tanlash</b></span></a>
       <h2 className="bol">Hozirgi 13 ta dizayn</h2>
       <p className="iz"><a href="./ichki/?x=veb"><b>Yangi: xizmatlarning ichki sahifalari</b></a>. Iplar Ronna ichida "Batafsil" bosilganda ochiladi. <a href="./ux/">UX sinovlari</a></p>
+      <p className="iz"><a href="./xizmat-toliq/"><b>Yangi: 12 ta xizmatning to'liq ko'rinishi</b></a>. Har birida muammo, yechim va ishlab turgan misol.</p>
       <p className="iz"><a href="./ai-variant-2/"><b>Yangi: AI bo'limi, muammo va yechim, 9 variant</b></a>. <a href="./ai-variant/">Oldingi 6 variant</a>. Hozirgi sahifalarga tegilmagan.</p>
       <p className="iz">Har dizayn ikki holatda: <b>Varaq</b>da xizmatlar qog'ozdek ustma-ust tushadi, <b>Almashuv</b>da uchib kelib almashadi.</p>
       <ul>{DESIGNS.map(d => (
