@@ -7,15 +7,15 @@
     ['mobil', 'mobil', ['mobile', 'bankapp', 'delivery', 'miniapp', 'booking', 'telemed']],
     ['veb', 'veb', ['site', 'shop', 'market', 'web', 'b2b', 'edu']],
     ['tizim', 'tizim', ['crm', 'erp', 'hr', 'logis', 'factory', 'clinic']],
-    ['avto', 'h-avto', ['workflow', 'edo', 'contracts', 'integr', 'paygate', 'control']],
-    ['ai', 'h-ai', ['agent', 'jarayon', 'koz', 'kod', 'energiya', 'dala']],
-    ['malumot', 'h-tahlil', ['bi', 'mktstat', 'dwh']],
-    ['backend', 'h-ulash', ['api', 'eski', 'baza', 'yuklama', 'mcp']],
-    ['infra', 'h-server', ['cloud', 'devops', 'watch', 'network']],
+    ['avto', 'avto', ['workflow', 'edo', 'contracts', 'integr', 'paygate', 'control']],
+    ['ai', 'x-agent', ['agent', 'jarayon', 'koz', 'kod', 'energiya', 'dala']],
+    ['malumot', 'malumot', ['bi', 'mktstat', 'dwh']],
+    ['backend', 'backend', ['api', 'eski', 'baza', 'yuklama', 'mcp']],
+    ['infra', 'infra', ['cloud', 'devops', 'watch', 'network']],
     ['xavfsizlik', 'x-hujum', ['antifraud', 'hujum', 'kirish', 'tekshiruv']],
-    ['dizayn', 'h-dizayn', ['uiux', 'arvr']],
-    ['audit', 'h-audit', ['sysaudit', 'audit', 'bizan', 'itplan']],
-    ['startap', 'h-startap', ['mvp', 'uiux', 'team', 'custom']]
+    ['dizayn', 'dizayn', ['uiux', 'arvr']],
+    ['audit', 'sifat', ['sysaudit', 'audit', 'bizan', 'itplan']],
+    ['startap', 'startap', ['mvp', 'uiux', 'team', 'custom']]
   ];
   // services that have an inner page of their own (../ichki): kinds are topics of that page
   var ICH = {   // the ten lists below come from ../ichki/block2.js
