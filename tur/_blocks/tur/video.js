@@ -55,6 +55,9 @@
     }
   };
 
+  // the page now (owner, 2026-12-24: "buncha ko'p narsa kerak emas"): one product, one full picture per kind. The longer stories above stay for later
+  E.tizim = { 0: E.uchrashuv[0], 1: E.uchrashuv[2], 2: E.kamera[2], 3: E.efir[0] }; OY.tizim = Object.assign({}, OY.uchrashuv, OY.kamera, OY.efir);
+
   T.chiz.video = function (host, api) {
     var id, ro, O = {}, now = null, k0 = 0, kor = true, bir = true;
     var io = window.IntersectionObserver ? new IntersectionObserver(function (e) { kor = e[e.length - 1].isIntersecting; oyna(); }) : null; if (io) io.observe(host);
@@ -73,7 +76,7 @@
     return {
       mahsulot: function (p) {
         id = p.id; bir = true; O = {}; host.innerHTML = '<div class="tk tk-' + id + '"><div class="tk-v">' + Object.keys(E[id]).map(function (k) { return '<div class="w" data-k="' + k + '">' + E[id][k] + '</div>'; }).join('') +
-          Object.keys(OY[id]).map(function (n) { var x = OY[id][n]; return '<div class="tk-o yo" data-n="' + n + '">' + (x[0] ? '<video muted playsinline loop preload="none" poster="' + R + 'video/' + x[0] + '.jpg" src="' + R + 'video/' + x[0] + '.mp4"></video>' : n === 'uy' ? '<img src="' + R + x[1] + '" alt=""><svg viewBox="0 0 1920 1273" preserveAspectRatio="xMidYMid slice"><path pathLength="100" d="M1085 470C1040 385 850 380 808 500c-34 110 0 180 120 176 130-4 200-90 150-215"/></svg>' : '<span class="hr2"><i></i><i></i><b>' + x[1] + '</b></span>') + '<p class="is">' + (id === 'uchrashuv' || id === 'intervyu' ? (n === 'uy' ? '' : q.ic('mic')) : '<u></u>') + '<b>' + x[2] + '</b><span>' + x[3] + '</span></p></div>'; }).join('') + '</div></div>';
+          Object.keys(OY[id]).map(function (n) { var x = OY[id][n]; return '<div class="tk-o yo" data-n="' + n + '">' + (x[0] ? '<video muted playsinline loop preload="none" poster="' + R + 'video/' + x[0] + '.jpg" src="' + R + 'video/' + x[0] + '.mp4"></video>' : n === 'uy' ? '<img src="' + R + x[1] + '" alt=""><svg viewBox="0 0 1920 1273" preserveAspectRatio="xMidYMid slice"><path pathLength="100" d="M1085 470C1040 385 850 380 808 500c-34 110 0 180 120 176 130-4 200-90 150-215"/></svg>' : '<span class="hr2"><i></i><i></i><b>' + x[1] + '</b></span>') + '<p class="is">' + (OY.uchrashuv[n] || OY.intervyu[n] ? (n === 'uy' ? '' : q.ic('mic')) : '<u></u>') + '<b>' + x[2] + '</b><span>' + x[3] + '</span></p></div>'; }).join('') + '</div></div>';
         ro = host.firstChild; [].forEach.call(ro.querySelectorAll('.tk-o'), function (e) { O[e.dataset.n] = e; var v = e.querySelector('video'); if (v) v.muted = true; });
       },
       qadam: function (k) {
