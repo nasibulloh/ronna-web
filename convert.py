@@ -15,7 +15,7 @@ def shared(P):
     if 'iplar-ronna' in P or 'xizmatlar' in P:   # working product screens: only where they are used
         for d in ('ekran','xona'):   # block4 belongs to the inner page only
             for f in os.listdir(f'{S}/_blocks/{d}'):
-                if re.fullmatch(r'[\w-]+\.(js|css)',f) and f[:6] not in ('block4','block5','block6','malumo'): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
+                if re.fullmatch(r'[\w-]+\.(js|css)',f) and f[:6] not in ('block4','block5','block6','block7','block8','block9','malumo'): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
         for f in os.listdir(f'{S}/_blocks/ekran/rasm'):
             if f!='chorva.webp': cp(f'{S}/_blocks/ekran/rasm/{f}',f'{P}/_blocks/ekran/rasm/{f}')
     if 'iplar-ronna' in P:   # the loan product is a tool for bank staff, customers have no part in it (owner, 2026-12-23)
@@ -116,3 +116,10 @@ for d in ('ekran','koz','ichki'):
         if os.path.isdir(f'{S}/_blocks/{d}/{k}'): shutil.copytree(f'{S}/_blocks/{d}/{k}',f'{P}/_blocks/{d}/{k}',dirs_exist_ok=True,ignore=shutil.ignore_patterns('shahar-*'))
 cp(f'{S}/_ds/tokens.css',f'{P}/_ds/tokens.css')
 open(f'{P}/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'./\1/',open(f'{S}/ichki/index.html').read()))
+
+# ux page: three UX variants of the home page to choose from, plain static pages at /ronna-web/ux/ (owner, 2026-12-23)
+P=f'{R}/eski/ux'
+for f in ('catalog/catalog.js','ekran/block.js','ekran/block2.js','ekran/block3.js','ekran/block.css','ekran/block2.css','ekran/block3.css','xona/block.js','xona/block.css'): cp(f'{S}/_blocks/{f}',f'{P}/_blocks/{f}')
+shutil.copytree(f'{S}/_blocks/ekran/rasm',f'{P}/_blocks/ekran/rasm',dirs_exist_ok=True)
+for f in ('ux.js','ux.css','kirish.webp','a.webp','b.webp','c.webp','hozir.webp','index.html'): cp(f'{S}/ux/{f}',f'{P}/{f}')
+for k in 'abc': os.makedirs(f'{P}/{k}',exist_ok=True); open(f'{P}/{k}/index.html','w').write(open(f'{S}/ux/{k}/index.html').read().replace('../../_blocks/','../_blocks/'))

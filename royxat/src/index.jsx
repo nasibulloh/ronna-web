@@ -37,6 +37,7 @@ function Bosh() {
       <a className="nam" href={`./namuna/?theme=${theme}`}><img src="./bosh/namuna.jpg" alt="" width="1280" height="720" /><span><strong>Yangi redizayn: namuna</strong><i>Iplar kirishi va Ronna so'zi, 5 xizmat yo'nalishi, sohalar, mahsulotlar, ish tartibi va narx, kompaniya, ariza.</i><b>Ochish</b></span></a>
       <a className="nam" href="./xizmatlar/"><img src="./bosh/xizmatlar.jpg" alt="" width="1280" height="720" /><span><strong>Xizmatlar: 6 variant</strong><i>Haqiqiy sayt, mobil ilova va boshqaruv tizimi ekranlari. Hammasi o'zi ishlab turadi.</i><b>Tanlash</b></span></a>
       <h2 className="bol">Hozirgi 13 ta dizayn</h2>
+      <p className="iz"><a href="./ux/"><b>Yangi: sayt uchun uch xil UX</b></a>. Bosib ko'rish va solishtirish uchun.</p>
       <p className="iz">Har dizayn ikki holatda: <b>Varaq</b>da xizmatlar qog'ozdek ustma-ust tushadi, <b>Almashuv</b>da uchib kelib almashadi.</p>
       <ul>{DESIGNS.map(d => (
         <li key={d.id}><a className="im" href={`./${d.id}/?theme=${theme}`}><img src={`./bosh/${d.id}.jpg`} alt="" width="1280" height="720" loading="lazy" /></a><h2>{d.name}{d.yangi && <em>Yangi</em>}</h2><p>{d.text}</p>
