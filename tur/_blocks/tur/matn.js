@@ -216,6 +216,7 @@
     ai: { nom: 'AI mahsulotlar', qisqa: 'AI mahsulotlar', en: 'AI products', fon: 'tun', uy: 0,
       lead: "Kamera, sun'iy yo'ldosh va tibbiy suratdan ma'no chiqaradigan tizimlar.",
       manba: "Videolar: Intel IoT DevKit sample-videos (CC BY 4.0, kesilgan va kichraytirilgan) va Mixkit. Sun'iy yo'ldosh suratlari: Copernicus Sentinel-2. Yo'l va kanallar: OpenStreetMap. Shamol: NOAA GFS. Tibbiy surat: Wikimedia Commons.",
+      sohalar: [['shahar', "Shahar xo'jaligi"], ['zavod', 'Zavod'], ['qurilish', 'Qurilish'], ['salomatlik', "Sog'liqni saqlash"]],
       yana: ['Zavod sifat nazorati', 'Qurilish nazorati', "Javondagi mahsulot sanog'i", 'Haydovchi nazorati', 'Shahar xizmatlari'],
       mahsulotlar: [
         { id: 'kamera', nom: 'Kamera nazorati',

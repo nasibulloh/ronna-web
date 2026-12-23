@@ -55,3 +55,4 @@
 
 /* the kept place of the portfolio */
 .xo-joy{display:flex;flex-wrap:wrap;gap:20px 6vw;align-items:end;justify-content:space-between;padding:12vh max(24px,4vw);background:#F2F1EE;color:#0B0B0C;font-family:var(--font-sans);scroll-margin-top:60px}.xo-joy h2{margin:0;font-size:clamp(44px,7vw,120px);line-height:1;letter-spacing:-.055em}.xo-joy p{margin:0;font-size:clamp(17px,1.4vw,22px);line-height:1.45;color:#5E5E63}.xo-joy b{display:block;font-size:clamp(24px,2.2vw,36px);letter-spacing:-.03em;color:#E10014}
+.xo-joy{margin-top:64px}
