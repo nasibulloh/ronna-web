@@ -128,7 +128,7 @@ function rows(DOT) {
 }
 const mark = { S: FORM.word ? .0142 : .02, W: FORM.word ? 480 : 104 };
 function make(DOT) {
-  seed = 7; const mark = rows(DOT), NR = mark.out.length, NS = Math.round(FORM.n * (DOT ? (SMALL ? 1.7 : 4.6) : SMALL ? .8 : 1.6)), N = NR + NS;
+  seed = 7; const mark = rows(DOT), NR = mark.out.length, NS = Math.round(FORM.n * (DOT ? (SMALL ? (SHAKL === 'oqim' ? 2.4 : 1.7) : SHAKL === 'oqim' ? 7.5 : 4.6) : SMALL ? .8 : 1.6)), N = NR + NS;
   const q = new THREE.InstancedBufferGeometry(); { const sg = DOT ? 1 : SMALL ? 4 : 8, v = [], ix = []; for (let i = 0; i <= sg; i++) { const x = i / sg * 2 - 1; v.push(x, -1, 0, x, 1, 0); if (i < sg) { const k = i * 2; ix.push(k, k + 2, k + 3, k, k + 3, k + 1); } } q.setAttribute('position', new THREE.BufferAttribute(new Float32Array(v), 3)); q.setIndex(ix); } q.instanceCount = N;
 const aR = new Float32Array(N * 4), aT = new Float32Array(N * 3), aM = new Float32Array(N * 4), aC = new Float32Array(N * 4), aW = new Float32Array(N * 3);
 for (let i = 0; i < N; i++) {
@@ -182,9 +182,10 @@ const mat = new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, alph
   void main(){ vec2 p = vec2(max(0., abs(vU.x) * vL - (vL - 1.)), vU.y); float d = length(p), aa = fwidth(d) + .001, a = 1. - smoothstep(1. - aa, 1., d); if (a < .05) discard; gl_FragColor = vec4(vC, a); }` });
 const mesh = new THREE.Mesh(q, mat); mesh.frustumCulled = false; mesh.renderOrder = 1; return { mesh, q, mat, NR, NS };
 }
-let DOT = Q.get('zarra') === 'chang', cur = make(DOT), q = cur.q; scene.add(cur.mesh);
+// owner's choice (2026-12-23): Girdob = star dust, To'lqin = fine dashes; ?tanlov brings the comparison switch back
+let DOT = (Q.get('zarra') || (SHAKL === 'girdob' || SHAKL === 'oqim' ? 'chang' : 'chiziq')) === 'chang', cur = make(DOT), q = cur.q; scene.add(cur.mesh);
 function setDot(v) { if (v === DOT) return; DOT = v; scene.remove(cur.mesh); cur.q.dispose(); cur.mat.dispose(); cur = make(DOT); q = cur.q; scene.add(cur.mesh); slow = 0; n = 41; }
-{ const b = document.createElement('div'); b.className = 'zar'; b.setAttribute('role', 'group'); b.setAttribute('aria-label', "Zarralar ko'rinishi"); b.innerHTML = '<button type="button">Mayda chiziq</button><button type="button">Kosmik chang</button>'; const bs = [...b.children], on = () => bs.forEach((x, i) => x.setAttribute('aria-pressed', (i === 1) === DOT)); bs.forEach((x, i) => x.onclick = () => { setDot(i === 1); on(); }); on(); stage.appendChild(b); }
+if (Q.has('tanlov')) { const b = document.createElement('div'); b.className = 'zar'; b.setAttribute('role', 'group'); b.setAttribute('aria-label', "Zarralar ko'rinishi"); b.innerHTML = '<button type="button">Mayda chiziq</button><button type="button">Kosmik chang</button>'; const bs = [...b.children], on = () => bs.forEach((x, i) => x.setAttribute('aria-pressed', (i === 1) === DOT)); bs.forEach((x, i) => x.onclick = () => { setDot(i === 1); on(); }); on(); stage.appendChild(b); }
 
 /* dust, soft light in the air, the red bar of the mark, the dark ball inside planet / black hole */
 const dustG = new THREE.BufferGeometry(), dp = new Float32Array(900 * 3); for (let i = 0; i < 900; i++) dp.set([(rnd() - .5) * 44, (rnd() - .5) * 22, 7 - rnd() * 42], i * 3); dustG.setAttribute('position', new THREE.BufferAttribute(dp, 3));

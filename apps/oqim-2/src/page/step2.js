@@ -586,7 +586,8 @@
   let YZ = +root0.dataset.yozuv || 2; const yzBox = document.getElementById('yz');
   const letters = (f, n) => { if (f.n === n) return; f.n = n; f.tx.textContent = f.w.slice(0, n); f.rs.textContent = f.w.slice(n); f.el.classList.toggle('wr', n > 0 && n < f.w.length); };
   function setYZ(v) { YZ = v; root0.dataset.yozuv = v; FW.forEach(f => { f.t0 = null; f.el.classList.remove('wr'); letters(f, f.w.length); f.el.style.setProperty('--ic', 0); f.ln.style.opacity = 0; }); fsize(); }
-  if (yzBox && FREE) { yzBox.hidden = false; const on = () => yzBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.value === root0.dataset.rang)); on(); yzBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { root0.dataset.rang = b.value; on(); } }); setTimeout(() => setYZ(YZ), 0); }
+  if (yzBox && FREE) { yzBox.hidden = !Q.has('tanlov');   // colour chosen: olov (owner, 2026-12-23)
+    const on = () => yzBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.value === root0.dataset.rang)); on(); yzBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { root0.dataset.rang = b.value; on(); } }); setTimeout(() => setYZ(YZ), 0); }
   const beads = FREE ? [0, 1, 2].map(() => { const b = document.createElement('i'); b.className = 'fd'; flw.append(b); return b; }) : [];
   function fsize() { if (FREE) FW.forEach(f => { f.el.style.fontSize = Math.max(MOBILE ? 15 : 20, f.z * (YZ === 3 ? .74 : 1) * (MOBILE ? 1.9 : 1) * W / 100).toFixed(1) + 'px'; f.bw = f.el.offsetWidth; f.bh = f.el.offsetHeight; f.ow = f.or.offsetWidth; }); }
   addEventListener('resize', () => setTimeout(fsize, 0)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fsize);
