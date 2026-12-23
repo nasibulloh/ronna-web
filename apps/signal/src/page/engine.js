@@ -83,6 +83,29 @@ const FORM = {
       return mix(c, vec3(1., .9, .84), step(.95, r.z)) * mix(.17, .95, smoothstep(.75, 3.6, gD));
     }`,
     cam: [[0, 0, 3.5, 12.4, 0, 0, 0, 33], [.16, -1.4, 2.9, 11, 0, 0, 0, 33], [.31, -3.8, 1.0, 7.2, .4, .1, 0, 27], [.46, -1.6, .8, 8.8, .1, 0, 0, 30], [.62, 0, .6, 9.6, 0, 0, 0, 42], [.8, 0, 0, 9.6, 0, 0, 0, 47], [1, 0, 0, 9, 0, 0, 0, 48]] }
+  ,/* Tuynuk (owner, 2026-12-23): Gargantua in star dust. Every grain of the disc is seen where its light arrives: the far side of the disc is bent
+      over the top of the hole, a second fainter image shows below, and a thin ring of light hugs the shadow (thin-lens formula) */
+  gargantua: { word: true, loop: 1, speed: .012, rush: .4, n: 15000, ball: 1.4, trail: 1, lens: 1, glsl: `
+    float gT, gD, gX, gL;
+    const float G = .56;
+    vec3 P(float s, vec4 r, float f){
+      if (r.w > .93) { gD = -1.; gX = 0.; return vec3(0.); }
+      float D = 3. + 9.5 * pow(r.y, 1.55); D += .16 * sin(D * 7.) + .07 * sin(D * 19.); gD = D; float b = r.x * 6.28318 + gT * 1.75 * pow(3. / D, 1.5); b += .05 * sin(3. * b + D);
+      vec3 p = vec3(cos(b), 0., -sin(b)) * D * G; gX = cos(b); p.y = (r.z - .5) * .03 * D * G; float t = .1; p.xy = mat2(cos(t), sin(t), -sin(t), cos(t)) * p.xy; return p;
+    }
+    vec3 lens(vec3 p, vec4 r){
+      gL = 1.; float De = length(uEye); vec3 d = -uEye / De;
+      if (gD < 0.) { vec3 e1 = normalize(cross(d, vec3(0., 1., 0.))), e2 = cross(e1, d); float a = r.x * 6.28318 + gT * .9, q = G * (2.63 + .2 * pow(r.y, 5.)); return (e1 * cos(a) + e2 * sin(a)) * q; }
+      float z = dot(p, d); if (z <= 0.) return p;
+      vec3 pe = (p - d * z) * De / (De + z); float b = length(pe); pe /= max(b, 1e-4); float E = 2.7 * G * z * De / (De + z), q = sqrt(b * b + 4. * E); bool two = r.z > .7; q = two ? .5 * (b - q) : .5 * (b + q);
+      gL = smoothstep(2.5 * G, 2.64 * G, abs(q)) * (two ? .75 : 1.); return pe * q;
+    }
+    vec3 C(vec4 r){
+      if (gD < 0.) return vec3(1., .8, .56) * .62;
+      vec3 c = mix(vec3(1., .84, .62), vec3(1., .52, .18), smoothstep(3., 5.4, gD)); c = mix(c, vec3(.92, .22, .06), smoothstep(5., 10.5, gD)); c = mix(c, vec3(1., .93, .84), step(.95, fract(r.z * 41.)));
+      return c * mix(.42, .95, smoothstep(3., 7., gD)) * mix(.72, 1.45, smoothstep(.9, -.9, gX));
+    }`,
+    cam: [[0, 0, 1.25, 13, 0, 0, 0, 33], [.14, -.8, 1.35, 11.8, 0, 0, 0, 33], [.28, -2.6, 1.9, 8.6, .1, 0, 0, 29], [.42, -1, .8, 10.8, 0, 0, 0, 33], [.58, 0, .5, 11, 0, 0, 0, 38], [.76, 0, .2, 10.6, 0, 0, 0, 44], [1, 0, 0, 10.2, 0, 0, 0, 46]] }
 }[SHAKL];
 
 /* ---------- the mark: rows of dashes cut out of the logo ---------- */
@@ -105,7 +128,7 @@ const DUST = `
   float ez(float t){ t = clamp(t, 0., 1.); return t * t * t * (t * (t * 6. - 15.) + 10.); }
   void main(){
     float f = uF, s = ${FORM.lock ? 'fract(uPh)' : `fract(aR.x + aM.w * uPh${FORM.loop ? ' * (.6 + .8 * aR.z)' : ''})`}, k = ez((f - aM.x) / aM.y);
-    ${FORM.trail ? 'gT = uT;' : ''} vec3 p = P(s, aR, f);${FORM.trail ? ' vec3 own = C(aR); gT = uT - .05; vec3 pb = P(s, aR, f) - p;' : ''} vec3 dr = vec3(sin(uT * .31 + aR.y * 40.), cos(uT * .27 + aR.z * 40.), sin(uT * .23 + aR.w * 40.));
+    ${FORM.trail ? 'gT = uT;' : ''} vec3 p = P(s, aR, f);${FORM.lens ? ' p = lens(p, aR);' : ''}${FORM.trail ? (FORM.lens ? ' vec3 own = C(aR) * gL; gT = uT - .05; vec3 pb = lens(P(s, aR, f), aR) - p;' : ' vec3 own = C(aR); gT = uT - .05; vec3 pb = P(s, aR, f) - p;') : ''} vec3 dr = vec3(sin(uT * .31 + aR.y * 40.), cos(uT * .27 + aR.z * 40.), sin(uT * .23 + aR.w * 40.));
     p += (fract(vec3(aR.y * 91.7, aR.z * 57.3, aR.w * 73.1)) - .5) * float(${FORM.trail ? .05 : .34}) + dr * float(${FORM.trail ? .012 : .05});
     float lit = 1.; ${FORM.loop ? '' : 'lit *= smoothstep(0., .1, s) * smoothstep(1., .92, s);'}
     if (aM.z < .5) lit *= 1. - smoothstep(.57, .77, f); if (aM.z > 1.5) lit *= pow(max(0., 1. - k), 1.5);
@@ -213,7 +236,7 @@ const barG = glow(0xd0000f, 0); barG.scale.set(barH * 3.4, barH * 2.7, 1); barG.
 const barH2 = glow(0xff1420, 0); barH2.scale.set(barH * .62, barH * 1.5, 1); barH2.position.set(barX, 0, -.4);
 let ball = null; if (FORM.ball) { ball = new THREE.Mesh(new THREE.SphereGeometry(FORM.ball, 64, 48), new THREE.MeshBasicMaterial({ color: 0x030304 })); scene.add(ball); }
 const core = SHAKL === 'kvazar' ? [glow(0xff2a12, 0), glow(0xffb48a, 0)] : null; if (core) core.forEach(c => c.renderOrder = 3);
-const mood = glow(FORM.word ? 0xb8101c : 0x9a0c18, 0);   // the light of the formation itself
+const mood = glow(SHAKL === 'gargantua' ? 0xa8480e : FORM.word ? 0xb8101c : 0x9a0c18, 0);   // the light of the formation itself
 
 /* ---------- sizes, quality ---------- */
 const comp = R3 && new EffectComposer(R3, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 })); let bloom;
@@ -226,7 +249,7 @@ const K = FORM.cam;
 function camAt(f) { let i = 0; while (i < K.length - 2 && f > K[i + 1][0]) i++; const a = K[i], b = K[i + 1], h = b[0] - a[0], t = cl((f - a[0]) / h), p = K[i - 1] || a, n = K[i + 2] || b, o = [];
   for (let j = 1; j < 8; j++) { const m1 = i ? (b[j] - p[j]) / (b[0] - p[0]) * h : 0, m2 = i + 2 < K.length ? (n[j] - a[j]) / (n[0] - a[0]) * h : 0, t2 = t * t, t3 = t2 * t; o.push((2 * t3 - 3 * t2 + 1) * a[j] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * b[j] + (t3 - t2) * m2); } return o; }
 /* the picture moves aside for the words by shifting the lens, so nothing is ever cut at an edge */
-const PAN = { oqim: [[0, 0, .1], [.24, 0, .1], [.33, 0, .12], [.52, 0, .1], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], sayyora: [[0, .2, .06], [.2, .2, .06], [.34, -.1, .02], [.52, -.1, .02], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], girdob: [[0, .12, .06], [.24, .12, .06], [.34, -.1, .06], [.54, -.1, .04], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], kvazar: [[0, .19, .01], [.18, .19, .01], [.32, -.13, .05], [.5, -.13, .05], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], tolqin: [[0, 0, .06], [.24, 0, .06], [.34, 0, .1], [.54, 0, .06], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], galaktika: [[0, .15, -.02], [.18, .15, -.02], [.3, .14, -.03], [.42, .17, 0], [.57, .17, 0], [.74, 0, .2], [1, 0, .2]] }[SHAKL];
+const PAN = { oqim: [[0, 0, .1], [.24, 0, .1], [.33, 0, .12], [.52, 0, .1], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], sayyora: [[0, .2, .06], [.2, .2, .06], [.34, -.1, .02], [.52, -.1, .02], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], girdob: [[0, .12, .06], [.24, .12, .06], [.34, -.1, .06], [.54, -.1, .04], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], kvazar: [[0, .19, .01], [.18, .19, .01], [.32, -.13, .05], [.5, -.13, .05], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], tolqin: [[0, 0, .06], [.24, 0, .06], [.34, 0, .1], [.54, 0, .06], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], gargantua: [[0, .17, 0], [.18, .17, 0], [.3, .15, -.02], [.42, .17, 0], [.57, .17, 0], [.74, 0, .2], [1, 0, .2]], galaktika: [[0, .15, -.02], [.18, .15, -.02], [.3, .14, -.03], [.42, .17, 0], [.57, .17, 0], [.74, 0, .2], [1, 0, .2]] }[SHAKL];
 const PANM = [[0, 0, .14], [.5, 0, .14], [.66, 0, .15], [1, 0, .15]];
 function panAt(f) { const A = asp > 1 ? PAN : PANM; for (let i = 1; i < A.length; i++) if (f <= A[i][0]) { const t = sm(A[i - 1][0], A[i][0], f); return [A[i - 1][1] + (A[i][1] - A[i - 1][1]) * t, A[i - 1][2] + (A[i][2] - A[i - 1][2]) * t]; } return A[A.length - 1].slice(1); }
 
@@ -266,9 +289,9 @@ function frame(now) {
   U.uEye.value.copy(eye); cam.getWorldDirection(U.uFwd.value); U.uPx.value = 2 * tan / (H * R3.getPixelRatio());
   const g = sm(.6, .75, f), lit = sm(.62, .78, f), pulse = 1 + (RM ? 0 : .08 * Math.sin(now * .0011)); const yarq = Math.exp(-Math.pow((f - .83) / .026, 2)), flare = sm(.88, 1, f) * .5 + 1.6 * yarq; bar.scale.y = Math.max(.001, g); bar.visible = g > .002; barM.material.uniforms.o.value = (.35 + .65 * lit) * (DOT ? .3 : 1); barG.material.uniforms.o.value = (.2 + .16 * flare) * lit * pulse; barH2.material.uniforms.o.value = (.3 + .5 * flare) * lit * pulse;
   air.material.uniforms.o.value = .09 * (1 - .6 * lit); air2.material.uniforms.o.value = .22 * (1 - .7 * lit);
-  if (ball) { const on = SHAKL === 'sayyora' ? 1 : sm(.3, .46, f), k = on * (1 - sm(.52, .64, f)); ball.visible = k > .01; ball.scale.setScalar(Math.max(.01, k) * (SHAKL === 'sayyora' ? 1 + .5 * sm(.42, .66, f) : 1)); }
-  { const s = SHAKL, k = 1 - sm(.5, .68, f); mood.quaternion.copy(cam.quaternion); mood.position.set(0, 0, 0); let o = 0, z = 9; if (s === 'sayyora') { o = .16; z = 12; } else if (s === 'galaktika') { o = .22; z = 8 + 4 * sm(.3, .5, f); } else if (s === 'girdob') { mood.position.set(3.6, .6, -50); o = .5; z = 34; } else if (s === 'kvazar') { o = .3; z = 14; const pl = 1 + (RM ? 0 : .07 * Math.sin(now * .004) + .04 * Math.sin(now * .0117)); core.forEach((c, i) => { c.quaternion.copy(cam.quaternion); c.position.set(0, 0, 0); c.scale.setScalar((i ? 1.5 : 4.6) * pl); c.material.uniforms.o.value = (i ? .95 : .3) * (1 - sm(.46, .6, f)); }); } else if (s === 'tolqin') { mood.position.set(4, 3, -34); o = .2; z = 64; } mood.scale.set(z, z * (s === 'tolqin' ? .45 : 1), 1); mood.material.uniforms.o.value = o * k * (DOT ? .45 : 1); }
-  dust.rotation.y = Math.sin(U.uT.value * .02) * .1; bloom.strength = .26 + .08 * lit + .5 * Math.exp(-Math.pow((f - .83) / .026, 2));
+  if (ball) { const on = SHAKL === 'sayyora' || SHAKL === 'gargantua' ? 1 : sm(.3, .46, f), k = on * (1 - sm(.52, .64, f)); ball.visible = k > .01; ball.scale.setScalar(Math.max(.01, k) * (SHAKL === 'sayyora' ? 1 + .5 * sm(.42, .66, f) : 1)); }
+  { const s = SHAKL, k = 1 - sm(.5, .68, f); mood.quaternion.copy(cam.quaternion); mood.position.set(0, 0, 0); let o = 0, z = 9; if (s === 'sayyora') { o = .16; z = 12; } else if (s === 'galaktika') { o = .22; z = 8 + 4 * sm(.3, .5, f); } else if (s === 'girdob') { mood.position.set(3.6, .6, -50); o = .5; z = 34; } else if (s === 'gargantua') { o = .13; z = 14; } else if (s === 'kvazar') { o = .3; z = 14; const pl = 1 + (RM ? 0 : .07 * Math.sin(now * .004) + .04 * Math.sin(now * .0117)); core.forEach((c, i) => { c.quaternion.copy(cam.quaternion); c.position.set(0, 0, 0); c.scale.setScalar((i ? 1.5 : 4.6) * pl); c.material.uniforms.o.value = (i ? .95 : .3) * (1 - sm(.46, .6, f)); }); } else if (s === 'tolqin') { mood.position.set(4, 3, -34); o = .2; z = 64; } mood.scale.set(z, z * (s === 'tolqin' ? .45 : 1), 1); mood.material.uniforms.o.value = o * k * (DOT ? .45 : 1); }
+  dust.rotation.y = Math.sin(U.uT.value * .02) * .1; bloom.strength = (SHAKL === 'gargantua' ? .1 : .26) + .08 * lit + .5 * Math.exp(-Math.pow((f - .83) / .026, 2));
   comp.render(dt); words(f, now); if (window.RonnaYulduz) { v3.set(0, 0, 0).project(cam); RonnaYulduz.frame(f, now, dt, (v3.x * .5 + .5) * W, (.5 - v3.y * .5) * H, Math.min(1, v * 5)); } if (n++ === 1) bootDone();
   // keep it smooth on weaker machines: fewer pixels first, then fewer dashes
   if (n > 40 && pin === null) { slow += ((raw > .024 ? 1 : 0) - slow) * .03; if (slow > .6 && n % 60 === 0) { if (q01 > .6) { q01 -= .15; size(); } else if (q.instanceCount > cur.NR + cur.NS * .4) q.instanceCount = Math.round(q.instanceCount * .85); slow = 0; } }

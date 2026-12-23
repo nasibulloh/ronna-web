@@ -1,4 +1,6 @@
-/* header colours follow the surface under the header (light theme: black story, light page) */
-(() => { const m = document.getElementById('main'), h = document.documentElement;
-  const f = () => h.classList.toggle('on-page', m.getBoundingClientRect().top < 44);
-  addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f(); })();
+/* shared information body (./_blocks/body): mounted in idle time after the story is up; it brings the ring, FAQ, form and footer */
+(() => {
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)), el = document.getElementById('body');
+  const go = () => window.RonnaBody ? RonnaBody.mount(el, { forma: 'yulduz', categories: 'almashuv' }) : setTimeout(go, 200);
+  addEventListener('load', () => idle(go, { timeout: 1500 }));
+})();

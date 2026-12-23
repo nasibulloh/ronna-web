@@ -11,3 +11,5 @@ h2 em{font-style:normal;font-size:14px;font-weight:600;letter-spacing:0;backgrou
 
 .iz{margin:0 0 28px;font-size:18px;line-height:1.5;opacity:.85;max-width:60ch}
 .two{display:flex;gap:8px;margin-top:14px}.two a{flex:1;display:block;text-align:center;font-weight:700;font-size:16px;padding:12px 16px;border-radius:99px;border:1px solid currentColor;text-decoration:none;color:inherit}.two a:first-child{background:#E10014;border-color:#E10014;color:#fff}
+
+.bol{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.035em;line-height:1.1;margin:76px 0 10px}.top+.bol{margin-top:0}.uch{grid-template-columns:repeat(3,minmax(0,1fr))}.two.bir a:first-child{background:none;border-color:currentColor;color:inherit}@media(max-width:900px){.uch{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.uch{grid-template-columns:1fr}}
