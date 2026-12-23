@@ -231,7 +231,7 @@
     return '<div class="rbp-act">' +
       (ready ? '<a class="rbp-b pri" href="' + esc(safeHref(p.href)) + '">Ko\'rish ' + ARROW + '</a>' : '') +
       (inDialog ? '' : '<button type="button" class="rbp-b ' + (ready ? 'ghost' : 'sec') + '" data-open="' + esc(p.id) + '">Batafsil</button>') +
-      '<a class="rbp-b ' + (ready ? 'sec' : 'pri') + '" href="#aloqa" data-xizmat="' + esc(p.tag || '') + '" data-note="' + esc(note) + '">Taklif so\'rash ' + ARROW + '</a></div>';
+      '<a class="rbp-b ' + (ready ? 'sec' : 'pri') + '" href="#aloqa" data-xizmat="' + esc(p.tag || '') + '" data-note="' + esc(note) + '">Loyihani boshlash ' + ARROW + '</a></div>';
   }
   var badge = function (p) { return p.status === 'tayyor' && safeHref(p.href) ? '' : '<span class="rbp-badge"><i></i>Tez orada</span>'; };
 

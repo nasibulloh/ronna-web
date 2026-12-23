@@ -356,3 +356,5 @@ html[data-confirm-debug] .rb-body [data-confirm="owner"]{outline:2px dashed #E10
 .rb-talk a{display:inline-flex;gap:10px;align-items:center;font-weight:650;font-size:18px;color:var(--signal)!important}
 @media(max-width:760px){.rb-talk details>div{grid-template-columns:1fr}.rb-talk summary{padding:20px 44px 20px 0}}
 .rb-body .rb-morelink{margin:clamp(28px,4vw,56px) auto 0;text-align:center;font-size:clamp(18px,1.5vw,22px);font-weight:650}.rb-morelink a{display:inline-flex;gap:10px;align-items:center;color:var(--ink)}.rb-morelink a:hover{color:var(--signal)}
+
+.rb-form__t{margin:0;font-size:clamp(24px,2vw,32px);letter-spacing:-.03em;font-weight:700}.rb-form .rn-label i{font-style:normal;font-weight:400;color:var(--ink-muted)}

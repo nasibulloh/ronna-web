@@ -180,8 +180,8 @@ html[data-confirm-debug] [data-confirm="owner"]{outline:2px dashed #E10014;outli
 .s1{left:var(--pad);right:var(--pad);bottom:8vh}
 .s1 .row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px;flex-wrap:wrap}
 .s2{right:var(--pad);bottom:10vh;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
-.s3{right:var(--pad);bottom:12vh;width:min(40vw,700px)}
-.s3 h2{font-size:clamp(56px,4.7vw,88px)}
+.s3{right:var(--pad);bottom:12vh;width:min(33vw,600px)}
+.s3 h2{font-size:clamp(48px,4.2vw,80px)}
 .s4{left:var(--pad);top:50%;transform:translateY(-46%);width:min(40vw,640px)}
 .s4 .sub{margin-top:28px}
 .s4 .cta{margin-top:32px}

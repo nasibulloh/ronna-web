@@ -28,10 +28,10 @@
   // one small part flies from panel k to panel k+1 (stage %, [x,y]); dark = code-like. Cycles.
   var FLY = [   // plain words only (no code). a/b = % inside the outgoing / incoming panel's picture, so a chip never sits on text
     { t: '<i></i>Yangi ariza', a: [70, 72], b: [30, 30] },
-    { t: '<i></i>Shartnoma tasdiqlandi', a: [62, 28], b: [40, 70] },
+    { t: '<i></i>Shartnoma imzolandi', a: [62, 28], b: [40, 70] },
     { t: "<i></i>To'lov qabul qilindi", a: [34, 30], b: [64, 72] },
-    { t: '<i></i>Mijozga javob berildi', a: [30, 74], b: [62, 26], dark: 1 },
-    { t: '<i></i>Hodisa aniqlandi', a: [68, 66], b: [36, 34] },
+    { t: '<i></i>Hisobot yuborildi', a: [30, 74], b: [62, 26], dark: 1 },
+    { t: '<i></i>Testlar bajarildi', a: [68, 66], b: [36, 34] },
     { t: '<i></i>Yangi versiya ishga tushdi', a: [60, 34], b: [34, 66], dark: 1 }
   ];
 
@@ -50,7 +50,7 @@
     var num = '<div class="rb-deck__num"><i></i>' + pad(i + 1) + (g.en ? '<span class="rb-deck__en">' + esc(g.en) + '</span>' : '') + '</div>';   // en: the professional name, small
     var head = '<h3 class="rb-deck__h">' + esc(hp[0]) + (hp[1] ? '<span style="--l2:' + hp[1].length + '">' + esc(hp[1]) + '</span>' : '') + '</h3>';
     var lead = '<p class="rb-deck__lead">' + esc(g.lead) + '</p>' + (g.eg ? '<p class="rb-deck__eg"><b>Masalan:</b> ' + esc(g.eg) + '</p>' : '');   // eg: examples in client words
-    var cta = '<div class="rb-deck__cta"><button type="button" class="rn-btn rn-btn--primary rb-deck__in" data-enter="' + esc(g.id) + '">Ichiga kirish <span class="rn-ar">→</span></button></div>';
+    var cta = '<div class="rb-deck__cta"><button type="button" class="rn-btn rn-btn--primary rb-deck__in" data-enter="' + esc(g.id) + '">Batafsil <span class="rn-ar">→</span></button></div>';
     var dark = look === 'v1' && P && P.forceDark;   // v1 follows the page theme unless opts.followTheme === false
     return '<article class="rb-deck__panel rb-deck__panel--' + look + '" data-i="' + i + '" data-g="' + esc(g.id) + '" aria-label="' + esc(g.title) + '" style="--lw:' + longest(g.title) + ';--tl:' + g.title.length + '"' + (dark ? ' data-theme="dark"' : '') + '>' +
       '<div class="rb-deck__card"><div class="rb-deck__light"></div></div>' +
@@ -104,7 +104,7 @@
     if (opts.theme === 'light' || opts.theme === 'dark') sec.setAttribute('data-theme', opts.theme);
     var showIntro = opts.intro !== false;
     var allHref = opts.allHref || '';   // no link by default: the solutions page does not exist yet
-    sec.innerHTML = (showIntro ? '<div class="rb-deck__intro"><div><div class="rn-eyebrow">Xizmatlarimiz</div><h2>Har qanday soha, <span>bitta jamoa.</span></h2></div><p>Har bir xizmat ichida tayyor yechimlar bor. Pastga aylantiring va o\'zingizga keragini tanlang.</p></div>' : '') +
+    sec.innerHTML = (showIntro ? '<div class="rb-deck__intro"><div><div class="rn-eyebrow">Xizmatlarimiz</div><h2>Xizmatlar</h2></div><p>Har bir xizmat ichida tayyor yechimlar bor. Pastga aylantiring va o\'zingizga keragini tanlang.</p></div>' : '') +
       '<div class="rb-deck__ovw"></div>' +
       '<div class="rb-deck__track"><div class="rb-deck__stage">' +
       '<div class="rb-deck__panels">' + list.map(function (g, i) { return panelHTML(g, i, P); }).join('') + '</div>' +

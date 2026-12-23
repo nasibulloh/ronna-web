@@ -23,7 +23,7 @@ function Bosh() {
       </div>
       <p className="iz">Har dizayn ikki holatda: <b>Varaq</b>da xizmatlar qog'ozdek ustma-ust tushadi, <b>Almashuv</b>da uchib kelib almashadi.</p>
       <ul>{DESIGNS.map(d => (
-        <li key={d.id}><a className="im" href={`./${d.id}/?theme=${theme}`}><img src={`./bosh/${d.id}.jpg`} alt="" width="1280" height="760" loading="lazy" /></a><h2>{d.name}</h2><p>{d.text}</p>
+        <li key={d.id}><a className="im" href={`./${d.id}/?theme=${theme}`}><img src={`./bosh/${d.id}.jpg`} alt="" width="1280" height="720" loading="lazy" /></a><h2>{d.name}</h2><p>{d.text}</p>
           <div className="two" role="group" aria-label={`${d.name}: xizmatlar o'tishi`}><a href={`./${d.id}/?theme=${theme}`}>Varaq</a><a href={`./${d.id}-2/?theme=${theme}`}>Almashuv</a></div></li>
       ))}</ul>
     </main>

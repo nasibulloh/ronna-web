@@ -49,7 +49,7 @@
   var catReady = loadJS('catalog/catalog.js', function () { return !!window.RonnaCatalog; });
   // the words shared with the opening (button, menu) come from shared/copy.js, written once for every design
   var copyReady = loadJS('shared/copy.js', function () { return !!window.RonnaCopy; });
-  function ctaWord() { var C = window.RonnaCopy; return C && C.cta && C.cta.main ? C.cta.main[0] : "Taklif so'rash"; }
+  function ctaWord() { var C = window.RonnaCopy; return C && C.cta && C.cta.main ? C.cta.main[0] : "Loyihani boshlash"; }
   function ctaHTML() { return '<span data-rb-cta>' + esc(ctaWord()) + '</span>'; }
   function navList() {
     var C = window.RonnaCopy;
@@ -58,84 +58,84 @@
 
   /* ---------------- fixed text (plain Uzbek; promises marked for the owner) ---------------- */
   var STEPS = [
-    ['Tahlil', "Ishingizni, muammoni va maqsadni o'rganamiz.",
-      "Siz bilan suhbatlashib, nima qurilishini birga aniqlaymiz.", ['Bosqichlar rejasi va aniq narx hisobi.', 1],
-      "Ishingiz qanday borishini aytib berish va bor hujjatlar."],
-    ['Dizayn', 'Tizim qanday ko\'rinishini chizamiz.',
-      "Ekranlarni chizamiz va sinab ko'riladigan namuna tayyorlaymiz.", ["Tizimni qurishdan oldin ko'rasiz va sinab ko'rasiz.", 0],
-      "Namunaga fikringiz va roziligingiz."],
-    ['Ishlab chiqish', 'Bosqichma-bosqich quramiz.',
-      "Tizimni qismma-qism quramiz.", ["Har bosqich oxirida ishlaydigan natijani ko'rasiz.", 0],
-      "Har bosqich natijasini ko'rib, fikr aytish."],
-    ['Ishga tushirish', 'Sinov, himoya tekshiruvi va ishga tushirish.',
-      "Tizimni sinaymiz, himoyasini tekshiramiz va ishga tushiramiz.", ['Ishlaydigan tizim.', 0],
-      "Tizim turadigan joy bo'yicha qaror va kerakli kirishlar."],
-    ["Qo'llab-quvvatlash", 'Kuzatuv, yangilash, rivojlantirish.',
-      "Tizim ishini kuzatamiz, yangilaymiz va kerak bo'lsa kengaytiramiz.", ['Ishga tushgandan keyin ham yoningizdamiz.', 1],
-      "Muammo yoki yangi g'oya bo'lsa, xabar berish."]
+    ['Tahlil', "Jarayon, talab va maqsadlarni aniqlaymiz.",
+      "Mas'ul xodimlaringiz bilan suhbat o'tkazamiz, jarayonlarni va mavjud tizimlarni tahlil qilamiz.", ["Texnik topshiriq, bosqichlar rejasi va xarajatlar hisobi.", 1],
+      "Jarayon egalari bilan uchrashuv va mavjud hujjatlar."],
+    ['Loyihalash', "Tizim tuzilishi va interfeysini loyihalaymiz.",
+      "Foydalanuvchi yo'llari, ekranlar va tizim arxitekturasini ishlab chiqamiz.", ["Sinab ko'riladigan prototip va tasdiqlangan dizayn.", 0],
+      "Prototip bo'yicha fikr va tasdiq."],
+    ['Ishlab chiqish', "Tizimni bosqichma-bosqich quramiz.",
+      "Har bosqichda funksiyalarning tayyor qismini yaratamiz va ko'rsatib boramiz.", ["Har bosqich yakunida ishlaydigan versiya.", 0],
+      "Bosqich natijasini ko'rib chiqish."],
+    ['Sinov va ishga tushirish', "Sifat va xavfsizlikni tekshirib, ishga tushiramiz.",
+      "Funksional, yuklama va xavfsizlik sinovlarini o'tkazamiz, ma'lumotlarni ko'chiramiz.", ["Ishga tushirilgan tizim va o'qitilgan xodimlar.", 0],
+      "Server va kirish huquqlari bo'yicha qaror."],
+    ["Qo'llab-quvvatlash", "Kuzatamiz, yangilaymiz, rivojlantiramiz.",
+      "Tizim holatini kuzatamiz, murojaatlarga javob beramiz va yangi funksiyalar qo'shamiz.", ["Kelishilgan shartlar asosida texnik xizmat.", 1],
+      "Murojaat va yangi talablar."]
   ];
   // the animated process (shared path block, opts.process === 'path'): same five steps in plain words, no commands
   var PATH_STEPS = [
-    { t: 'Tahlil', d: "Ishingizni, muammoni va maqsadni o'rganamiz. Bosqichlar rejasi va aniq narx hisobini olasiz." },
-    { t: 'Dizayn', d: "Ekranlarni chizamiz va sinab ko'riladigan namuna tayyorlaymiz: tizimni qurishdan oldin ko'rasiz." },
-    { t: 'Ishlab chiqish', d: "Tizimni qismma-qism quramiz. Har bosqich oxirida ishlaydigan natijani ko'rasiz." },
-    { t: 'Ishga tushirish', d: "Sinov, himoya tekshiruvi va ishga tushirish." },
-    { t: "Qo'llab-quvvatlash", d: "Tizim ishini kuzatamiz, yangilaymiz va kerak bo'lsa kengaytiramiz." }
+    { t: 'Tahlil', d: "Jarayon va talablarni aniqlaymiz. Texnik topshiriq, bosqichlar rejasi va xarajatlar hisobini olasiz." },
+    { t: 'Loyihalash', d: "Arxitektura, dizayn va sinab ko'riladigan prototip tayyorlaymiz." },
+    { t: 'Ishlab chiqish', d: "Tizimni bosqichma-bosqich quramiz. Har bosqich yakunida ishlaydigan versiyani ko'rasiz." },
+    { t: 'Sinov va ishga tushirish', d: "Sifat va xavfsizlik sinovlari, ma'lumotlarni ko'chirish, xodimlarni o'qitish." },
+    { t: "Qo'llab-quvvatlash", d: "Tizim holatini kuzatamiz, yangilaymiz va rivojlantiramiz." }
   ];
   // plain words for the labels inside the path picture (the block file stays as its owner wrote it)
   var PATH_WORDS = [['.pp-tag', 'eskiz'], ['.pp-ver', 'qurilmoqda'], ['.pp-upd', 'yangilanish'], ['.pp-checks span:nth-child(1)', 'sinov'],
     ['.pp-checks span:nth-child(2)', 'himoya'], ['.pp-checks span:nth-child(3)', 'ishga tushdi'], ['.pp-map .eta', "Kuryer yo'lda <small>· demo</small>"]];
   var DELIV = [
-    ['Ishlaydigan tizim', "Sinovdan va xavfsizlik tekshiruvidan o'tgan, ishga tushirilgan.", 0],
-    ['Xodimlar uchun kirish', "Har bir xodim o'z vazifasi bo'yicha tizimga kiradi.", 1],
-    ["Qo'llanma", "Tizimdan qanday foydalanish yozib beriladi.", 1],
-    ["O'qitish", "Jamoangizga tizimda ishlashni o'rgatamiz.", 1],
-    ["Qo'llab-quvvatlash", "Ishga tushgandan keyin ham kuzatuv va yangilanishlar.", 1]
+    ['Ishlaydigan tizim', "Sifat va xavfsizlik sinovidan o'tgan, ishga tushirilgan.", 0],
+    ['Kirish huquqlari', "Har bir xodim o'z lavozimiga mos huquq bilan kiradi.", 1],
+    ['Hujjatlar', "Foydalanuvchi qo'llanmasi va texnik hujjatlar.", 1],
+    ["Xodimlarni o'qitish", "Jamoangiz uchun amaliy mashg'ulotlar.", 1],
+    ['Texnik xizmat', "Ishga tushgandan keyingi kuzatuv va yangilanishlar.", 1]
   ];
   var WAYS = [
-    { t: 'Tayyor tizimni olish', d: "O'zimiz qurayotgan tizimlardan birini olasiz, biz uni ishingizga moslaymiz.",
-      who: "Ishingiz mahsulotlarimizdan biriga o'xshasa: o'quv markazi, bank, kadrlar bo'limi.", b: "Ko'rib chiqish", href: '#portfolio' },
-    { t: 'Sizga moslab yaratish', d: "G'oyangizdan boshlab, faqat sizning ishingiz uchun yangi tizim quramiz.",
-      who: "Ishingiz o'ziga xos bo'lsa yoki tayyor yechim yetmasa.", b: 'cta', note: 'Sizga moslab yaratish', main: 1 },
-    { t: 'Bor tizimingizni yaxshilash', d: "Bor tizimingizni tekshiramiz, sun'iy intellekt qo'shamiz yoki qo'llab-quvvatlashga olamiz.",
-      who: "Tizimingiz bor, lekin sekin, eskirgan yoki qo'lda ish ko'p qolgan bo'lsa.", b: 'cta', note: 'Bor tizimni yaxshilash' }
+    { t: 'Tayyor mahsulot', d: "Ronna mahsulotlaridan birini olasiz, biz uni jarayonlaringizga moslaymiz va joriy qilamiz.",
+      who: "standart jarayonli tashkilotlar: o'quv markazi, bank, kadrlar bo'limi.", b: "Mahsulotlar", href: '#portfolio' },
+    { t: 'Buyurtma asosida ishlab chiqish', d: "Biznesingiz talablariga mos tizimni noldan loyihalaymiz va quramiz.",
+      who: "o'ziga xos jarayonlari bor yoki tayyor dastur yetarli bo'lmagan kompaniyalar.", b: 'cta', note: 'Buyurtma asosida ishlab chiqish', main: 1 },
+    { t: 'Mavjud tizimni rivojlantirish', d: "Tizimingizni audit qilamiz, modernizatsiya qilamiz yoki texnik xizmatga olamiz.",
+      who: "tizimi eskirgan, sekinlashgan yoki mas'ul jamoasi qolmagan kompaniyalar.", b: 'cta', note: 'Mavjud tizimni rivojlantirish' }
   ];
   var FAQ = [
-    ['Narxi qancha?', "Narx ish hajmiga bog'liq. Tahlildan keyin bosqichlar bo'yicha aniq narx hisobini beramiz.", 1],
-    ['Qancha vaqt ketadi?', "Muddat ishning hajmiga bog'liq. Uni ish boshlanishidan oldin birga kelishamiz va shartnomaga yozamiz.", 1],
-    ['Texnikani tushunmasam ham bo\'ladimi?', "Ha. Oddiy tilda gaplashamiz: siz ishingizni aytasiz, texnik tomonini biz hal qilamiz.", 1],
-    ['Ish qanday boshlanadi?', "Ariza qoldirasiz, biz siz bilan bog'lanamiz. Maqsad va muddatni aniqlab, tahlilni boshlaymiz.", 1],
-    ['Bizda dasturlar bor. Yangi tizim ular bilan ishlaydimi?', "Ha. Yangi tizimni bor dasturlaringizga ulaymiz: masalan 1C, Telegram, Payme yoki Google Sheets. Eski tizimni yangilash ham mumkin.", 0],
-    ['Tayyor tizimingizni olsa bo\'ladimi?', "Mahsulotlarimiz hozir tayyorlanmoqda va “Tez orada” deb belgilangan. Qiziqsangiz, ariza qoldiring: ishingizga qanday moslash mumkinligini birga ko'rib chiqamiz.", 1],
-    ['Ishga tushgandan keyin yordam berasizmi?', "Ha: kuzatuv, yangilanishlar va rivojlantirish. Shartlarini shartnomada kelishamiz.", 1]
+    ["Loyiha narxi qanday belgilanadi?", "Narx funksiyalar hajmi, integratsiyalar va talablarga bog'liq. Tahlildan so'ng har bosqich bo'yicha xarajatlar hisobini taqdim etamiz.", 1],
+    ["Loyiha qancha davom etadi?", "Muddat ish hajmiga qarab belgilanadi. Bosqichlar va muddatlar ish boshlanishidan oldin shartnomada qayd etiladi.", 1],
+    ["Texnik topshirig'imiz yo'q. Murojaat qilsak bo'ladimi?", "Ha. Biznes-tahlil o'tkazamiz va texnik topshiriqni siz bilan birga tayyorlaymiz.", 1],
+    ["Mavjud dasturlarimiz bilan integratsiya qilasizmi?", "Ha. 1C, bank-klient, to'lov tizimlari, Telegram va API'si bor boshqa dasturlarga ulaymiz. Eski tizimni modernizatsiya qilish ham mumkin.", 0],
+    ["Dastur va ma'lumotlar kimga tegishli bo'ladi?", "Dastur kodi va ma'lumotlarga egalik huquqi shartnomada aniq belgilanadi.", 1],
+    ["Tayyor mahsulotlaringizni sotib olsa bo'ladimi?", "Mahsulotlarimiz ishlab chiqilmoqda va “Tez orada” deb belgilangan. Ariza qoldiring: tashkilotingizga moslash imkoniyatini ko'rib chiqamiz.", 1],
+    ["Ishga tushirgandan keyin texnik xizmat ko'rsatasizmi?", "Ha: kuzatuv, xatolarni bartaraf etish, yangilash va rivojlantirish. Shartlari alohida kelishiladi.", 1]
   ];
   // problems in the client's own words -> how we solve them; click opens the fitting service (pic: picture to show if not the service's own)
   // the problems in client words -> how we solve them -> the service it opens -> the solution's own screen on the card.
   // One table for every design: [problem, solution, service id, scene (RonnaScenes), focus x, focus y, zoom]
   var PROBLEMS = [
-    ["Xodimlar bir xil ishni qo'lda qayta-qayta qiladi.", "Takroriy ishni tizim bajaradi, xodim faqat natijani tekshiradi.", 'avto', 'agent', .08, .42, 1.2],
-    ["Mijozlarning so'rovlari yo'qolib qoladi.", "Har bir murojaat bitta joyga tushadi: kim javob berayotgani va ish qay holatda ekani ko'rinib turadi.", 'tizim', 'crm', .08, .25, 1.22],
-    ['Hisobotni kutib o\'tiraman.', "Raqamlar o'zi yig'iladi, ularni istagan paytingizda ko'rasiz.", 'malumot', 'veb', .3, .55, 1.3],
-    ['Dasturlarimiz bir-biri bilan ishlamaydi.', "Ularni bir-biriga ulaymiz, ma'lumot o'zi almashadi.", 'avto', 'avto', .5, .45, 1.12],
-    ["Tizimimiz sekin ishlaydi yoki tez-tez to'xtaydi.", "Sababini tekshirib topamiz, tuzatamiz va keyin ham kuzatib turamiz.", 'audit', 'nazorat', .5, .4, 1.06],
-    ["G'oyam bor, lekin nimadan boshlashni bilmayman.", "G'oyani birga aniqlashtiramiz va kichik birinchi versiyadan boshlaymiz.", 'startap', 'jamoa', .5, .42, 1.05],
-    ["Sun'iy intellekt ishimizga nima berishini bilmayman.", "Ishingizni ko'rib, u foyda beradigan joyni ko'rsatamiz. Foydasi bo'lmasa, buni ham ochiq aytamiz.", 'ai', 'ai', .78, .45, 1.3],
-    ["Ma'lumotlarimiz xavfsizligidan xavotirdaman.", "Zaif joylarni topib yopamiz va kim nimaga kira olishini tartibga solamiz.", 'xavfsizlik', 'antifraud', .25, .45, 1.25]
+    ["Xodimlar vaqtining katta qismi takroriy ishlarga ketadi.", "Takroriy amallarni avtomatlashtiramiz, xodim faqat istisno holatlar va natijani nazorat qiladi.", 'avto', 'agent', .08, .42, 1.2],
+    ["Mijoz murojaatlari yo'qoladi yoki javobsiz qoladi.", "Barcha kanallardagi murojaatlar CRM tizimiga tushadi: mas'ul xodim, muddat va holat ko'rinadi.", 'tizim', 'crm', .08, .25, 1.22],
+    ["Rahbar hisobotni kunlab kutadi.", "Ko'rsatkichlar avtomatik yig'iladi va istalgan vaqtda bitta oynada ko'rinadi.", 'malumot', 'veb', .3, .55, 1.3],
+    ["Dasturlarimiz bir-biriga ulanmagan.", "Integratsiya qilamiz: ma'lumot bir marta kiritiladi va barcha tizimlarda yangilanadi.", 'avto', 'avto', .5, .45, 1.12],
+    ["Tizimimiz sekinlashgan yoki tez-tez to'xtaydi.", "Texnik audit o'tkazamiz, sabablarini bartaraf etamiz va doimiy kuzatuvni yo'lga qo'yamiz.", 'audit', 'nazorat', .5, .4, 1.06],
+    ["Mahsulot g'oyasi bor, lekin nimadan boshlash noaniq.", "G'oyani tahlil qilamiz, prototip tayyorlaymiz va birinchi versiya (MVP) rejasini tuzamiz.", 'startap', 'jamoa', .5, .42, 1.05],
+    ["Sun'iy intellekt biznesimizga qanday foyda berishi noma'lum.", "Jarayonlaringizni ko'rib, samara beradigan yo'nalishlarni ko'rsatamiz. Foydasi bo'lmasa, ochiq aytamiz.", 'ai', 'ai', .78, .45, 1.3],
+    ["Ma'lumotlar xavfsizligi bizni xavotirga soladi.", "Xavfsizlik auditini o'tkazamiz, zaifliklarni yopamiz va kirish huquqlarini tartibga solamiz.", 'xavfsizlik', 'antifraud', .25, .45, 1.25]
   ];
   // only what is fully in our hands; every line waits for the owner
   var GUARANTEE = [
-    "Nima qilinishi, narxi va muddati ish boshlanishidan oldin shartnomada yoziladi.",
-    "Har bosqichni o'zingiz ko'rib tasdiqlaysiz, keyin davom etamiz.",
-    "Topshirishdan oldin tizim sinovdan o'tadi, natijasini sizga ko'rsatamiz.",
-    "Bizning xatomiz bo'lsa, o'zimiz tuzatamiz. Kafolat muddati shartnomada yoziladi.",
-    "Qo'limizdan kelmaydigan ishni va'da qilmaymiz va buni boshidayoq ochiq aytamiz."
+    "Ish hajmi, narx va muddat ish boshlanishidan oldin shartnomada qayd etiladi.",
+    "Har bosqich natijasi sizga ko'rsatiladi va faqat tasdig'ingizdan so'ng keyingisiga o'tiladi.",
+    "Topshirishdan oldin tizim sinovdan o'tkaziladi, natijalari sizga taqdim etiladi.",
+    "Bizning xatomiz tufayli yuzaga kelgan nosozliklarni kafolat muddatida o'zimiz bartaraf etamiz.",
+    "Bajara olmaydigan ishni zimmamizga olmaymiz va buni boshidayoq ochiq aytamiz."
   ];
-  var NOT_PROMISED = "Savdongiz necha foizga oshishini va'da qilmaymiz: bu faqat tizimga bog'liq emas.";
+  var NOT_PROMISED = "Savdo o'sishini foizda va'da qilmaymiz: natija faqat dasturga bog'liq emas.";
   // the slogan lives in shared/copy.js (RonnaCopy.slogan); RonnaBody.slogan = '…' still overrides it on one page
-  var sloganSet = false, slogan = (window.RonnaCopy && RonnaCopy.slogan) || 'Muammodan yechimgacha.';
+  var sloganSet = false, slogan = (window.RonnaCopy && RonnaCopy.slogan) || 'Biznes uchun IT yechimlar.';
   // order form choices: label in plain words, value = shared CTA tag
-  var TAGS = [['Mobil ilova', 'Mobil ilova'], ['Sayt yoki onlayn tizim', 'Veb-platforma'], ['Avtomatlashtirish', 'Avtomatlashtirish'],
-    ['Boshqaruv tizimi', 'CRM'], ["Sun'iy intellekt", 'AI'], ['Tekshiruv va yaxshilash', 'Tekshiruv va yaxshilash'], ['Hali bilmayman', '']];
+  var TAGS = [['Mobil ilova', 'Mobil ilova'], ['Sayt yoki veb-platforma', 'Veb-platforma'], ['Avtomatlashtirish', 'Avtomatlashtirish'],
+    ['ERP yoki CRM', 'CRM'], ["Sun'iy intellekt", 'AI'], ['Audit va texnik xizmat', 'Tekshiruv va yaxshilash'], ['Maslahat kerak', '']];
   var SECTIONS = [
     { id: 'xizmatlar', label: 'Xizmatlar' }, { id: 'portfolio', label: 'Portfolio' },
     { id: 'jarayon', label: 'Jarayon' }, { id: 'savollar', label: 'Savollar' }
@@ -167,7 +167,7 @@
   function staticHTML() {
     return '' +
     '<section class="rb-sec rb-sec--prob" id="muammolar" aria-labelledby="muammolar-h">' +
-      head('muammolar', 'Muammo va yechim', 'Qanday muammoni hal qilamiz', "Ishingizda shulardan biri bormi? Bosing: qaysi xizmat yordam berishini ko'rasiz.") +
+      head('muammolar', 'Muammo va yechim', 'Qanday vazifalarni hal qilamiz', "Vaziyatingizga yaqinini tanlang va tavsiya etiladigan yechimni ko'ring.") +
       '<ul class="rb-probs">' + PROBLEMS.map(function (p, i) {
         var sc = p.slice(3);
         return '<li class="rb-rv"><a class="rb-prob" href="#yonalish/' + p[2] + '" data-open="' + p[2] + '">' +
@@ -176,22 +176,22 @@
           '<p class="rb-prob__a"><span>Yechim</span>' + p[1] + '</p>' +
           '<span class="rb-prob__go" data-rb-title="' + p[2] + '">Batafsil</span>' + ARR + '</a></li>';
       }).join('') + '</ul>' +
-      '<p class="rb-probs__more rb-rv">Muammoingiz ro\'yxatda yo\'qmi? <a href="#aloqa" data-xizmat="" data-note="Muammoim: ">Yozing ' + ARR + '</a></p>' +
+      '<p class="rb-probs__more rb-rv">Vazifangiz ro\'yxatda yo\'qmi? <a href="#aloqa" data-xizmat="" data-note="Vazifa: ">Yozing ' + ARR + '</a></p>' +
     '</section>' +
     '<section class="rb-sec" id="xizmatlar" aria-labelledby="xizmatlar-h">' +
-      head('xizmatlar', 'Xizmatlar', 'Xizmatlarimiz', "Jarayonlaringizni avtomatlashtiramiz, g'oyangizni mahsulotga aylantiramiz, ilova va tizimlar quramiz. Xizmatni tanlang: ichida aniq misollar bor.") +
+      head('xizmatlar', 'Xizmatlar', 'Xizmatlarimiz', "Tahlildan texnik xizmatgacha bo'lgan to'liq sikl: loyihalash, ishlab chiqish, integratsiya va qo'llab-quvvatlash.") +
       '<div class="rb-slot" data-rb-slot="cats"><div class="rb-big" data-rb="big"></div></div>' +
     '</section>' +
     '<section class="rb-sec" id="barcha" aria-labelledby="barcha-h">' +
-      head('barcha', 'Yana', "Boshqa xizmatlarimiz", "Katta loyihaning bir qismi yoki alohida vazifa sifatida.") +
+      head('barcha', 'Yana', "Boshqa xizmatlarimiz", "Alohida xizmat sifatida yoki loyiha tarkibida.") +
       '<ul class="rb-all" data-rb="all"></ul>' +
     '</section>' +
     '<section class="rb-sec" id="portfolio" aria-labelledby="portfolio-h">' +
-      head('portfolio', 'Mahsulotlar', "O'z mahsulotlarimiz", "Biz qurayotgan tayyor tizimlar. Ishingizga moslab berishimiz mumkin.") +
+      head('portfolio', 'Mahsulotlar', "Ronna mahsulotlari", "O'zimiz ishlab chiqayotgan tizimlar. Tashkilotingiz jarayonlariga moslab joriy qilamiz.") +
       '<div class="rb-slot" data-rb-slot="portfolio"><ul class="rb-port" data-rb="port"></ul></div>' +
     '</section>' +
     '<section class="rb-sec" id="xarid" aria-labelledby="xarid-h">' +
-      head('xarid', 'Qanday sotib olish mumkin', 'Uch yo\'l bor', "Qaysi biri sizga mos kelishini bilmasangiz, yozing: birga tanlaymiz.") +
+      head('xarid', 'Hamkorlik', 'Hamkorlik shakllari', "Vazifangiz va byudjetingizga mos shaklni birga tanlaymiz.") +
       '<ul class="rb-ways">' + WAYS.map(function (w, i) {
         return '<li class="rb-way rb-rv' + (w.main ? ' rb-way--main' : '') + '"><span class="rb-way__n">0' + (i + 1) + '</span><h3>' + w.t + '</h3><p class="rb-way__d">' + w.d + '</p>' +
           '<p class="rb-way__who"><b>Kimga mos:</b> ' + w.who + '</p>' +
@@ -199,7 +199,7 @@
       }).join('') + '</ul>' +
     '</section>' +
     '<section class="rb-sec" id="jarayon" aria-labelledby="jarayon-h">' +
-      head('jarayon', 'Jarayon', 'Qanday ishlaymiz', "Besh bosqich. Har birida biz nima qilamiz, siz nima olasiz va sizdan nima kerak.") +
+      head('jarayon', 'Jarayon', 'Qanday ishlaymiz', "Besh bosqich: har birida natija, mas'uliyat va sizning ishtirokingiz aniq belgilanadi.") +
       '<ol class="rb-steps">' + STEPS.map(function (s, i) {
         return '<li class="rb-step rb-rv"><div class="rb-step__h"><span class="rb-step__ic">' + ICONS[STEP_IC[i]] + '</span><div><span class="rb-step__n">0' + (i + 1) + '</span><h3>' + s[0] + '</h3><p>' + s[1] + '</p></div></div>' +
           '<dl class="rb-step__f"><div><dt>Biz nima qilamiz</dt><dd>' + s[2] + '</dd></div>' +
@@ -208,14 +208,14 @@
       }).join('') + '</ol>' +
     '</section>' +
     '<section class="rb-sec rb-sec--kaf" id="kafolat" aria-labelledby="kafolat-h">' +
-      head('kafolat', 'Kafolat', 'Nimaga kafolat beramiz', "Faqat o'zimizga bog'liq narsalarni. Hammasi shartnomada yoziladi.") +
+      head('kafolat', 'Kafolat', 'Majburiyatlarimiz', "Shartnomada qayd etiladigan ish tamoyillari.") +
       '<ol class="rb-kaf">' + GUARANTEE.map(function (g) {
         return '<li class="rb-rv" data-confirm="owner"><span class="rb-kaf__ic">' + ICONS.check + '</span><p>' + g + '</p></li>';
       }).join('') +
       '<li class="rb-kaf__not rb-rv"><span class="rb-kaf__k">Nimani va\'da qilmaymiz</span><p>' + NOT_PROMISED + '</p></li></ol>' +
     '</section>' +
     '<section class="rb-sec" id="natija" aria-labelledby="natija-h">' +
-      head('natija', 'Natija', "Yakunda sizda nima bo'ladi", "Loyiha tugaganda qo'lingizda qoladigan narsalar.") +
+      head('natija', 'Natija', "Loyiha yakunida nima olasiz", "Topshirish tarkibi.") +
       '<ul class="rb-deliv">' + DELIV.map(function (d, i) {
         return '<li class="rb-rv"' + (d[2] ? ' data-confirm="owner"' : '') + '><span class="rb-deliv__ic">' + ICONS[DELIV_IC[i]] + '</span><b>' + d[0] + '</b><span>' + d[1] + '</span></li>';
       }).join('') + '</ul>' +
@@ -227,15 +227,15 @@
       }).join('') + '</div>' +
     '</section>' +
     '<section class="rb-sec rb-sec--offer" aria-label="Taklif">' +
-      '<article class="rb-offer rb-rv"><p class="rb-k rb-offer__slogan" data-rb-slogan>' + esc(slogan) + '</p><h2>G\'oyangiz bormi? Birga quramiz.</h2><p>Vazifangizni yozing: qanday yechish mumkinligini aytamiz.</p>' +
+      '<article class="rb-offer rb-rv"><p class="rb-k rb-offer__slogan" data-rb-slogan>' + esc(slogan) + '</p><h2>Loyihangizni muhokama qilamiz.</h2><p>Vazifangizni yozing, yechim va keyingi qadamlarni taklif qilamiz.</p>' +
       '<a class="rb-offer__btn" href="#aloqa" data-xizmat="" data-note="">' + ctaHTML() + ' ' + ARR + '</a></article>' +
     '</section>' +
     '<section class="rb-sec rb-sec--form" id="aloqa" aria-labelledby="aloqa-h">' +
       '<div class="rb-contact">' +
         '<div class="rb-contact__l">' +
           '<p class="rb-k rb-rv">Aloqa</p>' +
-          '<h2 class="rb-rv" id="aloqa-h">Loyihangizni <span class="rb-red">muhokama qilaylik.</span></h2>' +
-          '<p class="rb-lead rb-rv" data-confirm="owner">G\'oyangizni yozing: javob beramiz va keyingi qadamni taklif qilamiz.</p>' +
+          '<h2 class="rb-rv" id="aloqa-h">Loyihangizni <span class="rb-red">muhokama qilamiz.</span></h2>' +
+          '<p class="rb-lead rb-rv" data-confirm="owner">Ma\'lumot qoldiring. Mutaxassisimiz bog\'lanib, vazifani aniqlashtiradi va yechim taklif qiladi.</p>' +
           '<div class="rb-methods rb-rv">' +
             '<a href="#aloqa"><span class="k">Email</span><span class="v">salom@ronna.uz</span></a>' +
             '<a href="#aloqa"><span class="k">Telegram</span><span class="v">@ronna</span></a>' +
@@ -243,17 +243,18 @@
           '</div>' +
         '</div>' +
         '<form class="rb-form rb-rv" novalidate>' +
-          '<div class="rb-form__h"><span class="rn-badge rn-badge--brand">Tez ariza</span></div>' +
+          '<div class="rb-form__h"><h3 class="rb-form__t">Loyiha arizasi</h3></div>' +
           '<div class="rb-form__row">' +
             '<label class="rn-field"><span class="rn-label">Ismingiz</span><input class="rn-input" name="ism" autocomplete="name" required placeholder="Masalan, Aziz"><span class="rn-hint rn-hint--error" hidden>Ismingizni yozing.</span></label>' +
             '<label class="rn-field"><span class="rn-label">Telefon yoki Telegram</span><input class="rn-input" name="aloqa" autocomplete="tel" required placeholder="+998 90 123 45 67"><span class="rn-hint rn-hint--error" hidden>Telefon raqam yoki Telegram nomini yozing.</span></label>' +
           '</div>' +
-          '<div class="rn-field"><span class="rn-label" id="rb-xl">Nima kerak?</span><div class="rb-tags" role="group" aria-labelledby="rb-xl">' +
+          '<label class="rn-field"><span class="rn-label">Kompaniya <i>(ixtiyoriy)</i></span><input class="rn-input" name="kompaniya" autocomplete="organization" placeholder="Kompaniya nomi va faoliyati"></label>' +
+          '<div class="rn-field"><span class="rn-label" id="rb-xl">Xizmat yo\'nalishi</span><div class="rb-tags" role="group" aria-labelledby="rb-xl">' +
             TAGS.map(function (t, i) { return '<button type="button" class="rn-tag" data-tag="' + esc(t[1]) + '" aria-pressed="' + (i === TAGS.length - 1) + '">' + t[0] + '</button>'; }).join('') +
           '</div></div>' +
-          '<label class="rn-field"><span class="rn-label">Vazifangiz haqida qisqacha</span><textarea class="rn-textarea" name="loyiha" placeholder="Qanday muammoni hal qilmoqchisiz?"></textarea><span class="rn-hint">Bir-ikki gap yetarli.</span></label>' +
-          '<label class="rb-sw"><input type="checkbox" class="rn-switch" name="tg" checked> Telegram orqali javob bering</label>' +
-          '<button class="rn-btn rn-btn--primary rn-btn--lg rb-send" type="submit">Yuborish ' + ARR + '</button>' +
+          '<label class="rn-field"><span class="rn-label">Vazifa tavsifi</span><textarea class="rn-textarea" name="loyiha" placeholder="Masalan: filiallar bo\'yicha savdo va ombor hisobini birlashtirish kerak"></textarea></label>' +
+          '<label class="rb-sw"><input type="checkbox" class="rn-switch" name="tg" checked> Telegram orqali bog\'lanish</label>' +
+          '<button class="rn-btn rn-btn--primary rn-btn--lg rb-send" type="submit">Arizani yuborish ' + ARR + '</button>' +
           '<div class="rn-toast" role="status" hidden><span class="rn-toast__dot"></span><div><b>Bu namuna</b><span data-confirm="owner">Ariza hali ulanmagan, hech qayerga yuborilmadi.</span></div></div>' +
         '</form>' +
       '</div>' +
@@ -261,7 +262,7 @@
     '<footer class="rb-foot">' +
       '<div class="rb-foot__brand"><a href="#top" class="rb-foot__logo" aria-label="Ronna: sahifa boshiga">' + LOGO + '</a><p class="rb-foot__slogan" data-rb-slogan>' + esc(slogan) + '</p></div>' +
       '<nav class="rb-foot__nav" aria-label="Pastki">' + navList().map(function (s) { return '<a href="#' + s.id + '">' + s.label + '</a>'; }).join('') + '</nav>' +
-      '<p>Ronna: biznes uchun dasturiy yechimlar. Toshkent · salom@ronna.uz · @ronna</p>' +
+      '<p>Ronna: dasturiy ta\'minot ishlab chiquvchi IT kompaniya. Toshkent · salom@ronna.uz · @ronna</p>' +
     '</footer>' +
     '<div class="rb-sticky" aria-hidden="true"><a class="rn-btn rn-btn--primary rn-btn--lg" href="#aloqa" tabindex="-1"><span class="rb-pulse"></span>Ariza qoldirish ' + ARR + '</a></div>';
   }
@@ -371,7 +372,7 @@
       });
       if (bad) { bad.focus(); return; }
       var x = form.querySelector('.rb-tags [aria-pressed="true"]'); x = x ? x.textContent.trim() : '';
-      var body = 'Ism: ' + form.ism.value + '\nAloqa: ' + form.aloqa.value + '\nNima kerak: ' + x + '\nTelegram orqali javob: ' + (form.tg.checked ? 'ha' : "yo'q") + '\n\n' + form.loyiha.value;
+      var body = 'Ism: ' + form.ism.value + '\nKompaniya: ' + form.kompaniya.value + '\nAloqa: ' + form.aloqa.value + '\nYo\'nalish: ' + x + '\nTelegram orqali javob: ' + (form.tg.checked ? 'ha' : "yo'q") + '\n\n' + form.loyiha.value;
       /* preview build: the form is not connected yet, nothing is sent */
       form.querySelector('.rn-toast').hidden = false;
     });
@@ -472,7 +473,7 @@
           state.path = RB.path.mount(pw, { head: false, steps: PATH_STEPS, top: opts.processTop || 0 });
           PATH_WORDS.forEach(function (w) { [].forEach.call(pw.querySelectorAll(w[0]), function (el) { el.innerHTML = w[1]; }); });
           steps.remove(); root.querySelector('#jarayon').classList.add('rb-sec--path');
-          var jl = root.querySelector('#jarayon .rb-lead'); if (jl) jl.textContent = "Besh bosqich: g'oyadan ishlaydigan tizimgacha. Har bosqichda mahsulotingiz qanday o'sishini ko'rasiz.";
+          var jl = root.querySelector('#jarayon .rb-lead'); if (jl) jl.textContent = "Besh bosqich: har birida natija, mas'uliyat va sizning ishtirokingiz aniq belgilanadi.";
         } catch (err) { console.warn('RonnaBody: path block failed', err); }
       }
       var ps = root.querySelector('[data-rb-slot="portfolio"]');
@@ -547,7 +548,7 @@
     var ul = root.querySelector('.rb-probs'); if (!ul) return;
     var d = document.createElement('div'); d.className = 'rb-talk';
     d.innerHTML = PROBLEMS.map(function (p, i) { return '<details name="rb-talk"' + (i ? '' : ' open') + '><summary>' + p[0] + '</summary><div><p>' + p[1] + '</p><a href="#yonalish/' + p[2] + '" data-open="' + p[2] + '"><span data-rb-title="' + p[2] + '">Batafsil</span> ' + ARR + '</a></div></details>'; }).join('');
-    ul.replaceWith(d); var l = root.querySelector('#muammolar .rb-lead'); if (l) l.textContent = 'Sizga yaqin gapni bosing.'; var h = root.querySelector('#muammolar h2'); if (h) h.textContent = 'Sizda ham shundaymi?';
+    ul.replaceWith(d); var l = root.querySelector('#muammolar .rb-lead'); if (l) l.textContent = 'Vaziyatni tanlang va tavsiya etiladigan yechimni ko\'ring.'; var h = root.querySelector('#muammolar h2'); if (h) h.textContent = 'Qanday vazifalarni hal qilamiz';
   }
   function state_page(r) { return r.getAttribute('data-page') === 'xizmatlar'; }
   function mount(el, opts) {
@@ -559,9 +560,9 @@
     var SHOW = { bosh: ['xizmatlar', 'aloqa'], xizmatlar: ['barcha', 'aloqa'], portfolio: ['portfolio', 'aloqa'], yechim: ['muammolar', 'aloqa'], jarayon: ['jarayon', 'xarid', 'kafolat', 'natija', 'aloqa'], savollar: ['savollar', 'aloqa'] }[opts.page || 'bosh'];
     [].forEach.call(root.querySelectorAll('.rb-sec'), function (s) { if (SHOW.indexOf(s.id) < 0) { s.hidden = true; s.style.display = 'none'; } });
     if (opts.page === 'yechim') talk(root);
-    if (opts.page === 'xizmatlar') { root.querySelector('#barcha h2').textContent = 'Hamma xizmatlarimiz'; root.querySelector('#barcha .rb-k').textContent = 'Xizmatlar'; root.querySelector('#barcha .rb-lead').textContent = "Keragini bosing: ichida misollar bor."; }
+    if (opts.page === 'xizmatlar') { root.querySelector('#barcha h2').textContent = 'Barcha xizmatlar'; root.querySelector('#barcha .rb-k').textContent = 'Xizmatlar'; root.querySelector('#barcha .rb-lead').textContent = "Yo'nalishni tanlang: ichida yechimlar va misollar keltirilgan."; }
     if (opts.page === 'jarayon') root.insertBefore(root.querySelector('#jarayon'), root.querySelector('#xarid'));
-    if (!opts.page && window.RonnaPage) { var mo = document.createElement('p'); mo.className = 'rb-morelink'; mo.innerHTML = '<a href="' + RonnaPage('xizmatlar') + '">Hamma xizmatlar ' + ARR + '</a>'; root.querySelector('#xizmatlar').appendChild(mo); }
+    if (!opts.page && window.RonnaPage) { var mo = document.createElement('p'); mo.className = 'rb-morelink'; mo.innerHTML = '<a href="' + RonnaPage('xizmatlar') + '">Barcha xizmatlar ' + ARR + '</a>'; root.querySelector('#xizmatlar').appendChild(mo); }
     var state = {};
     wireForm(root, state);
     wireMotion(root, state, opts);
