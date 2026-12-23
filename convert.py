@@ -123,6 +123,12 @@ for n,Q in (('tanlov',P),('chiziq',C)):
     cp(f'{S}/_ds/tokens.css',f'{Q}/_ds/tokens.css')
     open(f'{Q}/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'./\1/',open(f'{S}/{n}/index.html').read()))
 
+# vizitka: ten material cards (block, silk, glass, paper ...), to choose from (owner, 2026-12-24); print originals stay in sites/material/bosma
+P=f'{R}/eski/vizitka'
+for f in ('karta/karta.js','vizitka/qr.js'): cp(f'{S}/_blocks/{f}',f'{P}/_blocks/{f}')
+for f in ['v.css','v.js']+['r/'+x for x in os.listdir(f'{S}/material/r')]: cp(f'{S}/material/{f}',f'{P}/{f}')
+open(f'{P}/index.html','w').write(open(f'{S}/material/index.html').read().replace('../_blocks/','./_blocks/'))
+
 # ichki page: inner pages of the services (AI, security), a plain static page at /ronna-web/ichki/ (owner, 2026-12-23)
 P=f'{R}/eski/ichki'
 for d in ('ekran','koz','ichki'):
