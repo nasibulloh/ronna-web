@@ -27,3 +27,6 @@
 /* services with an inner page: the screen opens it */
 .rb-deck--ek .ek,.rb-alm--ek .ek{cursor:pointer}
 .rb-alm--ek .alm-x.now .ek{pointer-events:auto}
+/* owner, 2026-12-23: no green in Iplar Ronna */
+:root{--yd:#fff;--yl:#0B0B0C;--yb:#3a3b42;--yr:rgba(255,255,255,.16);--dk:radial-gradient(90% 110% at 40% 20%,#2c2d32,#141417);--dr:#4a4b52}
+.xo-kul{--f:#fff;--bg:radial-gradient(80% 90% at 34% 78%,#71757e,#2f3238 74%)}
