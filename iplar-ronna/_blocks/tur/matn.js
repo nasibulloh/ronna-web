@@ -18,7 +18,7 @@
     uiux: N.concat(['ekran/block12', 'tur/uiux']),
     ai: ['ekran/block', 'ekran/malumot', 'ekran/malumot2', 'ekran/malumot3', 'ekran/block5', 'ekran/block6', 'koz/block', 'tur/sahna', 'tur/ai'],
     ulash: ['tur/ulash'],
-    video: ['tur/video'],
+    video: ['koz/block', 'tur/video'],
     bank: ['tur/bank'],
     himoya: ['tur/himoya'],
     tahlil: ['tur/tahlil']
@@ -308,20 +308,21 @@
           ulanadi: ['Telegram', 'SMS xizmati', 'telefoniya', 'CRM'] }] },
 
     /* ------------------------------------------------------------------ 8 */
-    video: { nom: 'Video streaming', qisqa: 'Video streaming', en: 'Video streaming', fon: 'tun', uy: 0,
-      lead: "Video uchrashuv, jonli kameralar va jonli efir tizimlarini yaratamiz.",
-      manba: 'Videolar: Mixkit va Intel IoT DevKit sample-videos (CC BY 4.0, kesilgan va kichraytirilgan).',
-      yana: ['Onlayn intervyu', 'Onlayn dars', 'Shifokor bilan video maslahat', 'Video kutubxona'],
+    video: { nom: 'Video streaming', qisqa: 'Video streaming', en: 'Video streaming, AI', fon: 'tun', uy: 0,
+      lead: "Kameralar, Zoom va jonli efirdan kelayotgan videoni AI shu zahoti tahlil qiladi.",
+      manba: 'Videolar: Intel IoT DevKit sample-videos (CC BY 4.0, kesilgan va kichraytirilgan) va Mixkit.',
+      yana: ['Haydovchi nazorati', 'Konveyerda saralash', 'Avtoturargoh', 'Odamlar oqimi'],
       mahsulotlar: [
-        { id: 'tizim', nom: 'Video streaming tizimlari',
-          muammo: "Suhbat, kamera va efir begona platformalarda tarqalib yotadi.",
-          yechim: "Zoom va Google Meet kabi video tizimlarni kompaniyangiz uchun yaratamiz.",
+        { id: 'tizim', nom: 'Jonli video tahlili',
+          muammo: "Kameralar yozadi, lekin hech kim kun bo'yi qarab o'tirmaydi. Muhim daqiqa arxivda qolib ketadi.",
+          yechim: "Kamera va video dasturlaringiz joyida qoladi. Biz ularga AI tahlilini ulab beramiz.",
           qadamlar: [
-            { nom: 'Video uchrashuv', gap: "Hamma bitta ekranda gaplashadi, ekranini ko'rsatadi. Havola orqali brauzerda ochiladi." },
-            { nom: 'Jonli kameralar', gap: "Do'kon, sex va ofis kameralari saytda va telefonda jonli ko'rinadi." },
-            { nom: 'Jonli efir', gap: "Tadbir o'z saytingizda efirga chiqadi, yozuvi ham shu yerda qoladi.", ai: 'Haqoratli izohni yashiradi.' }],
-          kiradi: ['Guruh uchrashuvi', "Ikki kishilik to'g'ridan-to'g'ri aloqa (P2P)", 'IP kameralardan jonli tasvir', 'Jonli efir va chat', 'Yozuv va arxiv', "O'z serveringizda ishlaydi"],
-          ulanadi: ['WebRTC', 'Jitsi', 'IP kameralar (RTSP)', 'sayt', 'mobil ilova'] }] },
+            { nom: "Do'kon kamerasi", gap: "Zaldagi xaridorlar sanaladi, qaysi javon oldida to'xtashi ko'rinadi. Sotuvchiga darrov xabar boradi.", ai: "Xaridor va uning harakatini ajratadi." },
+            { nom: 'Sex kamerasi', gap: "Ishchi xavfli hududga kirsa, ekranda qizil bo'ladi. Smena boshlig'iga xabar shu zahoti boradi.", kim: "Ishni smena boshlig'i to'xtatadi." },
+            { nom: 'Zoom darsi', gap: "Gapirilgan so'z matnga aylanadi. Davomat va konspekt dars tugashi bilan tayyor bo'ladi.", ai: "Muhim joylarini vaqti bilan belgilaydi." },
+            { nom: 'Jonli savdo', gap: "Usta nimani ko'rsatsa, o'sha mahsulot kartasi chiqadi. Tomoshabin savollari bitta ro'yxatga yig'iladi.", ai: "Mahsulotni taniydi, savolni izohdan ajratadi." }],
+          kiradi: ['Mavjud kameralarga ulanish', 'Zoom va Google Meet videosi', 'Odam va mashina sanash', 'Xavf haqida darrov xabar', 'Nutqni matnga aylantirish', 'Arxivdan qidirish'],
+          ulanadi: ['IP kameralar (RTSP)', 'videoregistrator', 'Zoom', 'Google Meet', 'WebRTC', 'Telegram'] }] },
 
     /* ------------------------------------------------------------------ 9 */
     bank: { nom: 'Bank va fintech', qisqa: 'Bank va fintech', en: 'Banking, fintech', fon: 'oq', uy: 0,
@@ -360,37 +361,33 @@
             { nom: 'Mijoz javobi', gap: "Mijozga savol boradi, u o'tkazmani o'zi qilmaganini aytadi.", kimT: 'Natija', kim: "O'tkazma bekor, karta vaqtincha yopildi." }],
           kiradi: ["To'lovni o'sha zahoti tekshirish", 'Qoidalar va AI model birga', 'Sababini tushuntirish', "Bog'langan hisoblarni topish", 'Xodim ish oynasi', "Mijozdan tasdiq so'rash"],
           ulanadi: ['bank tizimi', "to'lov tizimlari", 'mobil ilova', 'SMS'] }] },
-
     /* ------------------------------------------------------------------ 10 */
     himoya: { nom: 'Xavfsizlik va serverlar', qisqa: 'Xavfsizlik va serverlar', en: 'Security, DevOps', fon: 'oq', uy: 0,
-      lead: "Hujumni to'xtatamiz, begonani kiritmaymiz, ma'lumotni zaxiradan tiklaymiz.",
-      manba: "Xarita: Natural Earth. 3D o'simlik va yog'och: Poly Haven.",
-      yana: ['Xavfsizlik tekshiruvi', 'Server va bulut sozlash', "Filiallar tarmog'i", "Ma'lumotlar bazasini tezlashtirish"],
+      lead: "Tizimingizni tekshiramiz, topilgan kamchiliklarni yopamiz va keyin kuzatib boramiz.",
+      yana: ['Server va bulut sozlash', "Filiallar tarmog'i", "Ma'lumotlar bazasini tezlashtirish", "Xodimlar uchun qo'llanma"],
       mahsulotlar: [
-        { id: 'tizim', nom: 'Kompaniya himoyasi',
-          muammo: "Sayt to'xtasa, parol o'g'irlansa yoki baza o'chsa, butun kompaniya ishi to'xtaydi.",
-          yechim: "Sayt, ofis va serverlaringizni himoya qiladigan tizimni o'rnatamiz va kuzatib boramiz.",
+        { id: 'tizim', nom: 'Xavfsizlik tekshiruvi',
+          muammo: "Eski parol, ochiq qolgan kirish yoki olinmagan nusxa bitta kunda ishni to'xtatadi.",
+          yechim: "Hozirgi tizimingizni tekshiramiz va himoyasini sozlaymiz. Hammasini almashtirish shart emas.",
           qadamlar: [
-            { nom: "Hujum to'xtatiladi", gap: "Soxta so'rovlar chegarada to'siladi. Haqiqiy mijozlar xarid qilaveradi.", ai: "Soxta so'rovni mijozdan ajratadi." },
-            { nom: 'Begona kira olmaydi', gap: "Har kim faqat o'z ishiga keraklisini ochadi. Begona urinsa, eshik yopiq qoladi, rahbarga xabar boradi." },
-            { nom: "Ma'lumot tiklanadi", gap: "Hamma ma'lumotdan har kecha nusxa olinadi. Server buzilsa, shu nusxadan tiklanadi.", kim: 'Muhandis tiklashni tekshiradi.' }],
-          kiradi: ['DDoS va botlardan himoya', 'Sayt va ilova tekshiruvi', 'Ikki bosqichli kirish', "Lavozim bo'yicha ruxsat", 'Kunu tun kuzatuv', 'Zaxira nusxa va tiklash sinovi'],
+            { nom: 'Tekshiramiz', gap: "Sayt, server, dastur va kirish huquqlarini ko'rib chiqamiz. Topilgani oddiy tilda yoziladi, shoshilinchi belgilanadi." },
+            { nom: 'Yopamiz', gap: "Kamchiliklar shoshilinchidan boshlab birma-bir yopiladi. Hisobotda har biri belgilanadi.", kim: "Har bir o'zgarishni siz tasdiqlaysiz." },
+            { nom: 'Kuzatib boramiz', gap: "Oldingi va keyingi holat yonma-yon turadi. G'alati kirish bo'lsa, telefoningizga xabar keladi.", ai: "Odatdagidan boshqacha kirishni ajratadi." }],
+          kiradi: ['Sayt va ilova tekshiruvi', 'Kirish huquqlarini tartiblash', 'Ikki bosqichli kirish', 'Zaxira nusxa va tiklash sinovi', 'Server yangilanishlari', 'Doimiy kuzatuv'],
           ulanadi: ['sayt', 'mobil ilova', '1C', 'bulut', "o'z serveringiz", 'Telegram'] }] },
-
     /* ------------------------------------------------------------------ 11 */
-    tahlil: { nom: "Ma'lumotlar tahlili", qisqa: "Ma'lumotlar tahlili", en: 'Data analytics, BI', fon: 'oq', uy: 0,
-      lead: "Savdo, foyda va filial raqamlari bitta sahifada. Nega tushgani va keyin nima bo'lishi ko'rinadi.",
-      manba: "Xarita: Natural Earth.",
-      yana: ['Reklama samarasi', 'Mijozlar tahlili', "Ma'lumotlar ombori", 'Moliya hisoboti'],
+    tahlil: { nom: "Ma'lumotlar tahlili", qisqa: "Ma'lumotlar tahlili", en: 'Data analytics, BI', fon: 'tun', uy: 0,
+      lead: "Excel, 1C va kassadagi raqamlaringizni bitta sahifaga yig'amiz. Savolingizga aniq javob chiqadi.",
+      yana: ['Savdo bashorati', 'Reklama samarasi', 'Mijozlar tahlili', "Ma'lumotlar ombori"],
       mahsulotlar: [
-        { id: 'tizim', nom: 'Rahbar uchun hisobot tizimi',
-          muammo: "Har bo'lim o'z Excelini yuboradi, rahbar raqamlarni o'zi qo'shib chiqadi.",
-          yechim: "Kassa, 1C va ombor raqamlarini bitta tushunarli hisobotga yig'adigan tizim yaratamiz.",
+        { id: 'tizim', nom: 'Bitta savol, bitta javob',
+          muammo: "Raqamlar Excel, 1C va cheklarda tarqalib yotadi. Foyda nega kamayganini hech kim aniq aytolmaydi.",
+          yechim: "Sizda bor raqamlarni ulaymiz va tartibga solamiz. Savolingizga bitta sahifa javob beradi.",
           qadamlar: [
-            { nom: 'Rahbar paneli', gap: "Savdo, xarajat va foyda bitta sahifada turadi. Savdo tushsa, sababi ham yoziladi.", ai: "Divan omborda tugaganini topdi." },
-            { nom: 'Kelgusi oy savdosi', gap: "Oxirgi ikki yilga qarab keyingi oy hisoblanadi. Nima sotib olish kerakligi tayyor turadi.", kim: "Xarid bo'limi tasdiqlaydi." },
-            { nom: 'Filiallar xaritasi', gap: "Ustun baland bo'lsa, savdo ko'p. Orqada qolgan filial qizil bo'ladi va sababi ochiladi." }],
-          kiradi: ['Savdo, xarajat va foyda', 'Reja va haqiqat', 'Savdo bashorati', "Xarid ro'yxati", "Filiallar taqqosi", 'Har tong Telegramga xulosa'],
-          ulanadi: ['1C', 'kassa', 'CRM', 'ombor', 'Excel'] }] }
+            { nom: 'Tarqoq raqamlar', gap: "Savdo bitta faylda, yetkazish boshqasida, kassa daftarda. Bir xil savolga har kim har xil raqam aytadi." },
+            { nom: 'Bitta javob', gap: "Hamma manba bir joyga ulanadi. Sahifada savol, javob va bitta grafik turadi.", ai: "Farqni qaysi xarajat bergani ko'rsatiladi." },
+            { nom: 'Keyingi qadam', gap: "Telefondan oddiy so'z bilan so'raysiz. Javob o'sha raqamlardan, hisobi bilan keladi.", kim: 'Qarorni rahbar qabul qiladi.' }],
+          kiradi: ['Excel, 1C va kassani ulash', 'Xato va takrorlarni tozalash', 'Savdo, xarajat va foyda', "Savolga yozma javob", 'Telegramga haftalik xulosa', "Kim nimani ko'rishi"],
+          ulanadi: ['Excel', '1C', 'kassa', 'CRM', 'ombor', 'Power BI'] }] }
   };
 })();
