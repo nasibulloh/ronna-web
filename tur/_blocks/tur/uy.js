@@ -7,7 +7,7 @@
   'use strict';
   var T = window.RonnaTur = window.RonnaTur || {}, SELF = document.currentScript.src, LIVE = /\/ronna-web\//.test(location.pathname), IKKI = /iplar-ronna-2\//.test(location.pathname);
   // on the live site the pages keep their files in /ronna-web/tur/_blocks/, in the sources everything is in /_blocks/
-  var BASE = LIVE ? new URL('../tur/_blocks/', location.href).href : new URL('../', SELF).href, kut = {};
+  var BASE = T.asos ? new URL(T.asos, location.href).href : LIVE ? new URL('../tur/_blocks/', location.href).href : new URL('../', SELF).href, kut = {};
   // the styles of a page use short names (.w, .br, i ...): on the home they may touch only the inside of a sheet, so every rule gets ':where(.tu-uy) ' in front (:where adds no weight); a page's own file only its own sheet, because the pages reuse the same names
   function bol(s) { var A = [], d = 0, l = 0, i, c, k = ''; for (i = 0; i < s.length; i++) { c = s[i]; if (k) { if (c === k) k = ''; } else if (c === '"' || c === "'") k = c; else if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d--; else if (c === ',' && !d) { A.push(s.slice(l, i)); l = i + 1; } } A.push(s.slice(l)); return A; }
   function ichida(R, O) { for (var i = 0; i < R.length; i++) { var r = R[i]; if (r.selectorText) r.selectorText = bol(r.selectorText).map(function (x) { return O + x.trim(); }).join(','); else if (r.cssRules && !/keyframes/i.test(r.cssText.slice(0, 24))) ichida(r.cssRules, O); } }
@@ -16,9 +16,11 @@
   function bir(f) { if (kut[f]) return kut[f]; var bor = f === 'ekran/block' && window.RonnaEkran;   // the home already runs this script; a second copy would replace RonnaEkran and every later sheet would show the same screen
     var c = /malumot|sahna/.test(f) ? Promise.resolve() : css(f); return kut[f] = Promise.all([c, bor ? 0 : js(f)]); }
   T.yukla = function (id) { return ['tur/qism'].concat(T.fayl[id]).reduce(function (p, f) { return p.then(function () { return bir(f); }); }, Promise.resolve()); };   // one after another: later files use the earlier ones
-  T.uyga = function (L, id) {
-    var h = document.createElement('div'), im = new Image(), D = null, want = false, dead = false; h.className = 'tu-uy'; h.setAttribute('data-tur', id); im.src = BASE + 'tur/afisha/' + id + '.webp'; im.alt = ''; h.appendChild(im); L.appendChild(h);
-    T.yukla(id).then(function () { if (dead) return; D = T.kichik(h, id, { m: T.matn[id].uy }); h.classList.add('jonli'); if (want) D.play(); }, function () { console.warn('RonnaTur.uyga: files of', id, 'not loaded; the picture stays'); });
+  T.bir = bir;
+  T.uyga = function (L, id, o) {   // o: { m: product, q: only this step, ms, oq: no poster }
+    o = o || {};
+    var h = document.createElement('div'), im = new Image(), D = null, want = false, dead = false; h.className = 'tu-uy'; h.setAttribute('data-tur', id); if (!o.oq) { im.src = BASE + 'tur/afisha/' + id + '.webp'; im.alt = ''; h.appendChild(im); } L.appendChild(h);
+    T.yukla(id).then(function () { if (dead) return; D = T.kichik(h, id, { m: o.m == null ? T.matn[id].uy : o.m, q: o.q, ms: o.ms }); h.classList.add('jonli'); if (want) D.play(); }, function () { console.warn('RonnaTur.uyga: files of', id, 'not loaded; the picture stays'); });
     return { play: function () { want = true; if (D) D.play(); }, pause: function () { want = false; if (D) D.pause(); }, destroy: function () { dead = true; if (D) D.destroy(); h.remove(); } };
   };
   T.manzil = function (id, m) { return (LIVE ? '../tur/' : new URL('../../tur/', SELF).href) + id + '/' + (IKKI ? '?u=2' : '') + (m ? '#' + m : ''); };

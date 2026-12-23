@@ -107,8 +107,9 @@
     var sah = el.firstChild, D = null, fit = function () { var w = host.clientWidth, h = host.clientHeight; if (!w) return; el.style.setProperty('--u', (innerWidth <= 900 ? w / 390 : Math.min(w / 1110, h / 720)).toFixed(4) + 'px'); if (D && D.olcham) D.olcham(); }; fit(); D = T.chiz[id](sah.firstChild, asbob(sah.firstChild, st)); if (D.mahsulot) D.mahsulot(p, []); if (D.kir) D.kir(1);
     function qadam(x) { var e = k; k = x; t0 = 0; st.t.forEach(clearTimeout); st.t = []; sah.setAttribute('data-q', k); if (D.qadam) D.qadam(k, e); q(0); }
     function q(f) { sah.style.setProperty('--q', f.toFixed(3)); if (D.oq) D.oq(k, f); }
-    function kadr(t) { raf = 0; if (!on || dead) return; raf = requestAnimationFrame(kadr); if (!t0) t0 = t; var f = (t - t0) / ms; if (f >= 1) return qadam(k % n + 1); q(f); }
-    qadam(1); if (RM) { qadam(n); q(1); } var ro = new ResizeObserver(fit); ro.observe(host);
+    function kadr(t) { raf = 0; if (!on || dead) return; raf = requestAnimationFrame(kadr); if (!t0) t0 = t; var f = (t - t0) / ms; if (f >= 1) return qadam(o.q || k % n + 1); q(f); }
+    qadam(o.q || 1); if (RM) { qadam(o.q || n); q(1); }   // o.q: only this one step, played again and again
+    var ro = new ResizeObserver(fit); ro.observe(host);
     return { el: el, qadam: qadam, play: function () { if (RM || on || dead) return; on = true; t0 = 0; if (!raf) raf = requestAnimationFrame(kadr); }, pause: function () { on = false; }, destroy: function () { dead = true; on = false; ro.disconnect(); st.t.forEach(clearTimeout); if (D.tozala) D.tozala(); el.remove(); } };
   };
 })();
