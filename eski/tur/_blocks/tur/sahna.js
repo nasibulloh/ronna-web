@@ -5,6 +5,7 @@
   'use strict';
   var T = window.RonnaTur = window.RonnaTur || {}, RM = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]tinch/.test(location.search);
   T.sahna = function (host, key, o) {
+    var KI = window.RonnaEkran.kit.I, QI = T.q ? T.q.I : {}; Object.keys(QI).forEach(function (n) { if (!KI[n]) KI[n] = QI[n]; });   // scenes borrow icons from blocks this page may not load
     o = o || {}; var sc = window.RonnaEkran.get(key), el = document.createElement('div'), st, t = 0, k = 0, raf = 0, last = 0, b = 0, tz = 1, dead = false;
     el.className = 'tu-sn tu-sn-' + key; el.innerHTML = '<div class="ek" data-m="oyna"><div class="ek-stage"></div></div>'; host.appendChild(el); st = el.querySelector('.ek-stage');
     var q = function (s) { return st.querySelector(s); }, on = function (s, c) { var e = q(s); if (e) e.classList.add(c || 'on'); }, no = function () { };
