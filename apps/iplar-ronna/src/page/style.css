@@ -89,8 +89,8 @@ h1 .l{display:block}
 .card .hd .g{margin-left:auto;color:var(--success)}
 .card .row{display:flex;justify-content:space-between;gap:16px;line-height:1.85;white-space:nowrap}
 .ok200{color:var(--success)}
-.r{color:var(--red2)}
-.w{color:var(--white)}
+.r:where(:not(.tu-uy *)){color:var(--red2)}
+.w:where(:not(.tu-uy *)){color:var(--white)}
 .term{width:330px}
 .term .ln{white-space:nowrap;overflow:hidden;line-height:1.75}
 .api{width:300px}
@@ -202,7 +202,7 @@ html[data-confirm-debug] [data-confirm="owner"]{outline:2px dashed #E10014;outli
 .sec+.sec{border-top:1px solid var(--line)}
 .kick{font-family:var(--mono);font-size:12.5px;color:var(--red2);margin-bottom:18px}
 .kick span{color:var(--faint)}
-.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+.sh:where(:not(.tu-uy *)){display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:56px}
 .sh h2{font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.045em;font-weight:700}
 .sh p{max-width:520px;color:var(--dim);font-size:17px;line-height:1.6}
 .pg-rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}

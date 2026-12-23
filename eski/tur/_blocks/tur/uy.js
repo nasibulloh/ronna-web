@@ -8,9 +8,13 @@
   var T = window.RonnaTur = window.RonnaTur || {}, SELF = document.currentScript.src, LIVE = /\/ronna-web\//.test(location.pathname), IKKI = /iplar-ronna-2\//.test(location.pathname);
   // on the live site the pages keep their files in /ronna-web/tur/_blocks/, in the sources everything is in /_blocks/
   var BASE = LIVE ? new URL('../tur/_blocks/', location.href).href : new URL('../', SELF).href, kut = {};
-  function css(f) { return new Promise(function (ok) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + f + '.css'; l.onload = l.onerror = ok; document.head.appendChild(l); }); }
+  // the styles of a page use short names (.w, .br, i ...): on the home they may touch only the inside of a sheet, so every rule gets ':where(.tu-uy) ' in front (:where adds no weight); a page's own file only its own sheet, because the pages reuse the same names
+  function bol(s) { var A = [], d = 0, l = 0, i, c, k = ''; for (i = 0; i < s.length; i++) { c = s[i]; if (k) { if (c === k) k = ''; } else if (c === '"' || c === "'") k = c; else if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d--; else if (c === ',' && !d) { A.push(s.slice(l, i)); l = i + 1; } } A.push(s.slice(l)); return A; }
+  function ichida(R, O) { for (var i = 0; i < R.length; i++) { var r = R[i]; if (r.selectorText) r.selectorText = bol(r.selectorText).map(function (x) { return O + x.trim(); }).join(','); else if (r.cssRules && !/keyframes/i.test(r.cssText.slice(0, 24))) ichida(r.cssRules, O); } }
+  function css(f) { return new Promise(function (ok) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.media = 'not all'; l.href = BASE + f + '.css'; l.onload = function () { try { var id = f.replace(/^tur\//, ''); ichida(l.sheet.cssRules, ':where(.tu-uy' + (T.tartib.indexOf(id) < 0 ? '' : '[data-tur=' + id + ']') + ') '); l.media = 'all'; } catch (e) { console.warn('RonnaTur.css', f, e.message); } ok(); }; l.onerror = ok; document.head.appendChild(l); }); }
   function js(f) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = BASE + f + '.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
-  function bir(f) { if (kut[f]) return kut[f]; var c = /malumot|sahna/.test(f) ? Promise.resolve() : css(f); return kut[f] = Promise.all([c, js(f)]); }
+  function bir(f) { if (kut[f]) return kut[f]; var bor = f === 'ekran/block' && window.RonnaEkran;   // the home already runs this script; a second copy would replace RonnaEkran and every later sheet would show the same screen
+    var c = /malumot|sahna/.test(f) ? Promise.resolve() : css(f); return kut[f] = Promise.all([c, bor ? 0 : js(f)]); }
   T.yukla = function (id) { return ['tur/qism'].concat(T.fayl[id]).reduce(function (p, f) { return p.then(function () { return bir(f); }); }, Promise.resolve()); };   // one after another: later files use the earlier ones
   T.uyga = function (L, id) {
     var h = document.createElement('div'), im = new Image(), D = null, want = false, dead = false; h.className = 'tu-uy'; h.setAttribute('data-tur', id); im.src = BASE + 'tur/afisha/' + id + '.webp'; im.alt = ''; h.appendChild(im); L.appendChild(h);
@@ -20,5 +24,5 @@
   T.manzil = function (id, m) { return (LIVE ? '../tur/' : new URL('../../tur/', SELF).href) + id + '/' + (IKKI ? '?u=2' : '') + (m ? '#' + m : ''); };
   T.och = function (id, m, h) { if (h) h.style.viewTransitionName = 'tu-rasm'; location.href = T.manzil(id, m); };
   addEventListener('pageshow', function () { [].forEach.call(document.querySelectorAll('.tu-uy'), function (h) { h.style.viewTransitionName = ''; }); });
-  T.royxat = function () { return T.tartib.map(function (id) { var d = T.matn[id]; return { id: 'tur-' + id, title: d.nom, short: d.qisqa, en: d.en, lead: d.lead, tag: 'AI', items: [], ekran: 'tur-' + id, eg: '', tur: d.mahsulotlar.map(function (p) { return [p.id, p.nom]; }) }; }); };
+  T.royxat = function () { return T.tartib.map(function (id) { var d = T.matn[id]; return { id: 'tur-' + id, title: d.nom, short: d.qisqa, en: d.en, lead: d.lead, tag: 'AI', items: [], ekran: 'tur-' + id, eg: '', tur: d.mahsulotlar.length > 1 ? d.mahsulotlar.map(function (p) { return [p.id, p.nom]; }) : d.mahsulotlar[0].qadamlar.map(function (k) { return [d.mahsulotlar[0].id, k.nom]; }) }; }); };
 })();

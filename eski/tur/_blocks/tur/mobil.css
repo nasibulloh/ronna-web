@@ -46,5 +46,6 @@
 .mo-pt{margin:calc(10*var(--p))}.mo-pt img{height:calc(130*var(--p))}.mo-ka2 img{height:calc(72*var(--p))}.mo-ka2{gap:calc(8*var(--p))}.mo-mini .mo-b h4{margin-bottom:calc(8*var(--p))}.mo-tl span{padding:calc(8*var(--p))}.mo-xx{padding:calc(12*var(--p))}.mo-dv{height:80%}
 .tu-mobil .tu-tab [data-m]{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}.tu-mobil .tu-tab [data-m] i{flex:0 0 100%}.tu-mobil .tu-tab [data-m]::before{width:28px;height:28px;border-radius:8px;margin:0}.mo-or{display:none}.tu-mobil[data-m=yetkazish] .tu-rasm::after{display:none}}
 .tu-mini .mo-ic{transform:none}
+@media (max-width:900px){.tu-mini .mo-tj{height:100%}}   /* --bal is 100% in the small copy, so its parent needs a height */
 @media (max-width:900px){.mo-b small,.mo-vr small,.mo-ks small{font-size:calc(15.3*var(--p))}.mo-am span,.mo-bq,.mo-q>i{font-size:calc(14.8*var(--p))}.mo-ka b{font-size:6.6cqw}.mo-ka em{font-size:6cqw}}
 .mo-jk{font-style:normal}

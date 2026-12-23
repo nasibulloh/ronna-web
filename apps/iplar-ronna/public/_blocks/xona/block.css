@@ -26,7 +26,7 @@
 
 /* services with an inner page: the screen opens it */
 .rb-deck--ek .ek,.rb-alm--ek .ek{cursor:pointer}
-.rb-alm--ek .alm-x.now .ek{pointer-events:auto}
+.rb-alm--ek .alm-x.now :is(.ek,.tu-uy){pointer-events:auto}
 /* owner, 2026-12-23: no green in Iplar Ronna */
 :root{--yd:#fff;--yl:#0B0B0C;--yb:#3a3b42;--yr:rgba(255,255,255,.16);--dk:radial-gradient(90% 110% at 40% 20%,#2c2d32,#141417);--dr:#4a4b52}
 .xo-kul{--f:#fff;--bg:radial-gradient(80% 90% at 34% 78%,#71757e,#2f3238 74%)}
@@ -56,3 +56,8 @@
 /* the kept place of the portfolio */
 .xo-joy{display:flex;flex-wrap:wrap;gap:20px 6vw;align-items:end;justify-content:space-between;padding:12vh max(24px,4vw);background:#F2F1EE;color:#0B0B0C;font-family:var(--font-sans);scroll-margin-top:60px}.xo-joy h2{margin:0;font-size:clamp(44px,7vw,120px);line-height:1;letter-spacing:-.055em}.xo-joy p{margin:0;font-size:clamp(17px,1.4vw,22px);line-height:1.45;color:#5E5E63}.xo-joy b{display:block;font-size:clamp(24px,2.2vw,36px);letter-spacing:-.03em;color:#E10014}
 .xo-joy{margin-top:64px}
+
+/* two more services after the ten types; the footer carries all of them */
+#xizmatlar .xo-yana{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:10px 30px;margin:0;padding:44px 20px 0;font-size:clamp(17px,1.4vw,21px);color:#A9A7A3}#xizmatlar .xo-yana a{color:#F2F1EE;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}#xizmatlar .xo-yana a:hover{color:#FF3B4E}
+[data-theme=light] #xizmatlar .xo-yana{color:#5E5E63}[data-theme=light] #xizmatlar .xo-yana a{color:#0B0B0C}
+.tu-uy{cursor:pointer;text-align:left;font-family:var(--font-sans)}
