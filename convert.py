@@ -71,7 +71,7 @@ for app,(src,title) in D.items():
     if app=='batafsil': continue
     P=f'{A}/{app}/public'; os.makedirs(P,exist_ok=True); shared(P); page(app,app,src,title); page(app,'batafsil',*D['batafsil'])
     if app in ('signal','signal-2'):
-        for f in ('frames','frames-1280'): shutil.copytree(f'{S}/signal-v2/{f}',f'{P}/{f}',dirs_exist_ok=True)
+        for f in ('frames','frames-1280','frames-m'): shutil.copytree(f'{S}/signal-v2/{f}',f'{P}/{f}',dirs_exist_ok=True)
     for f in ('Scene.jsx','start.jsx'): cp(f'{R}/umumiy/{f}',f'{A}/{app}/src/{f}')
     dep={'react':'^19.3.1','react-dom':'^19.3.1'}
     if not app.startswith('oqim') and app not in ('signal','signal-2'): dep.update({'three':'^0.170.0','lenis':'^1.1.18'})

@@ -5,9 +5,9 @@ import { start } from './start.jsx';
 const DESIGNS = [
   { id: 'signal', name: 'Signal', text: "Yorug'lik oqimi tezlashadi va joyida R belgisini yig'adi." },
   { id: 'signal-iplar', name: 'Signal Iplar', text: "Iplar girdobga kiradi, to'rt oqimga ajraladi va R harfini chizadi." },
-  { id: 'signal-girdob', name: 'Signal Girdob', text: 'Nur girdobi ichidan uchib o\'tiladi, oxirida R yonadi.' },
-  { id: 'signal-tolqin', name: "Signal To'lqin", text: "Nurdan yasalgan to'lqinlar ko'tarilib, R ga aylanadi." },
-  { id: 'oqim', name: 'Oqim', text: "Oltin nur oqimi: vazifalar kiradi, tayyor yechim bo'lib chiqadi." },
+  { id: 'signal-girdob', name: 'Signal Girdob', text: 'Nur girdobi, oxirida R yonadi. Ikki ko\'rinishi bor: mayda chiziq va kosmik chang.' },
+  { id: 'signal-tolqin', name: "Signal To'lqin", text: "Nur to'lqinlari R ga aylanadi. Ikki ko'rinishi bor: mayda chiziq va kosmik chang." },
+  { id: 'oqim', name: 'Oqim', text: "Nur oqimi va uning yonidagi sayyoralar: har biri bitta xizmat. Rangini beshtadan tanlab ko'ring." },
   { id: 'galaktika', name: 'Galaktika', text: "Galaktika, qora tuynuk va zarrachalardan yig'ilgan Ronna." },
   { id: 'galaktika-a', name: 'Galaktika A', text: 'Qora tuynukdan boshlanadi, shakllar almashib boradi.' },
   { id: 'galaktika-b', name: 'Galaktika B', text: 'Kamera qora tuynuk ichiga uchib kiradi.' }

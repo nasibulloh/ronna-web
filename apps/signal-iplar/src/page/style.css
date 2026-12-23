@@ -347,6 +347,8 @@ form.tez .sw{font-size:16px}
 /* live version: a soft dark field under each text so the dashes never cross the words */
 #cv{background:#050506}
 .stg .rn-btn--outline{background:rgba(5,5,6,.78)}
+.zar{position:absolute;left:var(--pad);top:calc(18px + 44px + 16px);z-index:5;display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(10,10,12,.72);border:1px solid rgba(242,241,238,.16)}.zar button{border:0;background:none;color:#C9C6C0;font:600 14px var(--sans);padding:8px 13px;border-radius:99px;cursor:pointer}.zar [aria-pressed=true]{background:#F2F1EE;color:#0B0B0C}
+@media (max-width:700px){.zar{top:auto;bottom:calc(100% - 172px)}}
 @media (orientation:portrait),(max-width:700px){.stage::after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(180deg,rgba(5,5,6,0),rgba(5,5,6,.86) 40%);pointer-events:none}}
 .lane{position:absolute;left:0;top:0;opacity:0;pointer-events:none;font-weight:700;font-size:clamp(17px,1.7vw,28px);letter-spacing:-.02em;color:#F2F1EE;padding:8px 16px;border-radius:999px;background:rgba(8,8,9,.78);white-space:nowrap}
 .no-gl #cv{background:radial-gradient(60% 60% at 70% 40%,#4a0810,#050506)}

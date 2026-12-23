@@ -13,11 +13,12 @@
      Scroll is a two-way scrub: the play head follows scroll progress through a damped lerp with an EMA dt. */
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d', { alpha: false });
   const story = document.getElementById('story');
-  const AHEAD = 20, BEHIND = 8, DECODERS = 3, FETCHERS = 4;
+  const PHONE = () => innerWidth / innerHeight < .8, AHEAD = PHONE() ? 13 : 18, BEHIND = PHONE() ? 8 : 11, DECODERS = 4, FETCHERS = PHONE() ? 6 : 4;
+  let flowT = 0, still = 0;   // the picture never stops: see flowAt()
   const canBlob = typeof createImageBitmap === 'function';
   const dprOf = () => Math.min(devicePixelRatio || 1, 2);
   const isLight = () => false;   // owner's choice: the story stays on black in both themes (frames-light/ kept, unused)
-  const tierOf = () => (innerWidth * dprOf() > 1500 ? 'frames' : 'frames-1280');
+  const tierOf = () => PHONE() ? 'frames-m' : (innerWidth * dprOf() > 1500 ? 'frames' : 'frames-1280');
   let tier = tierOf();                                   // size tier only ever grows (no reload on shrink)
   const wantSet = () => tier + (isLight() ? '-light' : '');   // only the active theme's frames are fetched
   let BG = '#050505', BGA = 'rgba(5,5,6,0)';
@@ -65,6 +66,14 @@
     await Promise.all(Array.from({ length: FETCHERS }, worker));
     coarse = true; ready();
   }
+  /* pictures are unpacked in a worker, so a finger on the screen never waits for them */
+  let wk = null, wid = 0; const wait = new Map();
+  if (canBlob && typeof Worker === 'function') try {
+    wk = new Worker(URL.createObjectURL(new Blob(['onmessage=function(e){createImageBitmap(e.data.b).then(function(m){postMessage({i:e.data.i,m:m},[m])},function(){postMessage({i:e.data.i})})}'], { type: 'text/javascript' })));
+    wk.onmessage = e => { const w = wait.get(e.data.i); if (!w) { if (e.data.m) e.data.m.close(); return; } wait.delete(e.data.i); e.data.m ? w[0](e.data.m) : createImageBitmap(w[2]).then(w[0], w[1]); };
+    wk.onerror = () => { wk = null; wait.forEach(w => createImageBitmap(w[2]).then(w[0], w[1])); wait.clear(); };
+  } catch (e) { wk = null; }
+  function decode(b) { if (!canBlob) return Promise.resolve(b); if (!wk) return createImageBitmap(b); return new Promise((ok, no) => { const i = ++wid; wait.set(i, [ok, no, b]); wk.postMessage({ i, b }); }); }
   function decodeAround(f) {
     const base = Math.floor(f), keep = Math.max(AHEAD, BEHIND);
     for (const [i, b] of bmps) if (Math.abs(i - base) > keep + 2) { b.close && b.close(); bmps.delete(i); }
@@ -78,7 +87,7 @@
       const i = base + k; if (i < 0 || i >= N) continue;
       if (!blobs[i] || bmps.has(i) || decoding.has(i)) continue;
       const g = gen; decoding.add(i);
-      (canBlob ? createImageBitmap(blobs[i]) : Promise.resolve(blobs[i])).then(b => {
+      decode(blobs[i]).then(b => {
         decoding.delete(i); if (g !== gen) { b.close && b.close(); return; } bmps.set(i, b); dirty = true;
       }, () => decoding.delete(i));
     }
@@ -100,26 +109,31 @@
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     dirty = true;
   }
+  /* while nobody scrolls the stream still runs: two copies of the picture play a few frames forward, half a turn apart, and cross-fade,
+     so the loop has no seam. When the R stands, only its light breathes. */
+  function flowAt(f, dt) {
+    const p = f / (N - 1), run = 1 - sm(cl((p - .56) / .12)), len = (PHONE() ? 11 : 14) - 6 * sm(cl((p - .12) / .16)), c = f + len / 2 * (1 - cl(f / 30)) * run;
+    flowT += dt * (reduce || pParam !== null ? 0 : 1);
+    if (run < .02) { const e = sm(cl((p - .84) / .1)), v = 3.4 * e * Math.sin(flowT * 1.15) + 1.1 * (1 - e) * Math.sin(flowT * .9); return [[Math.max(0, Math.min(N - 1, f - 3.4 * e + v)), 1]]; }
+    const a = flowT / 1.7 % 1, b = (a + .5) % 1, L = len * run, at = u => Math.max(0, Math.min(N - 1, c + (u - .5) * L)); return [[at(a), 1], [at(b), 1 - (1 - Math.abs(2 * a - 1))]];
+  }
+  function near(f) { const i = Math.round(f); for (let k = 0; k <= 16; k++) { if (bmps.has(i - k)) return i - k; if (bmps.has(i + k)) return i + k; } return -1; }
   function draw(f) {
-    if (!dirty && Math.abs(f - shown) < 0.002) return;
-    const base = Math.floor(f);
-    let a = -1, b = -1;
-    for (let k = 0; k <= 16; k++) { if (bmps.has(base - k)) { a = base - k; break; } }
-    if (a < 0) { for (let k = 1; k <= AHEAD; k++) if (bmps.has(base + k)) { a = base + k; break; }
-      if (a < 0) { if (!bmps.size) { ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height); } return; } }   // theme switch: page colour, never the other theme's frame
-    for (let k = 1; k <= 16; k++) if (bmps.has(a + k)) { b = a + k; break; }
-    if (allFetched && f < N - 1 && (a !== base || b !== base + 1)) misses++;
-    let t = 0; if (b >= 0 && f > a) t = Math.min(1, (f - a) / (b - a));
+    const LY = flowAt(f, dtS); let a = near(LY[0][0]);
+    if (a < 0) { if (!bmps.size) { ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height); } return; }
+    if (allFetched && Math.abs(a - LY[0][0]) > 3) misses++;
     ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height);
     const [px, py] = pan(f / (N - 1));
     const X = fit.x + px * cv.width, Y = fit.y + py * cv.height, W = fit.w, H = fit.h;
     // as in the first Signal: the R is built in place. While the stream still runs the frame is enlarged just enough to cover the small
     // sideways move, so there is no cut and no reflection; later only plain red light is mirrored on the left; other edges melt into black
     const land = cv.width >= cv.height, z = land && px < 0 ? 1 - 2 * px : 1, L = land && X > 0.5;
-    const put = im => { ctx.drawImage(im, X - W * (z - 1) / 2, Y - H * (z - 1) / 2, W * z, H * z);
+    const crop = set === 'frames-m', DX = X - W * (z - 1) / 2, DY = Y - H * (z - 1) / 2;
+    const put = im => { if (crop) { ctx.drawImage(im, DX + W * z * 510 / 1920, DY, W * z * 900 / 1920, H * z); return; }
+      ctx.drawImage(im, DX, DY, W * z, H * z);
       if (L) { ctx.save(); ctx.translate(2 * X, 0); ctx.scale(-1, 1); ctx.drawImage(im, X, Y, W, H); ctx.restore(); } };
-    ctx.globalAlpha = 1; put(bmps.get(a));
-    if (b >= 0 && t > 0.003) { ctx.globalAlpha = t; put(bmps.get(b)); ctx.globalAlpha = 1; }
+    for (const [g, al] of LY) { const b0 = Math.floor(g), i0 = bmps.has(b0) ? b0 : near(g); if (i0 < 0 || al < .004) continue; ctx.globalAlpha = al; put(bmps.get(i0)); const u = g - i0; if (u > .02 && u < 1 && bmps.has(i0 + 1)) { ctx.globalAlpha = al * u; put(bmps.get(i0 + 1)); } }
+    ctx.globalAlpha = 1;
     const fe = (y0, y1) => { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, BG); g.addColorStop(1, BGA); ctx.fillStyle = g; ctx.fillRect(0, Math.min(y0, y1), cv.width, H * 0.16 + 1); };
     const Y0 = Y - H * (z - 1) / 2, Y1 = Y + H + H * (z - 1) / 2;
     if (Y0 > 0.5) fe(Y0 - 1, Y0 + H * 0.16); if (Y1 < cv.height - 0.5) fe(Y1 + 1, Y1 - H * 0.16);
@@ -128,7 +142,7 @@
 
   /* ---------------- story progress ---------------- */
   let storyTop = 0, storyLen = 1, pTarget = 0, pos = 0, last = 0, dtS = 1 / 60;
-  function measure() { storyTop = story.offsetTop; storyLen = Math.max(1, story.offsetHeight - innerHeight); }
+  function measure() { storyTop = story.offsetTop; storyLen = Math.max(1, story.offsetHeight - document.getElementById('stage').offsetHeight); }
   const readP = () => Math.min(1, Math.max(0, (scrollY - storyTop) / storyLen));
   const shade = document.getElementById('shade'), flashv = document.getElementById('flashv');
   const sm = x => x * x * (3 - 2 * x);
@@ -224,9 +238,9 @@
   addEventListener('load', () => setTimeout(ready, 9000));
   measure(); size(); load(set); requestAnimationFrame(tick);
   let rz;
-  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => {
+  let rw = innerWidth; addEventListener('resize', () => { if (innerWidth === rw && matchMedia('(pointer: coarse)').matches) return; rw = innerWidth; clearTimeout(rz); rz = setTimeout(() => {
     measure(); size();
-    if (tier !== 'frames' && tierOf() === 'frames') { tier = 'frames'; set = wantSet(); load(set); }
+    if (tier !== tierOf() && tier !== 'frames') { tier = tierOf(); set = wantSet(); load(set); }
   }, 120); });
   document.addEventListener('ronna:theme', () => {
     syncTheme(); const w = wantSet(); if (w !== set) { set = w; load(set); } dirty = true;

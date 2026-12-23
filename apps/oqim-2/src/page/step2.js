@@ -2,7 +2,8 @@
   'use strict';
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const Q = new URLSearchParams(location.search);
-  const PAL = { kvazar: 1, yashil: 2 }[root0.dataset.rang] || 0, OQK = root0.dataset.karta === 'oq', FREE = root0.dataset.karta === 'erkin';
+  const RANG = { shafaq: [[.40, .02, .26], [1., .22, .38], [1., .74, .62], [1., .97, .94]], olov: [[.50, .04, .01], [1., .27, .05], [1., .70, .36], [1., .97, .92]], marvarid: [[.30, .19, .12], [.86, .68, .50], [1., .94, .84], [1., .99, .96]], fazo: [[.08, .07, .42], [.34, .42, 1.], [.78, .87, 1.], [.95, .97, 1.]], kvazar: [[.62, .20, .03], [1., .56, .13], [1., .86, .52], [1., 1., .94]], yashil: [[0., .30, .17], [.05, .74, .43], [.62, 1., .80], [1., 1., .98]] };
+  let ranNow = null; const PAL = RANG[root0.dataset.rang] ? 1 : 0, OQK = root0.dataset.karta === 'oq', FREE = root0.dataset.karta === 'erkin';
   const MOBILE = matchMedia('(max-width: 820px)').matches;
   const cl = x => x < 0 ? 0 : x > 1 ? 1 : x;
   const sm = x => x * x * (3 - 2 * x);
@@ -136,15 +137,14 @@
   uniform vec2 uFd;     // flow direction at the focus (aspect-corrected)
   uniform float uAsp, uExp, uFr;
   uniform vec4 uTx;     // the visible headline, uv rect
-  uniform float uTxo, uLight, uPal;
+  uniform float uTxo, uLight, uPal; uniform vec3 uLo, uMi, uHi, uWt;
   in vec2 vUv; out vec4 o;
   // the stream is computed as red light + white light; other palettes re-tint only the coloured part (uPal 1 quasar gold, 2 green)
   vec3 tint(vec3 c){
     if (uPal < .5) return c;
     float w = min(c.g, c.b), s = max(c.r - w, 0.);
-    vec3 lo = uPal < 1.5 ? vec3(.62, .20, .03) : vec3(.0, .30, .17), mi = uPal < 1.5 ? vec3(1., .56, .13) : vec3(.05, .74, .43), hi = uPal < 1.5 ? vec3(1., .86, .52) : vec3(.62, 1., .80);
-    vec3 h = mix(mix(lo, mi, smoothstep(.12, .6, s)), hi, smoothstep(.62, 1., s) * .75);
-    return min(w * vec3(1., 1., uPal < 1.5 ? .94 : .98) + h * s, 1.);
+    vec3 h = mix(mix(uLo, uMi, smoothstep(.12, .6, s)), uHi, smoothstep(.62, 1., s) * .75);
+    return min(w * uWt + h * s, 1.);
   }
   void main(){
     vec3 c = texture(tA, vUv).rgb + texture(tV, vUv).rgb + texture(tB1, vUv).rgb * .45 + texture(tB2, vUv).rgb * .5;
@@ -229,7 +229,7 @@
       PS = prog(VS, FS, ['uP', 'uS', 'uTime', 'uA', 'uB', 'uDpr', 'uIgn', 'uFT', 'uVel', 'uVW', 'uRes', 'uMx']);
       PD = prog(FSQ, DOWN, ['t1', 't2', 'uT', 'uK']);
       PB = prog(FSQ, BLUR, ['t', 'uD']);
-      PC = prog(FSQ, COMP, ['tA', 'tV', 'tB1', 'tB2', 'uF', 'uFd', 'uAsp', 'uExp', 'uFr', 'uTx', 'uTxo', 'uLight', 'uPal']);
+      PC = prog(FSQ, COMP, ['tA', 'tV', 'tB1', 'tB2', 'uF', 'uFd', 'uAsp', 'uExp', 'uFr', 'uTx', 'uTxo', 'uLight', 'uPal', 'uLo', 'uMi', 'uHi', 'uWt']);
       gl.useProgram(PD.p); gl.uniform1i(PD.u.t1, 0); gl.uniform1i(PD.u.t2, 1);
       gl.useProgram(PB.p); gl.uniform1i(PB.u.t, 0);
       gl.useProgram(PC.p); gl.uniform1i(PC.u.tA, 0); gl.uniform1i(PC.u.tV, 1); gl.uniform1i(PC.u.tB1, 2); gl.uniform1i(PC.u.tB2, 3);
@@ -477,7 +477,7 @@
       gl.uniform3f(PC.u.uF, F[0] / W, 1 - F[1] / H, cur.f * bright * Math.min(1, ign * 3) * (1 + vel * .5) * (1 + flare * 1.5));
       gl.uniform1f(PC.u.uAsp, W / H); gl.uniform1f(PC.u.uExp, 1.1);
       if (tA) { const r = tA._r, y = r.y + (tA._dy || 0); gl.uniform4f(PC.u.uTx, r.x / W, 1 - (y + r.h) / H, (r.x + r.w) / W, 1 - y / H); }
-      gl.uniform1f(PC.u.uTxo, tO); gl.uniform1f(PC.u.uLight, PAL ? 0 : lightK); gl.uniform1f(PC.u.uPal, PAL);
+      gl.uniform1f(PC.u.uTxo, tO); gl.uniform1f(PC.u.uLight, PAL ? 0 : lightK); gl.uniform1f(PC.u.uPal, PAL); if (PAL) { const T = RANG[root0.dataset.rang] || RANG.shafaq; if (!ranNow || RM) ranNow = T.map(v => v.slice()); ranNow.forEach((v, i) => v.forEach((x, j) => { v[j] += (T[i][j] - x) * .06; })); gl.uniform3fv(PC.u.uLo, ranNow[0]); gl.uniform3fv(PC.u.uMi, ranNow[1]); gl.uniform3fv(PC.u.uHi, ranNow[2]); gl.uniform3fv(PC.u.uWt, ranNow[3]); }
       pass(null);
     }
 
@@ -574,21 +574,27 @@
     doc: '<path d="M6 3h8l4 4v14H6Z"/><path d="M9 12h6M9 16h6"/>', bag: '<path d="M5 8h14l1 13H4Z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/>', chat: '<path d="M4 5h16v11H11l-5 4v-4H4Z"/>', box: '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>', ok: '<circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.3 3 3 6-6.4"/>' };
   const FW = [
     { s: 0, w: 'Mobil ilovalar', ic: 'phone', t: .30, z: 2.3, dx: .045 }, { s: 0, w: 'Veb-platformalar', ic: 'web', t: .43, z: 2.3, dx: .05 }, { s: 0, w: 'Avtomatlashtirish', ic: 'auto', t: .565, z: 2.3, dx: .05 }, { s: 0, w: "Sun'iy intellekt", ic: 'ai', t: .70, z: 2.3, dx: .045 },
-    { s: 1, w: 'Javobsiz qolgan murojaat', ic: 'chat', t: .50, z: 2.25, dx: .035, dy: .175 }, { s: 1, w: "Tarqoq ma'lumotlar", ic: 'data', t: .42, z: 2.0, dx: -.155, dy: -.175 }, { s: 1, w: "Qo'lda yig'ilgan hisobot", ic: 'doc', t: .33, z: 2.0, dx: -.05, dy: .15 }, { s: 1, w: 'Kechikkan tasdiqlar', ic: 'time', t: .72, z: 1.8, dx: .10, dy: -.03 },
+    { s: 1, w: 'Javobsiz qolgan murojaat', ic: 'chat', t: .50, z: 2.25, dx: .035, dy: .175 }, { s: 1, w: "Tarqoq ma'lumotlar", ic: 'data', t: .42, z: 2.0, dx: -.125, dy: -.13 }, { s: 1, w: "Qo'lda yig'ilgan hisobot", ic: 'doc', t: .33, z: 2.0, dx: -.05, dy: .15 }, { s: 1, w: 'Kechikkan tasdiqlar', ic: 'time', t: .72, z: 1.8, dx: .10, dy: -.03 },
     { s: 3, w: 'Hisobot avtomatik tayyor', ic: 'ok', t: .665, z: 1.95, dx: -.05 }, { s: 3, w: "Ma'lumot yagona bazada", ic: 'ok', t: .55, z: 2.2, dx: -.06 }, { s: 3, w: 'Murojaat nazoratda', ic: 'ok', t: .44, z: 2.4, dx: -.065 }, { s: 3, w: 'Tasdiqlar vaqtida', ic: 'ok', t: .33, z: 2.6, dx: -.06 }
   ];
-  if (FREE) FW.forEach((f, i) => { f.i = i; f.el = document.createElement('span'); f.el.className = 'fw'; f.el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[f.ic].replace(/<(path|rect|circle) /g, '<$1 pathLength="1" ')}</svg><span class="tx">${f.w}</span><i class="cr"></i><span class="rs"></span>`; f.tx = f.el.querySelector('.tx'); f.rs = f.el.querySelector('.rs'); f.n = -1; f.ln = document.createElementNS(NSV, 'path'); flS.append(f.ln); f.d = document.createElement('i'); f.d.className = 'fd'; flw.append(f.el, f.d); if (f.s === 1) { f.p = document.createElementNS(NSV, 'path'); flS.append(f.p); } });
+  // four kinds of worlds: ringed giant, banded giant, ocean world, red world  [light, base, surface, moon or ring]
+  const WD = [['255,214,170', 'linear-gradient(160deg,#F6D3A4,#B9814E)', 'repeating-linear-gradient(0deg,rgba(120,70,30,.45) 0 7%,rgba(255,236,204,.4) 9% 15%,rgba(170,104,56,.4) 18% 24%)', 'ring'], ['120,176,255', 'linear-gradient(160deg,#5FA8FF,#123A96)', 'radial-gradient(30% 26% at 22% 34%,rgba(255,255,255,.75),transparent),radial-gradient(38% 20% at 62% 62%,rgba(88,214,190,.8),transparent),radial-gradient(22% 16% at 86% 26%,rgba(255,255,255,.6),transparent)', 'moon'],
+    ['200,140,255', 'linear-gradient(160deg,#C48CFF,#4A1E9E)', 'repeating-linear-gradient(0deg,rgba(255,214,255,.35) 0 5%,rgba(70,20,140,.45) 9% 17%,rgba(214,120,255,.35) 20% 27%)', 'ring'], ['255,120,92', 'linear-gradient(160deg,#FF8A66,#8E1E14)', 'radial-gradient(26% 22% at 26% 60%,rgba(96,16,10,.7),transparent),radial-gradient(34% 18% at 70% 34%,rgba(255,196,150,.6),transparent),radial-gradient(14% 14% at 52% 78%,rgba(80,10,8,.7),transparent)', 'moon']];
+  const orb = (f, i) => { const w = WD[(i + (f.s === 3 ? 1 : 0)) % 4]; return `<span class="orb" style="--g:${w[0]};--b:${w[1]};--t:${w[2]};--v:${22 + i % 4 * 6}s"><i class="au"></i>${w[3] === 'ring' ? '<i class="rg r1"></i>' : '<i class="tr"></i>'}<i class="sp"></i>${w[3] === 'ring' ? '<i class="rg r2"></i>' : '<b class="mn"></b>'}<svg viewBox="0 0 24 24" aria-hidden="true">${IC[f.ic]}</svg></span>`; };
+  if (FREE) FW.forEach((f, i) => { f.i = i; f.el = document.createElement('span'); f.el.className = 'fw'; f.el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[f.ic].replace(/<(path|rect|circle) /g, '<$1 pathLength="1" ')}</svg>${orb(f, i)}<span class="tx">${f.w}</span><i class="cr"></i><span class="rs"></span>`; f.tx = f.el.querySelector('.tx'); f.rs = f.el.querySelector('.rs'); f.or = f.el.querySelector('.orb'); f.mn = f.el.querySelector('.mn'); f.n = -1; f.ln = document.createElementNS(NSV, 'path'); flS.append(f.ln); f.d = document.createElement('i'); f.d.className = 'fd'; flw.append(f.el, f.d); if (f.s === 1) { f.p = document.createElementNS(NSV, 'path'); flS.append(f.p); } });
   // how the words arrive (review switch, bottom left): 1 they float in, 2 the dot lights and the words are written, 3 a small block opens from the dot
   let YZ = +root0.dataset.yozuv || 2; const yzBox = document.getElementById('yz');
   const letters = (f, n) => { if (f.n === n) return; f.n = n; f.tx.textContent = f.w.slice(0, n); f.rs.textContent = f.w.slice(n); f.el.classList.toggle('wr', n > 0 && n < f.w.length); };
-  function setYZ(v) { YZ = v; root0.dataset.yozuv = v; if (yzBox) yzBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.value === v)); FW.forEach(f => { f.t0 = null; f.el.classList.remove('wr'); letters(f, f.w.length); f.el.style.setProperty('--ic', 0); f.ln.style.opacity = 0; }); fsize(); }
-  if (yzBox && FREE) { yzBox.hidden = false; yzBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setYZ(+b.value); }); setTimeout(() => setYZ(YZ), 0); }
+  function setYZ(v) { YZ = v; root0.dataset.yozuv = v; FW.forEach(f => { f.t0 = null; f.el.classList.remove('wr'); letters(f, f.w.length); f.el.style.setProperty('--ic', 0); f.ln.style.opacity = 0; }); fsize(); }
+  if (yzBox && FREE) { yzBox.hidden = false; const on = () => yzBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.value === root0.dataset.rang)); on(); yzBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { root0.dataset.rang = b.value; on(); } }); setTimeout(() => setYZ(YZ), 0); }
   const beads = FREE ? [0, 1, 2].map(() => { const b = document.createElement('i'); b.className = 'fd'; flw.append(b); return b; }) : [];
-  function fsize() { if (FREE) FW.forEach(f => { f.el.style.fontSize = Math.max(MOBILE ? 15 : 20, f.z * (YZ === 3 ? .74 : 1) * (MOBILE ? 1.9 : 1) * W / 100).toFixed(1) + 'px'; f.bw = f.el.offsetWidth; f.bh = f.el.offsetHeight; }); }
+  function fsize() { if (FREE) FW.forEach(f => { f.el.style.fontSize = Math.max(MOBILE ? 15 : 20, f.z * (YZ === 3 ? .74 : 1) * (MOBILE ? 1.9 : 1) * W / 100).toFixed(1) + 'px'; f.bw = f.el.offsetWidth; f.bh = f.el.offsetHeight; f.ow = f.or.offsetWidth; }); }
   addEventListener('resize', () => setTimeout(fsize, 0)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fsize);
   fsize();
   const back = x => { const c = 1.25; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }, return0 = f => { if (YZ === 2) letters(f, 0); };
+  let mv = 0, ps = null;
   function flow(s, it, dt) {
+    if (ps == null) ps = s; mv += (Math.min(1, Math.abs(s - ps) * 45) - mv) * .12; ps = s;
     if (yzBox) tog(yzBox, 'gone', s > NST - .3);
     const O = [textOf(0, s) * eo((it - 1700) / 700), textOf(1, s), 0, textOf(3, s) * (s > NST - .25 ? 1 - cl((s - NST + .25) / .3) : 1)];
     const ride = (time * .16) % 1;                       // one bright bead travels down the stream; words wake as it passes
@@ -600,6 +606,18 @@
       if (f.s === 3) wake = cl((fl + .10 - (f.i - 7) * .085) / .08);
       if (f.s === 1) { dx += Math.sin(time * .5 + f.i * 1.7) * W * .006; dy += Math.cos(time * .43 + f.i * 2.1) * H * .010; }
       let x = q[0] + dx, y = q[1] + dy, left = f.s === 3; if (!left && x + f.bw > W - 14) { if (f.s === 1) x = W - 14 - f.bw; else { x = q[0] - Math.abs(dx); left = true; } } if (left) x -= f.bw; x = Math.max(14, x);
+      if (YZ === 4 && !MOBILE && f.s !== 3) left = false;
+      if (YZ === 4) {   // worlds: each comes out of the depth of the stream, swells while its scene is in the middle, and swells more while you scroll
+        const first = f.s === 0 ? 0 : f.s === 1 ? 4 : 8, nth = f.i - first;
+        if (f.t0 == null) { if (o < .3) { f.el.style.opacity = f.ln.style.opacity = 0; if (f.p) f.p.style.opacity = 0; continue; } f.t0 = time + .1 + nth * .2; }
+        const u = time - f.t0, b = RM ? 1 : cl(u / .85), sw = 1 + .16 * Math.cos(cl(Math.abs(fl) * 1.6) * Math.PI / 2) + mv * .2, br = 1 + .025 * Math.sin(time * 1.1 + f.i * 1.9), sc = Math.max(.02, (.12 + .88 * back(b)) * (.55 + .45 * o) * sw * br * .9), R = f.ow / 2;
+        const off = f.s === 1, cx0 = off ? q[0] + dx + (dx < 0 ? 0 : R) : q[0] + (left ? -1 : 1) * R * .12, lx = W - f.bw * 1.12 + R - 12; let cx = left ? Math.max(f.bw * 1.12 - R + 12, cx0) : Math.max(R * 1.6 + 8, Math.min(lx, cx0)), cy = off ? y : q[1]; cy += fl * -46 * (1 + k * .22); if (off) cy = Math.min(cy, H - (MOBILE ? 104 : 128));
+        f.el.classList.toggle('lf', left); const X = left ? cx - f.bw + R : cx - R;
+        f.el.style.opacity = (o * cl(b * 2.4)).toFixed(3); f.el.style.transformOrigin = `${(left ? f.bw - R : R).toFixed(1)}px 50%`; f.el.style.transform = `translate3d(${X.toFixed(1)}px,${(cy - f.bh / 2).toFixed(1)}px,0) scale(${sc.toFixed(3)})`; f.el.style.zIndex = Math.round(sc * 10);
+        if (f.mn) { const a = time * (.7 + (f.i % 3) * .12) + f.i, c = Math.cos(a), n = Math.sin(a), ax = f.ow * .84, ay = f.ow * .24, mx = c * ax, my = n * ay; f.mn.style.transform = `translate(${(mx * .956 + my * .292).toFixed(1)}px,${(my * .956 - mx * .292).toFixed(1)}px) scale(${(.85 + .3 * n).toFixed(2)})`; f.mn.style.zIndex = n < 0 ? -1 : 2; }
+        if (off) { f.g = [cx, cy, (cx + q[0]) / 2, q[0], q[1]]; f.p.style.opacity = 0; f.ln.style.strokeDasharray = 'none'; f.ln.setAttribute('d', `M${q[0].toFixed(1)} ${q[1].toFixed(1)}C${f.g[2].toFixed(1)} ${q[1].toFixed(1)} ${f.g[2].toFixed(1)} ${cy.toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)}`); f.ln.style.opacity = (o * .5 * b).toFixed(3); } else f.ln.style.opacity = 0;
+        continue;
+      }
       if (YZ > 1) {   // one after another, on their own clock
         const first = f.s === 0 ? 0 : f.s === 1 ? 4 : 8, nth = f.i - first, gap = YZ === 2 ? .62 : .32;
         if (f.t0 == null) { if (o < .45) { f.el.style.opacity = f.d.style.opacity = f.ln.style.opacity = 0; if (f.p) f.p.style.opacity = 0; return0(f); continue; } f.t0 = time + .15 + nth * gap; }
