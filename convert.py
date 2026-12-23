@@ -87,3 +87,11 @@ export default defineConfig({{
   build: {{ chunkSizeWarningLimit: 900, rollupOptions: {{ input: {{ bosh: at('index.html'), batafsil: at('batafsil/index.html') }} }} }}
 }});
 """)
+
+# xizmatlar page: six services sections to choose from, a plain static page beside the apps (owner, 2026-12-23)
+P=f'{R}/eski/xizmatlar'; shared(P)
+for f in ('block.js','block.css'): cp(f'{S}/_blocks/xizmat/{f}',f'{P}/_blocks/xizmat/{f}')
+for f in os.listdir(f'{S}/_blocks/xizmat/3d'): cp(f'{S}/_blocks/xizmat/3d/{f}',f'{P}/_blocks/xizmat/3d/{f}')
+for f in ('block.js','block.css'): cp(f'{S}/_blocks/ekran/{f}',f'{P}/_blocks/ekran/{f}')
+for f in os.listdir(f'{S}/_blocks/ekran/rasm'): cp(f'{S}/_blocks/ekran/rasm/{f}',f'{P}/_blocks/ekran/rasm/{f}')
+open(f'{P}/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'./\1/',open(f'{S}/xizmatlar/index.html').read()))

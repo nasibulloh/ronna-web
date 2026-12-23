@@ -43,7 +43,7 @@ button,input,textarea{font:inherit;color:inherit}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}80%,100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}
 
 /* ---------- story ---------- */
-#story{position:relative;height:330vh}   /* about 4 screens of scroll */
+#story{position:relative;height:420vh}   /* about 4 screens of scroll */
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;background:#050505}
 html{--page-bg:var(--surface)}   /* resolved on <html>: the page colour, even inside the dark story */

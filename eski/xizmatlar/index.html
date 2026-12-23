@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ronna: xizmatlar, 6 variant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./_ds/tokens.css">
+<link rel="stylesheet" href="./_ds/bundle.css">
+<link rel="stylesheet" href="./_blocks/body/body.css">
+<link rel="stylesheet" href="./_blocks/scenes/scenes.css">
+<link rel="stylesheet" href="./_blocks/shared/groups.css">
+<link rel="stylesheet" href="./_blocks/koinot/block.css">
+<link rel="stylesheet" href="./_blocks/ekran/block.css">
+<link rel="stylesheet" href="./_blocks/xizmat/block.css">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:64px}body{margin:0;background:#0B0B0C;color:#F2F1EE;font-family:var(--font-sans)}
+.vb{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:28px;height:64px;padding:0 clamp(20px,4.2vw,72px);background:#0B0B0C;border-bottom:1px solid #2A2A2E}.vb>a{color:#F2F1EE;text-decoration:none;font-weight:600;white-space:nowrap}.vb nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.vb nav a{padding:10px 14px;border-radius:99px;color:#B4B2AE;text-decoration:none;font-size:16px;font-weight:600;white-space:nowrap}.vb nav a.on{background:#F2F1EE;color:#0B0B0C}
+.vt{background:#E10014;color:#fff}.vt div{max-width:1480px;margin:0 auto;padding:16px clamp(20px,4.2vw,72px);display:flex;gap:6px 20px;align-items:baseline;flex-wrap:wrap}.vt b{font-size:20px}.vt span{font-size:17px}
+#aloqa{padding:clamp(64px,8vw,120px) clamp(20px,4.2vw,72px);max-width:1480px;margin:0 auto;box-sizing:border-box}#aloqa h2{font-size:clamp(32px,4vw,60px);letter-spacing:-.035em;line-height:1.06;margin:0 0 16px}#aloqa p{font-size:19px;line-height:1.5;color:#B4B2AE;max-width:56ch;margin:0}
+@media (max-width:820px){.vb>a span{display:none}.vb{gap:12px}.vb nav a b{display:none}}
+</style>
+<script src="./_blocks/shared/theme.js"></script><script src="./_blocks/shared/copy.js"></script></head><body class="rn">
+<header class="vb"><a href="../">← <span>Hamma dizaynlar</span></a><nav aria-label="Variantlar"><a href="#v1">1<b>. Tizim xaritasi</b></a><a href="#v2">2<b>. Jarayon sxemasi</b></a><a href="#v3">3<b>. Jonli ekran</b></a><a href="#v4">4<b>. Hammasi bir joyda</b></a><a href="#v5">5<b>. Avval va keyin</b></a><a href="#v6">6<b>. Katta ro'yxat</b></a></nav></header>
+<main><section id="v1"><div class="vt"><div><b>1-variant: Tizim xaritasi</b><span>Beshta haqiqiy oyna ustma-ust. Tanlangani ko'tariladi va ishlaydi.</span></div></div><div data-v="qavat" data-theme="dark"></div></section>
+<section id="v2"><div class="vt"><div><b>2-variant: Jarayon sxemasi</b><span>Hozir nima bor, o'rtada ishlayotgan tizim, natijada nima qoladi.</span></div></div><div data-v="jarayon" data-theme="light"></div></section>
+<section id="v3"><div class="vt"><div><b>3-variant: Jonli ekran</b><span>Bitta katta ekran: sayt va telefon birga ishlaydi, yo'nalishlar o'zi almashadi.</span></div></div><div data-v="jonli" data-theme="dark"></div></section>
+<section id="v4"><div class="vt"><div><b>4-variant: Hammasi bir joyda</b><span>Beshta xizmat, beshta ekran, hammasi bir vaqtda ishlaydi.</span></div></div><div data-v="panjara" data-theme="light"></div></section>
+<section id="v5"><div class="vt"><div><b>5-variant: Avval va keyin</b><span>Chiziqni suring: tartibsiz ish tizimga aylanadi.</span></div></div><div data-v="solishtir" data-theme="dark"></div></section>
+<section id="v6"><div class="vt"><div><b>6-variant: Katta ro'yxat</b><span>Yirik nomlar, tanlangani ochilib jonli oynani ko'rsatadi.</span></div></div><div data-v="royxat" data-theme="light"></div></section>
+</main>
+<section id="aloqa"><h2>Qaysi biri yoqdi?</h2><p>Raqamini yozing. Ikkitasini birlashtirish ham mumkin: masalan, 1-variant qatlamlari va 6-variant ro'yxati.</p></section>
+<script src="./_blocks/sayt/block.js"></script>
+<script src="./_blocks/catalog/catalog.js"></script>
+<script src="./_blocks/pics/pics.js"></script>
+<script src="./_blocks/scenes/scenes.js"></script>
+<script src="./_blocks/shared/groups.js"></script>
+<script src="./_blocks/koinot/block.js"></script>
+<script src="./_blocks/ekran/block.js"></script>
+<script src="./_blocks/xizmat/block.js"></script>
+<script>
+document.querySelectorAll('[data-v]').forEach(function (e) { RonnaXizmat.mount(e.getAttribute('data-v'), e); });
+(function () { var A = [].slice.call(document.querySelectorAll('.vb nav a')), S = A.map(function (a) { return document.querySelector(a.getAttribute('href')); }), c = -1; function on() { var k = 0; S.forEach(function (s, i) { if (s.getBoundingClientRect().top < innerHeight * .4) k = i; }); if (k !== c) { c = k; A.forEach(function (a, i) { a.classList.toggle('on', i === k); }); var n = A[k].parentNode; n.scrollTo({ left: A[k].offsetLeft - n.offsetLeft - 40, behavior: 'smooth' }); } } addEventListener('scroll', on, { passive: true }); on(); })();
+</script></body></html>
