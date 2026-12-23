@@ -33,6 +33,14 @@
     xavfsizlik: { title: 'Axborot xavfsizligi va antifraud', lead: "Tizim, ma'lumot va to'lovlarni himoya qilamiz: hujum va firibgarlik zarar yetkazishidan oldin to'xtatiladi.", tur: { antifraud: 'Antifraud', hujum: 'Hujumdan himoya', kirish: 'Kirish nazorati', tekshiruv: 'Xavfsizlik tekshiruvi' } }
   };
   function och(x, id) { var two = /iplar-ronna-2\//.test(location.pathname), live = /iplar-ronna/.test(location.pathname); location.href = (live ? '../ichki/' : '/ichki/') + '?x=' + x + (two ? '&u=2' : '') + (id ? '#' + id : ''); }
+  // the ten service types (owner, 2026-12-24): every sheet shows a small living copy of its page /tur/<id>/ (../tur/uy.js); a click anywhere on it opens that page
+  var TUR = window.RonnaTur && RonnaTur.royxat, EK = window.RonnaEkran;
+  if (TUR && EK) { var em = EK.mount, ei = EK.id; EK.id = function (k) { return /^tur-/.test(k) ? k : ei(k); }; EK.mount = function (L, o) { return typeof o.scene === 'string' && /^tur-/.test(o.scene) ? RonnaTur.uyga(L, o.scene.slice(4)) : em(L, o); }; }
+  addEventListener('click', function (e) {
+    var t = e.target; if (!TUR || !t.closest || e.button) return; var b = t.closest('[data-enter^="tur-"]'), h = t.closest('.tu-uy'); if (!b && (!h || t.closest('a'))) return;
+    var id = b ? b.getAttribute('data-enter').slice(4) : h.getAttribute('data-tur'); e.preventDefault(); e.stopImmediatePropagation();
+    RonnaTur.och(id, b && b.getAttribute('data-item') || '', h || document.querySelector('#xizmatlar .tu-uy[data-tur="' + id + '"]'));
+  }, true);
   // "Batafsil", a kind or the screen itself opens the inner page
   addEventListener('click', function (e) {
     var t = e.target; if (!t.closest || e.button) return; var b = t.closest('[data-enter]');
@@ -50,6 +58,7 @@
     'p-hr': { ek: 'h-jamoa', nom: 'Jamoa', tone: 'qum', h: 'Kadrlar ishi boshidan oxirigacha bir joyda', at: [[0, 'Nomzod', "Arizalar yig'iladi, talabga moslari yuqorida turadi."], [.25, 'Suhbat', "Bo'sh vaqt topiladi va taklif yuboriladi."], [.49, 'Shartnoma', "Hujjat tayyorlanadi, xodim telefonida imzolaydi."], [.735, 'Ish haqi', "Oylik, mukofot va soliq hisoblanadi."]] }
   };
   function list() {
+    if (TUR) return RonnaTur.royxat();
     var C = window.RonnaCatalog, by = {}; C.groups.forEach(function (g) { by[g.id] = g; });
     return X.map(function (x) { var g = by[x[0]], c = ICH[x[0]], o = Object.assign({}, g, { ekran: x[1], eg: '' }); if (c) { if (c.title) { o.title = c.title; o.lead = c.lead; if (c.qisqa) { o.short = c.qisqa; o.en = c.qisqa; } } o.tur = (c.title ? x[2] : Object.keys(c.tur)).map(function (id) { return [id, c.tur[id]]; }); return o; } o.tur = x[2].map(function (id) { var it = g.items.filter(function (i) { return i.id === id; })[0]; return it && [id, it.title]; }).filter(Boolean); return o; });
   }
@@ -64,14 +73,28 @@
   function ariza(n) {
     var s = document.querySelector('#aloqa.yz-f'); if (!s) { if (n < 40) setTimeout(function () { ariza(n + 1); }, 100); return; } if (s.classList.contains('xo-f')) return; s.classList.add('xo-f');
     var f = s.querySelector('.rb-form'), h = f.querySelector('.rb-form__h'), st = s.querySelector('.yz-st'), tg = f.querySelector('.rb-tags').closest('.rn-field'); if (st) { h.appendChild(st); } h.insertAdjacentHTML('beforeend', '');
+    if (TUR) {   // the same ten types as above; the form reads the pressed tile, so new tiles need only their own press
+      var bx = f.querySelector('.rb-tags'); bx.innerHTML = RonnaTur.royxat().map(function (g) { return '<button type="button" class="rn-tag" data-tag="' + g.id + '" aria-pressed="false">' + g.short + '</button>'; }).join('') + '<button type="button" class="rn-tag" data-tag="" aria-pressed="true">Maslahat kerak</button>';
+      bx.addEventListener('click', function (e) { var b = e.target.closest('.rn-tag'); if (b) [].forEach.call(bx.children, function (x) { x.setAttribute('aria-pressed', x === b); }); });
+      AI = [AI[2], AI[3], AI[1], AI[0], 'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3', AI[4], 'M9 15l6-6M10 6l2-2a4 4 0 0 1 6 6l-2 2M14 18l-2 2a4 4 0 0 1-6-6l2-2', 'M3 6h12v12H3zM15 11l6-4v10l-6-4', 'M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5zM8.500 12l2.500 2.500 4.500-5', 'M4 20V10M10 20V4M16 20v-7M21 20H3', 'M3 4h18v12H11l-5 5v-5H3zM8 10h8'];
+      var fn = document.querySelector('.rb-foot__nav'), i2 = /iplar-ronna/.test(location.pathname) ? '../ichki/' : '/ichki/', u2 = /iplar-ronna-2\//.test(location.pathname) ? '&u=2' : '';
+      if (fn) fn.innerHTML = RonnaTur.royxat().map(function (g) { return '<a href="' + RonnaTur.manzil(g.id.slice(4)) + '">' + g.short + '</a>'; }).join('') + '<a href="' + i2 + '?x=sohalar' + u2 + '">Sohalar</a><a href="#portfolio">Portfolio</a><a href="#aloqa">Aloqa</a>';
+    }
     h.after(tg); tg.querySelector('.rn-label').textContent = 'Sizga nima kerak?';
     [].forEach.call(tg.querySelectorAll('.rn-tag'), function (b, i) { b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="' + (AI[i] || AI[6]) + '"/></svg>'); });
   }
   // PORTFOLIO (owner, 2026-12-23): no finished works yet, only its place is kept. When works are ready put their ids here, e.g. ['p-hr'], and the full section comes back
+  // (their screens h-* need ekran/block2, 3, 10, 11 .js and .css in the page again; taken out on 2026-12-24, nothing else uses them)
   var ISHLAR = [];
+  // back from /tur/<id>/ (address #t-<id>): straight to the sheet of that type, without the long way down
+  function qayt(n) {
+    var m = /^#t-(\w+)$/.exec(location.hash), i = m ? RonnaTur.tartib.indexOf(m[1]) : -1; if (i < 0) return; var b = document.querySelector('#xizmatlar [data-go="' + i + '"]');
+    if (!b) { if (n < 40) setTimeout(function () { qayt(n + 1); }, 100); return; } var o = window.scrollTo; window.scrollTo = function (x, y) { o.call(window, { top: x && x.top != null ? x.top : y, behavior: 'instant' }); }; try { b.click(); } finally { window.scrollTo = o; }
+  }
   function joyi(after) {
+    if (TUR) { var u = /iplar-ronna-2\//.test(location.pathname) ? '&u=2' : '', i = /iplar-ronna/.test(location.pathname) ? '../ichki/' : '/ichki/', y = document.createElement('p'); y.className = 'xo-yana'; y.innerHTML = '<span>Yana yordam beramiz:</span><a href="' + i + '?x=audit' + u + '">Audit va biznes-tahlil</a><a href="' + i + '?x=startap' + u + '">Startaplar uchun MVP</a>'; after.appendChild(y); var bx = after.querySelector('.rb-morelink'); if (bx) bx.remove(); }
     var s = document.createElement('section'); s.className = 'xo-joy'; s.id = 'portfolio'; s.setAttribute('aria-labelledby', 'xo-h'); s.innerHTML = '<h2 id="xo-h">Portfolio</h2><p><b>Tez orada</b>Tayyor ishlarimiz shu yerda chiqadi.</p>';
-    after.parentNode.insertBefore(s, after.nextSibling); menyu(); ariza(0); return { el: s, destroy: function () { s.remove(); } };
+    after.parentNode.insertBefore(s, after.nextSibling); menyu(); ariza(0); if (TUR) setTimeout(function () { qayt(0); }, 300); return { el: s, destroy: function () { s.remove(); } };
   }
   function portfolio(after) {
     if (!ISHLAR.length) return joyi(after);

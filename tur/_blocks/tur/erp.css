@@ -83,3 +83,5 @@
 .te .b2 :is(.c-r,.l-a:not(.och)) .tq-b.qiz{background:#fff!important;color:#0B0B0C}
 @media (max-width:900px){.te .o-p>.tq-b,.c-r p,.c-2 li small{display:none!important}.te .c-r h4{margin-bottom:calc(12*var(--u))}.l-d p{top:auto;bottom:calc(14*var(--u));left:calc(18*var(--u))}}
 @media (max-width:900px){.te-tal[data-k="2"] .te-y{justify-content:center}.te-tal[data-k="2"] .te-y :is(.tq-av,em){display:none}}
+/* the small copy on the home: the side menu is too narrow for words, icons only */
+.tu-mini .te-r button span{display:none}
