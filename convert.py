@@ -15,7 +15,7 @@ def shared(P):
     if 'iplar-ronna' in P or 'xizmatlar' in P:   # working product screens: only where they are used
         for d in ('ekran','xona'):   # block4 belongs to the inner page only
             for f in os.listdir(f'{S}/_blocks/{d}'):
-                if re.fullmatch(r'[\w-]+\.(js|css)',f) and f[:6] not in ('block4','block5','block6','block7','block8','block9','malumo'): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
+                if re.fullmatch(r'[\w-]+\.(js|css)',f) and f[:6] not in ('block4','block5','block6','block7','block8','block9','block1','malumo'): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
         for f in os.listdir(f'{S}/_blocks/ekran/rasm'):
             if f!='chorva.webp': cp(f'{S}/_blocks/ekran/rasm/{f}',f'{P}/_blocks/ekran/rasm/{f}')
     if 'iplar-ronna' in P:   # the loan product is a tool for bank staff, customers have no part in it (owner, 2026-12-23)
@@ -106,6 +106,20 @@ for f in os.listdir(f'{S}/_blocks/xizmat/3d'): cp(f'{S}/_blocks/xizmat/3d/{f}',f
 for f in ('block.js','block.css'): cp(f'{S}/_blocks/ekran/{f}',f'{P}/_blocks/ekran/{f}')
 for f in os.listdir(f'{S}/_blocks/ekran/rasm'): cp(f'{S}/_blocks/ekran/rasm/{f}',f'{P}/_blocks/ekran/rasm/{f}')
 open(f'{P}/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'./\1/',open(f'{S}/xizmatlar/index.html').read()))
+
+# tanlov: 12 services x 5 samples, and chiziq: brand lines and cards, both to choose from (owner, 2026-12-23)
+P=f'{R}/eski/tanlov'
+for f in os.listdir(f'{S}/_blocks/ekran'):
+    if re.fullmatch(r'(block\d*|malumot\d*)\.(js|css)',f): cp(f'{S}/_blocks/ekran/{f}',f'{P}/_blocks/ekran/{f}')
+for k in ('rasm','hayot'):
+    if os.path.isdir(f'{S}/_blocks/ekran/{k}'): shutil.copytree(f'{S}/_blocks/ekran/{k}',f'{P}/_blocks/ekran/{k}',dirs_exist_ok=True,ignore=shutil.ignore_patterns('shahar-*'))
+for f in ('t.css','t.js'): cp(f'{S}/tanlov/{f}',f'{P}/{f}')
+C=f'{R}/eski/chiziq'
+for f in ('karta/karta.js','karta/karta.css','vizitka/qr.js','vizitka/chiziq.js','vizitka/vizitka.js','vizitka/vizitka.css'): cp(f'{S}/_blocks/{f}',f'{C}/_blocks/{f}')
+for f in ('c.css','c.js'): cp(f'{S}/chiziq/{f}',f'{C}/{f}')
+for n,Q in (('tanlov',P),('chiziq',C)):
+    cp(f'{S}/_ds/tokens.css',f'{Q}/_ds/tokens.css')
+    open(f'{Q}/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'./\1/',open(f'{S}/{n}/index.html').read()))
 
 # ichki page: inner pages of the services (AI, security), a plain static page at /ronna-web/ichki/ (owner, 2026-12-23)
 P=f'{R}/eski/ichki'
