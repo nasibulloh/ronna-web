@@ -11,12 +11,12 @@
      api = { yur(el, slot), joy(el), son(el, to, o), yoz(el, text, ms), kech(fn, ms), yol(path, h), RM, tinch, mini, tor() }
      On the phone the picture is var(--bal) high (56svh; the whole host in the small copy): never write 56svh in a drawing.
    TEXTS: RonnaTur.matn[id], see matn.js. RonnaTur.tartib = [ids in the order of the home].
-   Address: /tur/erp/#hr = product, #hr/3 = its third step, ?u=2 = came from the Almashuv home, ?tinch = still picture for review. */
+   Address: /tur/erp/#hr = product, #hr/3 = its third step, ?u=2 = came from the Almashuv home, ?u=3 = from the new home, ?tinch = still picture for review. */
 (function () {
   'use strict';
   var T = window.RonnaTur = window.RonnaTur || {}; T.matn = T.matn || {}; T.chiz = T.chiz || {}; T.tartib = T.tartib || [];
   var KIR = .7, QAD = .85, KEY = 7000;   // entering and one step in screens; banner change in ms
-  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, U = new URLSearchParams(location.search), TINCH = U.has('tinch'), IKKI = U.get('u') === '2';
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, U = new URLSearchParams(location.search), TINCH = U.has('tinch'), IKKI = U.get('u') === '2', YANGI = U.get('u') === '3';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }, cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; }, map = function (a, f) { return (a || []).map(f).join(''); };
   var LOGO = '<svg viewBox="0 0 480 120" aria-hidden="true"><rect width="12" height="120" fill="#E10014"/><g fill="currentColor"><path d="M21 0H58A34 34 0 0 1 58 68H21V46H58A12 12 0 0 0 58 22H21Z"/><path d="M50 60H76L104 120H76Z"/></g><g fill="none" stroke="currentColor" stroke-width="15"><circle cx="168" cy="78" r="34.5"/><path d="M235.5 120V36M235.5 69A25.5 25.5 0 0 1 286.5 69V120"/><path d="M319.5 120V36M319.5 69A25.5 25.5 0 0 1 370.5 69V120"/><circle cx="438" cy="78" r="34.5"/><path d="M472.5 36V120"/></g></svg>';
   var SOHA = [['shahar', "Shahar xo'jaligi"], ['dala', "Qishloq xo'jaligi"], ['salomatlik', "Sog'liqni saqlash"], ['qurilish', 'Qurilish'], ['zavod', 'Ishlab chiqarish'], ['sohalar', 'Boshqa sohalar']];
@@ -33,7 +33,7 @@
   }
 
   T.mount = function (id, o) {
-    o = o || {}; var d = T.matn[id], live = /\/ronna-web\//.test(location.pathname), ildiz = o.ildiz || '../../', uy = live ? ildiz + (IKKI ? 'iplar-ronna-2/' : 'iplar-ronna/') : ildiz + 'signal-v3/iplar-soz/', u = IKKI ? '?u=2' : '';
+    o = o || {}; var d = T.matn[id], live = /\/ronna-web\//.test(location.pathname), ildiz = o.ildiz || '../../', uy = live ? ildiz + (YANGI ? 'iplar-ronna-yangi/' : IKKI ? 'iplar-ronna-2/' : 'iplar-ronna/') : ildiz + (YANGI ? 'signal-v3/iplar-yangi/' : 'signal-v3/iplar-soz/'), u = YANGI ? '?u=3' : IKKI ? '?u=2' : '';
     var P = d.mahsulotlar, cur = -1, n = 0, el = document.createElement('div'), D = null, tk = 0, kk = -1, auto = !RM && !TINCH && P.length > 1, at = 0;
     el.className = 'tu tu-' + id + (d.oqim ? ' tu-yol' : '') + (TINCH ? ' tu-tinch' : ''); el.setAttribute('data-fon', d.fon || 'oq');
     var tl = function (x) { return '<a href="' + (x === id ? '#' : ildiz + 'tur/' + x + '/' + u) + '"' + (x === id ? ' aria-current="page"' : '') + '>' + esc((T.matn[x] || {}).nom || (T.nomlar || {})[x] || x) + '</a>'; };
