@@ -15,7 +15,7 @@ def shared(P):
     if 'iplar-ronna' in P or 'xizmatlar' in P:   # working product screens: only where they are used
         for d in ('ekran','xona'):   # block4 belongs to the inner page only
             for f in os.listdir(f'{S}/_blocks/{d}'):
-                if re.fullmatch(r'[\w-]+\.(js|css)',f) and f[:6] not in ('block4','block5','malumo'): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
+                if re.fullmatch(r'[\w-]+\.(js|css)',f) and f[:6] not in ('block4','block5','block6','malumo'): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
         for f in os.listdir(f'{S}/_blocks/ekran/rasm'):
             if f!='chorva.webp': cp(f'{S}/_blocks/ekran/rasm/{f}',f'{P}/_blocks/ekran/rasm/{f}')
     if 'iplar-ronna' in P:   # the loan product is a tool for bank staff, customers have no part in it (owner, 2026-12-23)
@@ -111,8 +111,8 @@ open(f'{P}/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'./\1/',open(f'
 P=f'{R}/eski/ichki'
 for d in ('ekran','koz','ichki'):
     for f in os.listdir(f'{S}/_blocks/{d}'):
-        if re.fullmatch(r'(block\d?|malumot)\.(js|css)',f): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
+        if re.fullmatch(r'(block\d?|malumot\d?)\.(js|css)',f): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
     for k in ('rasm','hayot'):
-        if os.path.isdir(f'{S}/_blocks/{d}/{k}'): shutil.copytree(f'{S}/_blocks/{d}/{k}',f'{P}/_blocks/{d}/{k}',dirs_exist_ok=True)
+        if os.path.isdir(f'{S}/_blocks/{d}/{k}'): shutil.copytree(f'{S}/_blocks/{d}/{k}',f'{P}/_blocks/{d}/{k}',dirs_exist_ok=True,ignore=shutil.ignore_patterns('shahar-*'))
 cp(f'{S}/_ds/tokens.css',f'{P}/_ds/tokens.css')
 open(f'{P}/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'./\1/',open(f'{S}/ichki/index.html').read()))
