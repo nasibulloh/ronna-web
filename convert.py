@@ -3,7 +3,7 @@ import re, os, shutil, json
 R=os.path.dirname(os.path.abspath(__file__)); S=os.path.join(R,'..','sites')
 # every design exists in two states: <id> = services as sheets of paper stacking (deck), <id>-2 = services flying in and changing (almashuv)
 B={'signal':('signal-v3/oqim','Signal'),'signal-iplar':('signal-v3/iplar','Signal Iplar'),'iplar-ronna':('signal-v3/iplar-soz','Iplar Ronna'),'signal-girdob':('signal-v3/girdob','Signal Girdob'),'signal-tolqin':('signal-v3/tolqin','Signal Tolqin'),'oqim':('signal-v3/kvazar','Oqim'),'galaktika':('galaxy-v3/live','Galaktika'),'galaktika-a':('galaxy-v3/variants/a','Galaktika A'),'galaktika-b':('galaxy-v3/variants/b','Galaktika B'),'galaktika-signal':('signal-v3/galaktika','Galaktika Signal'),'signal-sayyora':('signal-v3/sayyora','Signal Sayyora'),'tuynuk':('signal-v3/gargantua','Tuynuk'),'koinot':('galaxy-v3/variants/b-2','Koinot')}
-D={k+x:(v[0],v[1]+(' 2' if x else '')) for k,v in B.items() for x in ('','-2')}; D['namuna']=('signal-v3/yangi','Namuna'); D['batafsil']=('batafsil','Batafsil')
+D={k+x:(v[0],v[1]+(' 2' if x else '')) for k,v in B.items() for x in ('','-2')}; D['iplar-ronna-yangi']=('signal-v3/iplar-yangi','Iplar Ronna Yangi'); D['namuna']=('signal-v3/yangi','Namuna'); D['batafsil']=('batafsil','Batafsil')
 A=os.path.join(R,'apps')
 def cp(a,b):
     os.makedirs(os.path.dirname(b),exist_ok=True); shutil.copy2(a,b)
@@ -20,6 +20,9 @@ def shared(P):
             if f!='chorva.webp': cp(f'{S}/_blocks/ekran/rasm/{f}',f'{P}/_blocks/ekran/rasm/{f}')
     if 'iplar-ronna' in P:   # service types: only the frame, the texts and the loader; drawings come from ../tur/_blocks/ when needed
         for f in ('tur.js','tur.css','matn.js','uy.js'): cp(f'{S}/_blocks/tur/{f}',f'{P}/_blocks/tur/{f}')
+    if 'iplar-ronna-yangi' in P:   # the new home: ten services, meaning, company, products, AI ideas (owner, 2026-12-24)
+        for f in ('royxat.js','bosh.js','bosh.css'): cp(f'{S}/_blocks/yangi/{f}',f'{P}/_blocks/yangi/{f}')
+        shutil.copytree(f'{S}/_blocks/yangi/soha',f'{P}/_blocks/yangi/soha',dirs_exist_ok=True)
     if 'iplar-ronna' in P:   # the loan product is a tool for bank staff, customers have no part in it (owner, 2026-12-23)
         p=f'{P}/_blocks/catalog/catalog.js'; s=open(p).read()
         for a,b in (("\"Mijozga eslatma\"",'"Bank xodimlari uchun nazorat paneli"'),("Mijoz to'lov kunidan oldin eslatma oladi.","Hal bo'lmagan holatlar operatorga o'zi topshiriladi.")): assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)
@@ -66,7 +69,7 @@ def page(app,name,src,title):
     for i,x in enumerate(steps):
         if 'code' in x: f=f'step{i}.js'; open(f'{out}/{f}','w').write(x.pop('code').strip()+'\n'); x['file']=f
     open(f'{out}/style.css','w').write(css+'\n'.join(css_extra)); open(f'{out}/markup.html','w').write(markup.strip()+'\n')
-    eng={'iplar-ronna':'signal-v3/iplar.js','namuna':'signal-v3/iplar.js','galaktika':'galaxy-v3/live/journey.js','galaktika-a':'galaxy-v3/variants/morph.js','galaktika-b':'galaxy-v3/variants/b/journey.js','galaktika-signal':'signal-v3/engine.js','signal-sayyora':'signal-v3/engine.js','tuynuk':'signal-v3/engine.js','koinot':'galaxy-v3/variants/b/journey.js','signal':'signal-v3/engine.js','oqim':'signal-v3/engine.js','signal-girdob':'signal-v3/engine.js','signal-tolqin':'signal-v3/engine.js','signal-iplar':'signal-v3/iplar.js'}.get(re.sub('-2$','',name))
+    eng={'iplar-ronna':'signal-v3/iplar.js','iplar-ronna-yangi':'signal-v3/iplar.js','namuna':'signal-v3/iplar.js','galaktika':'galaxy-v3/live/journey.js','galaktika-a':'galaxy-v3/variants/morph.js','galaktika-b':'galaxy-v3/variants/b/journey.js','galaktika-signal':'signal-v3/engine.js','signal-sayyora':'signal-v3/engine.js','tuynuk':'signal-v3/engine.js','koinot':'galaxy-v3/variants/b/journey.js','signal':'signal-v3/engine.js','oqim':'signal-v3/engine.js','signal-girdob':'signal-v3/engine.js','signal-tolqin':'signal-v3/engine.js','signal-iplar':'signal-v3/iplar.js'}.get(re.sub('-2$','',name))
     if eng:
         e=open(f'{S}/{eng}').read(); e,k=re.subn(r"import\('https://cdn\.jsdelivr\.net/npm/lenis@[^']+'\)","import('lenis')",e); assert k==(0 if 'signal-v3' in eng else 1); open(f'{out}/engine.js','w').write(e)
     imp=[f"import {'s%d'%i} from './{x['file']}?raw';" for i,x in enumerate(steps) if 'file' in x]
@@ -147,7 +150,7 @@ shutil.copytree(f'{S}/xizmat-toliq',f'{R}/eski/xizmat-toliq',dirs_exist_ok=True,
 shutil.copytree(f'{S}/sokin',f'{R}/eski/sokin',dirs_exist_ok=True)  # the calm version
 # tur: the service-type pages, plain static pages at /ronna-web/tur/<id>/ (owner, 2026-12-23)
 P=f'{R}/eski/tur'
-for d in ('ekran','koz','tur'):
+for d in ('ekran','koz','tur','yangi'):
     os.makedirs(f'{P}/_blocks/{d}',exist_ok=True)
     for f in os.listdir(f'{S}/_blocks/{d}'):
         if re.fullmatch(r'[\w-]+\.(js|css)',f) and f!='tekshir.js': cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
@@ -159,6 +162,10 @@ for i in os.listdir(f'{S}/tur'):
         h=open(f'{S}/tur/{i}/index.html').read(); os.makedirs(f'{P}/{i}',exist_ok=True)
         open(f'{P}/{i}/index.html','w').write(re.sub(r'\.\./\.\./(_blocks|_ds)/',r'../\1/',h))
 
+# yangi-xizmat: one page per service of the new home; every script and picture comes from ../tur/ (owner, 2026-12-24)
+for i in os.listdir(f'{S}/yangi-xizmat'):
+    if os.path.isfile(f'{S}/yangi-xizmat/{i}/index.html'):
+        os.makedirs(f'{R}/eski/yangi-xizmat/{i}',exist_ok=True); open(f'{R}/eski/yangi-xizmat/{i}/index.html','w').write(re.sub(r'\.\./\.\./(_blocks|_ds)/',r'../../tur/\1/',open(f'{S}/yangi-xizmat/{i}/index.html').read()))
 # xizmat: all twelve services in the sheet look of the inner pages; parts come from tanlov/ and ichki/ (owner, 2026-12-23)
 for f in ('x.css','x.js'): cp(f'{S}/xizmat/{f}',f'{R}/eski/xizmat/{f}')
 h=re.sub(r'\.\./_blocks/(koz|ichki)/',r'../ichki/_blocks/\1/',open(f'{S}/xizmat/index.html').read())
