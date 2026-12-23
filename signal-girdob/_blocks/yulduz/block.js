@@ -25,16 +25,16 @@
     var D = g.getImageData(0, 0, w, h).data, st = Math.max(2, Math.sqrt(w * h / 9000)), P = []; for (var y = 0; y < h; y += st) for (var q = 0; q < w; q += st) { var i = Math.min(w - 1, (q + Math.random() * st) | 0), j = Math.min(h - 1, (y + Math.random() * st) | 0); if (D[(j * w + i) * 4 + 3] > 110) P.push([i, j, Math.random(), Math.random(), Math.random()]); }
     t.ox = r.left - s.left; t.oy = r.top - s.top; t.w = w; return P;
   }
-  function word(el, cls, rot) { var s = document.createElement('span'); s.className = 'yz-t off yz-' + cls; s.textContent = el.textContent; el.textContent = ''; el.appendChild(s); return { el: s, ln: el, cls: cls, rot: rot, st: 'hid', t: 0, i: 0, g: null }; }
-  function to(t, st) { t.st = st; t.t = 0; if (st === 'in' || st === 'out') { t.g = grains(t); if (!t.g) { t.st = st === 'in' ? 'show' : 'hid'; } } if (t.st === 'show') { t.el.classList.remove('off'); t.el.classList.remove('go'); void t.el.offsetWidth; t.el.classList.add('go'); } if (t.st === 'out') t.el.classList.add('off'); if (t.st === 'hid') t.el.classList.add('off'); }
+  function word(el, cls, rot) { var s = document.createElement('span'); s.className = 'yz-t yz-off yz-' + cls; s.textContent = el.textContent; el.textContent = ''; el.appendChild(s); return { el: s, ln: el, cls: cls, rot: rot, st: 'hid', t: 0, i: 0, g: null }; }
+  function to(t, st) { t.st = st; t.t = 0; if (st === 'in' || st === 'out') { t.g = grains(t); if (!t.g) { t.st = st === 'in' ? 'show' : 'hid'; } } if (t.st === 'show') { t.el.classList.remove('yz-off'); t.el.classList.remove('yz-go'); void t.el.offsetWidth; t.el.classList.add('yz-go'); } if (t.st === 'out') t.el.classList.add('yz-off'); if (t.st === 'hid') t.el.classList.add('yz-off'); }
   function stepWord(t, dt, on) {
-    if (RM) { t.el.classList.toggle('off', false); return; }
+    if (RM) { t.el.classList.toggle('yz-off', false); return; }
     t.t += dt;
-    if (!on) { if (t.st !== 'hid') { t.st = 'hid'; t.el.classList.add('off'); } return; }
+    if (!on) { if (t.st !== 'hid') { t.st = 'hid'; t.el.classList.add('yz-off'); } return; }
     if (t.st === 'hid') { to(t, 'in'); return; }
-    if (t.st === 'show') { if (t.t > 5.2 && !t.rot) { t.t = 0; t.el.classList.remove('go'); void t.el.offsetWidth; t.el.classList.add('go'); } if (t.rot && t.t > (t.i ? 2.5 : 3.6)) to(t, 'out'); return; }
+    if (t.st === 'show') { if (t.t > 5.2 && !t.rot) { t.t = 0; t.el.classList.remove('yz-go'); void t.el.offsetWidth; t.el.classList.add('yz-go'); } if (t.rot && t.t > (t.i ? 2.5 : 3.6)) to(t, 'out'); return; }
     var D = t.st === 'in' ? .95 : .6, u = t.t / D, red = t.cls === 'r';
-    if (t.st === 'in' && u > .72) t.el.classList.remove('off');
+    if (t.st === 'in' && u > .72) t.el.classList.remove('yz-off');
     if (u >= 1) { if (t.st === 'in') to(t, 'show'); else { t.i = (t.i + 1) % ROT.length; t.el.textContent = ROT[t.i]; to(t, 'in'); } return; }
     x.globalCompositeOperation = 'lighter'; var G = t.g; if (!G) return;
     for (var n = 0; n < G.length; n++) { var p = G[n], a, e, X, Y, al, r = .75 + p[2] * 1.15;
