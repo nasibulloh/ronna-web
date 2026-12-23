@@ -15,7 +15,7 @@ def shared(P):
     if 'iplar-ronna' in P or 'xizmatlar' in P:   # working product screens: only where they are used
         for d in ('ekran','xona'):   # block4 belongs to the inner page only
             for f in os.listdir(f'{S}/_blocks/{d}'):
-                if re.fullmatch(r'[\w-]+\.(js|css)',f) and f[:6] not in ('block4','block5','block6','block7','block8','block9','block1','malumo'): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
+                if re.fullmatch(r'[\w-]+\.(js|css)',f) and f[:6] not in ('block4','block5','block6','block7','block8','block9','malumo') and f[:8]!='block12.': cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
         for f in os.listdir(f'{S}/_blocks/ekran/rasm'):
             if f!='chorva.webp': cp(f'{S}/_blocks/ekran/rasm/{f}',f'{P}/_blocks/ekran/rasm/{f}')
     if 'iplar-ronna' in P:   # the loan product is a tool for bank staff, customers have no part in it (owner, 2026-12-23)

@@ -62,3 +62,6 @@
 .v-natc[data-pal=xonatlas]{--r:#15120F}
 .rk-seen .n-mark{animation:n-in 1.3s .25s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:660px 250px}@keyframes n-in{from{opacity:0;transform:scale(.9)}}
 @media (prefers-reduced-motion:reduce){.n-mark{animation:none!important}}
+
+/* Safari ignores backface-visibility on a face that holds masks and blended light: the hidden face is switched off half way through the turn */
+.v-pair .rk-card{transition:visibility 0s .3s}.v-pair .rk-card.rk-bk,.v-pair.v-back-on .rk-card:not(.rk-bk){visibility:hidden}.v-pair.v-back-on .rk-card.rk-bk{visibility:visible}
