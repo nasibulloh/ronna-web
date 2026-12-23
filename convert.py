@@ -119,6 +119,7 @@ open(f'{P}/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'./\1/',open(f'
 
 # ai-variant: six ways to show the AI service, to choose from, at /ronna-web/ai-variant/ (owner, 2026-12-23)
 shutil.copytree(f'{S}/ai-variant',f'{R}/eski/ai-variant',dirs_exist_ok=True)
+shutil.copytree(f'{S}/ai-variant-2',f'{R}/eski/ai-variant-2',dirs_exist_ok=True)  # variants 7-12, one problem and its solution each
 
 # ux page: three UX variants of the home page to choose from, plain static pages at /ronna-web/ux/ (owner, 2026-12-23)
 P=f'{R}/eski/ux'

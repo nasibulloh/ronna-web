@@ -38,7 +38,7 @@ function Bosh() {
       <a className="nam" href="./xizmatlar/"><img src="./bosh/xizmatlar.jpg" alt="" width="1280" height="720" /><span><strong>Xizmatlar: 6 variant</strong><i>Haqiqiy sayt, mobil ilova va boshqaruv tizimi ekranlari. Hammasi o'zi ishlab turadi.</i><b>Tanlash</b></span></a>
       <h2 className="bol">Hozirgi 13 ta dizayn</h2>
       <p className="iz"><a href="./ichki/?x=veb"><b>Yangi: xizmatlarning ichki sahifalari</b></a>. Iplar Ronna ichida "Batafsil" bosilganda ochiladi. <a href="./ux/">UX sinovlari</a></p>
-      <p className="iz"><a href="./ai-variant/"><b>Tanlash uchun: AI bo'limi, 6 variant</b></a>. Hozirgi sahifalarga tegilmagan.</p>
+      <p className="iz"><a href="./ai-variant-2/"><b>Yangi: AI bo'limi, muammo va yechim, 6 variant</b></a>. <a href="./ai-variant/">Oldingi 6 variant</a>. Hozirgi sahifalarga tegilmagan.</p>
       <p className="iz">Har dizayn ikki holatda: <b>Varaq</b>da xizmatlar qog'ozdek ustma-ust tushadi, <b>Almashuv</b>da uchib kelib almashadi.</p>
       <ul>{DESIGNS.map(d => (
         <li key={d.id}><a className="im" href={`./${d.id}/?theme=${theme}`}><img src={`./bosh/${d.id}.jpg`} alt="" width="1280" height="720" loading="lazy" /></a><h2>{d.name}{d.yangi && <em>Yangi</em>}</h2><p>{d.text}</p>
