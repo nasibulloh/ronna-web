@@ -51,3 +51,12 @@
 .tu-uiux .tu-tab [data-m]::before{display:none}}
 @media (prefers-reduced-motion:reduce){.ba i{animation:none!important}}
 @media (min-width:901px){.tx-l{left:var(--b);transform:translateX(calc(-100% - 22*var(--u)))}}
+/* house and yard */
+.bl :is(.tx-ch,.tx-l,.tx-r){opacity:1}.tx-tashqi .xn,.tx-hovli .xn{object-position:50% 50%}[data-q="2"] .tx-pn[data-k="2"]{opacity:1;visibility:visible;transform:none;transition:opacity .4s .7s,transform .6s .7s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.hy,.hk{opacity:0;transition:opacity .6s}[data-q="2"] .hy,[data-q="3"] .hy,[data-q="0"] .hk,[data-q="3"] .hk,[data-q="4"] .hk{opacity:1}[data-q="3"] .hk{clip-path:inset(0 0 0 var(--b));transition:none}
+.tx-sx{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}[data-q="1"] .tx-sx{opacity:1;transition:opacity .5s .5s}.tx-sx path{fill:none;stroke:#E10014;stroke-width:5}.tx-sx rect{fill:#E10014}.tx-hovli .tx-sx rect{fill:#0B0B0C}.tx-sx text{fill:#fff;font:700 32px var(--font-sans)}
+.tx .tx-pn .mr{display:flex;justify-content:flex-start;gap:calc(14*var(--u));align-items:center}.mr i{flex:none;width:calc(44*var(--u));height:calc(34*var(--u));border-radius:calc(8*var(--u));background-size:cover;box-shadow:0 0 0 1px rgba(11,11,12,.15)}.mr b{margin-left:auto}.mr.on{color:var(--qiz)}.tx-tashqi .tx-pn{width:calc(420*var(--u))}
+.tu-uiux .tu-tab [data-m="3"]::before{background:url(rasm/hovli/t-oq-k.webp) 50%/cover}.tu-uiux .tu-tab [data-m="4"]::before{background:url(rasm/hovli/h-katta-k.webp) 50%/cover}
+@media (min-width:901px){.tu-uiux .tu-tab{left:calc(max(24px,4vw) - 18px);bottom:16px;padding:12px 18px;border-radius:20px;background:#F2F1EE}.tu-uiux .tu-tab [role=group]{gap:calc(18*var(--u))}.tu-uiux .tu-tab [data-m]{min-width:0;padding:0}.tu-uiux .tu-tab [data-m] b{font-size:max(14px,calc(15*var(--u)));white-space:nowrap}}
+@media (max-width:900px){.tx-sx text{font-size:42px}.tx-sx g{transform-box:fill-box}.tx .tx-pn .mr{min-height:calc(38*var(--u))}.mr i{height:calc(28*var(--u))}.tx-tashqi .tx-pn{width:auto}[data-q="0"] .tx-tashqi .xn{object-position:56% 50%}}
+@media (min-width:901px){.tx-tashqi .tx-pn.tx-mt[data-k="1"]{top:calc(36*var(--u));bottom:auto;width:calc(340*var(--u))}}@media (max-width:900px){.tx-tashqi .tx-sx{display:none}}

@@ -180,8 +180,8 @@
           ulanadi: ['Telegram', 'Payme', 'Click', '1C'] }] },
 
     /* ------------------------------------------------------------------ 5 */
-    uiux: { nom: 'UI/UX dizayn', qisqa: 'UI/UX dizayn', en: 'UI/UX design', fon: 'oq', uy: 2,
-      lead: "Tizim, sayt va ilova ko'rinishini yengil va tushunarli qilamiz.",
+    uiux: { nom: 'UI/UX va uy dizayni', qisqa: 'UI/UX va uy dizayni', en: 'UI/UX, home design', fon: 'oq', uy: 2,
+      lead: "Tizim, sayt va ilova dizayni. Uy interyeri, eksteryeri va landshaft dizayni.",
       yana: ['Ilova dizayni', 'Sayt dizayni', 'Foydalanuvchi sinovi', 'Logotip va brend uslubi', "Qo'shimcha reallik (AR)"],
       mahsulotlar: [
         { id: 'yangilash', nom: 'Eski tizimni yangilash',
@@ -201,7 +201,7 @@
             { nom: 'Qismlar', gap: 'Tugma, maydon, jadval va oynalar hamma holati bilan chiziladi.' },
             { nom: 'Hamma ekranda', gap: "Rang yoki shakl bir joyda o'zgartiriladi, sayt va ilova birga yangilanadi.", kim: "Dizayn jamoasi o'zgarishni tasdiqlaydi." }],
           kiradi: ['Rang va shriftlar', "Tayyor qismlar to'plami", "Qorong'i ko'rinish", "Qo'llanma", 'Dasturchilar uchun kod', 'Yangilab borish'] },
-        { id: 'uy', nom: "Uy ichini 3D ko'rish",
+        { id: 'uy', nom: 'Uy interyeri',
           muammo: "Mijoz divan xonaga sig'ishini va rangini ko'z oldiga keltira olmaydi.",
           yechim: "Xona o'lchami kiritiladi, mebel joyiga qo'yiladi, rang va yorug'lik shu yerda almashadi.",
           qadamlar: [
@@ -210,7 +210,27 @@
             { nom: 'Rang', gap: 'Mato rangi bir bosishda almashadi, narx yangilanadi.' },
             { nom: "Kechki yorug'lik", gap: "Xona kunduzi va kechqurun qanday ko'rinishini solishtirish mumkin.", kim: "Mijoz tanlovini do'konga yuboradi." }],
           kiradi: ['Mebel va buyumlarning 3D modeli', "Xona o'lchami", 'Rang va mato almashtirish', "Kunduzgi va kechki yorug'lik", 'Narx hisobi', 'Saytga joylash'],
-          ulanadi: ["onlayn do'kon", 'CRM'] }] },
+          ulanadi: ["onlayn do'kon", 'CRM'] },
+        { id: 'tashqi', nom: 'Uy eksteryeri',
+          muammo: "Fasad qurilib bo'lgach yoqmasa, uni qayta qilish qimmatga tushadi.",
+          yechim: "Uy tashqi ko'rinishi qurilishdan oldin 3D da ko'riladi, material va rang tanlab olinadi.",
+          qadamlar: [
+            { nom: "Uy shakli", gap: "Uyning o'lchami, qavatlari va derazalari 3D shaklga keltiriladi." },
+            { nom: 'Fasad', gap: "Devor, yog'och va romlar haqiqiy materialda ko'rsatiladi." },
+            { nom: 'Boshqa variant', gap: "Shu uyning o'zi boshqa materialda ko'riladi, xarajat ham yonida turadi.", ai: 'Material miqdorini hisoblaydi.', kim: 'Uy egasi variantni tanlaydi.' },
+            { nom: "Kechki yorug'lik", gap: "Fasad chiroqlari joylashtiriladi, uy kunduzi va kechqurun solishtiriladi." }],
+          kiradi: ['Uyning 3D modeli', 'Fasad variantlari', "Material va rang ro'yxati", 'Fasad yoritilishi', 'Material miqdori hisobi', 'Quruvchilar uchun chizmalar'],
+          ulanadi: ['chizma dasturlari', 'smeta'] },
+        { id: 'hovli', nom: 'Landshaft dizayni',
+          muammo: "Ko'chat va yo'lak rejasiz qo'yilsa, daraxt o'sgach hovli torayib qoladi.",
+          yechim: "Hovli rejasi, o'simliklar va yoritish oldindan ko'riladi: hozir ham, o'sgandan keyin ham.",
+          qadamlar: [
+            { nom: 'Hovli rejasi', gap: "Yo'lak, maysa, hovuz va terrassa yer o'lchamiga qarab joylashtiriladi." },
+            { nom: "O'simliklar", gap: "Daraxt, buta va gullar iqlim, soya va sug'orishga qarab tanlanadi.", ai: "Joyga mos o'simliklarni taklif qiladi." },
+            { nom: "O'sgandan keyin", gap: "Ko'chatlar o'sgach hovli qanday bo'lishi yonma-yon ko'rsatiladi.", kim: "Uy egasi rejani tasdiqlaydi." },
+            { nom: 'Kechki yoritish', gap: "Yo'lak, daraxt va hovuz chiroqlari kechki ko'rinishda sinab ko'riladi." }],
+          kiradi: ["Hovli rejasi, o'lchamlari bilan", "O'simliklar ro'yxati", "Yo'lak, terrassa va hovuz", "Sug'orish chizmasi", 'Hovli yoritilishi', 'Ish hajmi va xarajat'],
+          ulanadi: ['xarita', 'smeta'] }] },
 
     /* ------------------------------------------------------------------ 6 */
     ai: { nom: 'AI mahsulotlar', qisqa: 'AI mahsulotlar', en: 'AI products', fon: 'tun', uy: 0,

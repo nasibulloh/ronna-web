@@ -1,8 +1,8 @@
 /* Ronna block: tur/uiux. Before and after on one stage with a divider (.tx-ch, --b = where it stands). The divider follows the scroll until the visitor drags it (a real range input over the picture).
-   yangilash: 26 fields of an old form, 6 of them travel into the new one. tizim: five buttons become one. uy: four pictures of one room in the same frame. Prompt: 05-uiux.md */
+   yangilash: 26 fields of an old form, 6 of them travel into the new one. tizim: five buttons become one. uy, tashqi, hovli: pictures of one room, house, yard in the same frame (rasm/hovli, made by manba/hovli.py). Prompt: 05-uiux.md */
 (function () {
   'use strict';
-  var T = window.RonnaTur, q = T.q, X = new URL('rasm/xona/', document.currentScript.src).href, E = new URL('../ekran/rasm/', document.currentScript.src).href;
+  var T = window.RonnaTur, q = T.q, X = new URL('rasm/xona/', document.currentScript.src).href, HV = new URL('rasm/hovli/', document.currentScript.src).href, E = new URL('../ekran/rasm/', document.currentScript.src).href;
   var map = function (a, f) { return a.map(f).join(''); };
   // [name, value, place in the new form]
   var MY = [['Mijoz kodi', '00-48213'], ['F.I.Sh.', 'Jasur Tursunov', 0], ['Tug\'ilgan sana', '14.03.1991'], ['Hujjat turi', '01'], ['Pasport', 'AB 1234567', 2], ['Kim bergan', ''], ['Berilgan sana', ''], ['STIR', ''], ['JSHSHIR', ''], ['Telefon', '90 123 45 67', 1], ['Telefon 2', ''], ['Faks', ''], ['Hudud kodi', '26'], ['Tuman kodi', ''], ['Manzil', ''], ['Indeks', ''], ['Hisob turi', 'Jamg\'arma', 3], ['Balans kodi', '20206'], ['Valyuta', "So'm", 4], ['Valyuta kodi', '000'], ['Filial', 'Chilonzor', 5], ['Bo\'lim kodi', ''], ['Xodim kodi', ''], ['Asos', ''], ['Izoh 1', ''], ['Izoh 2', '']];
@@ -35,15 +35,26 @@
         '<div class="tx-pn tx-mt" data-k="3"><h4>Mato rangi</h4><p class="rn"><i style="background:#CB4038"></i><i class="q" style="background:#2F6B80"></i><i style="background:#8d8b86"></i></p><p><s>6 900 000</s><b><span class="nr">7 200 000</span> so\'m</b></p></div>' +
         chiziq + yorliq('Kunduzi', 'Kechqurun') + '<span class="tq-b qiz tx-yb">Do\'konga yuborish</span>' }
     };
-    var B0 = { yangilash: 66, uy: 100, tizim: 100 };
-    function bor(k, f) { if (qol) return; if (k === 4) chek(id === 'uy' ? 88 - 46 * f : 100 - 62 * f); else chek(k ? 100 : B0[id]); }
+    // a label lying on the picture; coordinates of the 1920 x 1273 render
+    function pil(x, y, t, c) { var w = t.length * (api.tor() ? 24 : 19) + 44; return '<g transform="translate(' + x + ' ' + y + ')"' + (c ? ' class="' + c + '"' : '') + '><rect x="' + -w / 2 + '" y="-30" width="' + w + '" height="60" rx="30"/><text text-anchor="middle" y="12">' + t + '</text></g>'; }
+    function kad(n, c) { return '<img class="xn ' + (c || '') + '" src="' + HV + n + '.webp" alt="">'; }
+    function pan(k, h, a) { return '<div class="tx-pn tx-mt" data-k="' + k + '"><h4>' + h + '</h4>' + a + '</div>'; }
+    function qat(a) { return map(a, function (x) { return '<p><span>' + x[0] + '</span><b>' + x[1] + '</b></p>'; }); }
+    M.tashqi = { h: kad('t-kulrang') + kad('t-oq', 'mb') + kad('t-gisht', 'rg') + kad('t-kech', 'kc') + '<svg class="tx-sx" data-k="1" viewBox="0 0 1920 1273" preserveAspectRatio="xMidYMid slice"><path d="M520 940L1560 972M520 922v36M1560 954v36M478 470V895M460 470h36M460 895h36"/>' + pil(1040, 958, '14 m') + pil(440, 690, '6,6 m') + '</svg>' +
+      pan(1, 'Uy shakli', qat([['Yer maydoni', '6 sotix'], ['Uy maydoni', '210 m²'], ['Qavat', '2']])) + pan(2, 'Fasad materiali', '<p class="mr"><i style="background:#EDEAE3"></i>Oq suvoq</p><p class="mr"><i style="background-image:url(' + HV + 'yogoch.webp)"></i>Yog\'och qoplama</p><p class="mr"><i style="background:#1b1c20"></i>Qora rom</p>') +
+      pan(3, 'Fasad narxi', '<p class="mr"><i style="background:#EDEAE3"></i>Suvoq va yog\'och<b>64 200 000</b></p><p class="mr on"><i style="background-image:url(' + HV + 'gisht.webp)"></i>G\'isht<b class="nr" data-s="71400000">71 400 000</b></p>') + chiziq + yorliq('Kunduzi', 'Kechqurun') + '<span class="tq-b qiz tx-yb">Shu variant ma\'qul</span>' };
+    M.hovli = { h: kad('h-reja') + kad('h-yosh', 'hy') + kad('h-katta', 'hk') + kad('h-kech', 'kc') + '<svg class="tx-sx" data-k="1" viewBox="0 0 1920 1273" preserveAspectRatio="xMidYMid slice">' + pil(630, 354, "Mashina yo'li") + pil(560, 625, "Yo'lak") + pil(700, 790, 'Maysa') + pil(573, 976, 'Hovuz') + pil(900, 900, 'Terrassa', 'q') + pil(1290, 480, 'Uy') + '</svg>' +
+      pan(2, "O'simliklar", qat([['Daraxt', '4 tup'], ['Buta', '45 tup'], ['Maysa', '165 m²']])) + chiziq + yorliq('Hozir', 'O\'sgandan keyin') + '<span class="tq-b qiz tx-yb">Shu reja ma\'qul</span>' };
+    var BOL = { yangilash: [4], uy: [4], tashqi: [4], hovli: [3, 4], tizim: [] }, YZ = { hovli3: ['Hozir', "O'sgandan keyin"], hovli4: ['Kunduzi', 'Kechqurun'] };
+    var B0 = { yangilash: 66, uy: 100, tizim: 100, tashqi: 100, hovli: 100 };
+    function bor(k, f) { if (qol) return; if (BOL[id].indexOf(k) >= 0) chek(id !== 'yangilash' ? 88 - 46 * f : 100 - 62 * f); else chek(k ? 100 : B0[id]); }
 
     inp = document.createElement('input'); inp.type = 'range'; inp.min = 0; inp.max = 100; inp.step = 1; inp.className = 'tx-in'; inp.setAttribute('aria-label', 'Oldingi va keyingi ko\'rinishni solishtirish'); if (!api.mini) host.parentNode.appendChild(inp);
     inp.addEventListener('input', function () { qol = true; ro.style.setProperty('--b', inp.value + '%'); });
     return {
       mahsulot: function (p) { id = p.id; k0 = 0; qol = false; host.innerHTML = '<div class="tx tx-' + id + '"><div class="tx-v">' + M[id].h + '</div></div>'; ro = host.firstChild; V = host.querySelector('.tx-v'); chek(B0[id]); joyla(); och(0); inp.hidden = true; },
       qadam: function (k) {
-        k0 = k; qol = false; ro.classList.remove('b1', 'b2'); joyla(); och(f0); bor(k, f0); inp.hidden = !(k === 4 && id !== 'tizim');
+        k0 = k; qol = false; ro.classList.remove('b1', 'b2'); joyla(); och(f0); bor(k, f0); var bl = BOL[id].indexOf(k) >= 0, yz = YZ[id + k]; ro.classList.toggle('bl', bl); inp.hidden = !bl; if (yz) { host.querySelector('.tx-l').textContent = yz[0]; host.querySelector('.tx-r').textContent = yz[1]; } if (id === 'tashqi' && k === 3) api.son(host.querySelector('.nr'), 714e5, { dan: 642e5, ms: 1300 });
         if (id === 'uy' && k === 3) api.son(host.querySelector('.nr'), 72e5, { dan: 69e5, ms: 1500 });
         api.kech(function () { ro.classList.add('b1'); }, 900); api.kech(function () { ro.classList.add('b2'); }, 2200);
       },
