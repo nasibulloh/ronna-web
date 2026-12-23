@@ -21,7 +21,7 @@
     video: ['tur/video'],
     bank: ['tur/bank'],
     himoya: ['tur/himoya'],
-    tahlil: ['ekran/malumot2', 'tur/tahlil']
+    tahlil: ['tur/tahlil']
   };
 
   T.matn = {
@@ -363,72 +363,34 @@
 
     /* ------------------------------------------------------------------ 10 */
     himoya: { nom: 'Xavfsizlik va serverlar', qisqa: 'Xavfsizlik va serverlar', en: 'Security, DevOps', fon: 'oq', uy: 0,
-      lead: "Hujumni to'xtatamiz, tizimni kuzatamiz, zaxira nusxani saqlaymiz.",
-      yana: ['Xavfsizlik tekshiruvi', 'Bulut xarajatini kamaytirish', "Filiallar tarmog'i", "Ma'lumotlar bazasini tezlashtirish"],
+      lead: "Hujumni to'xtatamiz, begonani kiritmaymiz, ma'lumotni zaxiradan tiklaymiz.",
+      manba: "Xarita: Natural Earth. 3D o'simlik va yog'och: Poly Haven.",
+      yana: ['Xavfsizlik tekshiruvi', 'Server va bulut sozlash', "Filiallar tarmog'i", "Ma'lumotlar bazasini tezlashtirish"],
       mahsulotlar: [
-        { id: 'hujum', nom: 'Hujumdan himoya',
-          muammo: 'Sayt bir kechada ishlamay qoladi, sababi ertalab bilinadi.',
-          yechim: "Soxta so'rovlar chegarada to'xtatiladi, haqiqiy mijoz saytga kiraveradi.",
+        { id: 'tizim', nom: 'Kompaniya himoyasi',
+          muammo: "Sayt to'xtasa, parol o'g'irlansa yoki baza o'chsa, butun kompaniya ishi to'xtaydi.",
+          yechim: "Sayt, ofis va serverlaringizni himoya qiladigan tizimni o'rnatamiz va kuzatib boramiz.",
           qadamlar: [
-            { nom: 'Oddiy kun', gap: 'Mijozlar saytga kiryapti, xarid qilyapti. Himoya hammasini kuzatib turadi.' },
-            { nom: 'Hujum boshlandi', gap: "Kimdir saytni atayin band qildi: minglab soxta so'rov keldi va haqiqiy mijoz kira olmay qoldi.", ai: 'Hujumni darrov payqadi.' },
-            { nom: "To'xtatildi", gap: "Soxta so'rovlar to'sildi, haqiqiy mijozlar yana xarid qilyapti.", ai: 'Soxta so\'rovni mijozdan ajratdi.', kim: 'Muhandis qoidani tasdiqlaydi.' },
-            { nom: 'Hisobot', gap: "Yana takrorlanmasligi uchun zaif joylar topiladi va yopiladi. Hisobot oddiy tilda yoziladi." }],
-          kiradi: ['DDoS va botlardan himoya', 'Sayt va ilova tekshiruvi', 'Kunu tun kuzatuv', "Hodisa bo'yicha harakat rejasi", 'Zaif joylar hisoboti', 'Xodimlar uchun xavfsizlik darsi'],
-          ulanadi: ['sayt', 'mobil ilova', 'serverlar', 'Telegram'] },
-        { id: 'kirish', nom: 'Kirish nazorati',
-          muammo: "Ishdan ketgan xodimning paroli hali ham ishlaydi. Kim nimani ko'rgani noma'lum.",
-          yechim: "Har kim faqat o'z ishiga keraklisini ko'radi, shubhali kirish to'xtatiladi.",
-          qadamlar: [
-            { nom: 'Huquqlar', gap: 'Har bir lavozimga alohida ruxsat beriladi. Xodim ketsa, kirish yopiladi.', kim: 'Rahbar ruxsatni tasdiqlaydi.' },
-            { nom: 'Shubhali kirish', gap: 'Parol o\'g\'irlansa ham, kirish uchun xodim telefonida tasdiqlashi kerak.', ai: 'Odatdagidan boshqacha kirishni ajratadi.' },
-            { nom: "Ma'lumot himoyasi", gap: "Karta raqamlari yashirib ko'rsatiladi. Maxfiy fayl tashqariga yuborilsa, tizim to'xtatadi.", ai: 'Faylda karta raqami borligini topdi.', kim: "Xavfsizlik xodimi ko'rib chiqadi." }],
-          kiradi: ["Lavozim bo'yicha ruxsat", 'Ikki bosqichli kirish', 'Kirishlar tarixi', "Shaxsiy ma'lumotni yashirish", 'Fayl yuborish nazorati', 'Xodim ketganda yopish'],
-          ulanadi: ['HR platforma', 'pochta', 'VPN', '1C'] },
-        { id: 'kuzatuv', nom: 'Kuzatuv va zaxira',
-          muammo: "Server to'lib qolgani mijoz shikoyat qilgandan keyin bilinadi.",
-          yechim: "Serverlar kunu tun kuzatiladi, yuklama oshsa quvvat o'zi qo'shiladi.",
-          qadamlar: [
-            { nom: 'Holat', gap: "Sayt, kassa va ombor ishlab turgani bitta ekranda ko'rinadi.", ai: 'Muammoni sababi bilan yozadi.' },
-            { nom: 'Yuklama', gap: "Aksiya kuni mijoz ko'payadi. Sayt sekinlashmasligi uchun serverlar o'zi qo'shiladi.", ai: 'Yuklamani oldindan taxmin qiladi.' },
-            { nom: 'Yangi versiya', gap: "Yangi ko'rinishni avval 10 mijozdan bittasi ko'radi. Xato bo'lmasa, hammaga ochiladi.", kim: 'Muhandis davom etishga ruxsat beradi.' },
-            { nom: 'Zaxira nusxa', gap: "Hamma ma'lumotdan har kecha nusxa olinadi. Biror narsa o'chib ketsa, shu nusxadan tiklanadi." }],
-          kiradi: ['Server va baza kuzatuvi', 'Telegramga ogohlantirish', "Quvvatni o'zi oshirish", 'Bosqichma-bosqich yangilash', 'Zaxira nusxa va tiklash sinovi', "Bulut yoki o'z serveringiz"],
-          ulanadi: ['bulut', "o'z serveringiz", 'Telegram'] }] },
+            { nom: "Hujum to'xtatiladi", gap: "Soxta so'rovlar chegarada to'siladi. Haqiqiy mijozlar xarid qilaveradi.", ai: "Soxta so'rovni mijozdan ajratadi." },
+            { nom: 'Begona kira olmaydi', gap: "Har kim faqat o'z ishiga keraklisini ochadi. Begona urinsa, eshik yopiq qoladi, rahbarga xabar boradi." },
+            { nom: "Ma'lumot tiklanadi", gap: "Hamma ma'lumotdan har kecha nusxa olinadi. Server buzilsa, shu nusxadan tiklanadi.", kim: 'Muhandis tiklashni tekshiradi.' }],
+          kiradi: ['DDoS va botlardan himoya', 'Sayt va ilova tekshiruvi', 'Ikki bosqichli kirish', "Lavozim bo'yicha ruxsat", 'Kunu tun kuzatuv', 'Zaxira nusxa va tiklash sinovi'],
+          ulanadi: ['sayt', 'mobil ilova', '1C', 'bulut', "o'z serveringiz", 'Telegram'] }] },
 
     /* ------------------------------------------------------------------ 11 */
     tahlil: { nom: "Ma'lumotlar tahlili", qisqa: "Ma'lumotlar tahlili", en: 'Data analytics, BI', fon: 'oq', uy: 0,
-      lead: "Savdo, ombor va filial raqamlari bitta hisobotda. Nega tushgani va keyin nima bo'lishi ko'rinadi.",
+      lead: "Savdo, foyda va filial raqamlari bitta sahifada. Nega tushgani va keyin nima bo'lishi ko'rinadi.",
+      manba: "Xarita: Natural Earth.",
       yana: ['Reklama samarasi', 'Mijozlar tahlili', "Ma'lumotlar ombori", 'Moliya hisoboti'],
       mahsulotlar: [
-        { id: 'rahbar', nom: 'Rahbar hisoboti',
+        { id: 'tizim', nom: 'Rahbar uchun hisobot tizimi',
           muammo: "Har bo'lim o'z Excelini yuboradi, rahbar raqamlarni o'zi qo'shib chiqadi.",
-          yechim: "Raqamlar dasturlardan o'zi yig'iladi va har tong bitta sahifada chiqadi.",
+          yechim: "Kassa, 1C va ombor raqamlarini bitta tushunarli hisobotga yig'adigan tizim yaratamiz.",
           qadamlar: [
-            { nom: "Yig'ish", gap: 'Kassa, 1C, ombor va sayt raqamlari bitta joyga tushadi.' },
-            { nom: 'Tozalash', gap: "Takror va bo'sh qatorlar ajratiladi, nomlar bir xil qilinadi.", ai: '64 ta takror qatorni topdi.' },
-            { nom: "Ko'rsatkich", gap: "Har oy qancha sotilgani yonma-yon turadi. Dekabr noyabrdan kam chiqdi.", ai: 'Bitta gaplik xulosa yozadi.' },
-            { nom: 'Sabab', gap: "Dekabr ustuni ochildi: qaysi mahsulot kam sotilgani va nega ekani ko'rinadi.", ai: "Divan 9 kun omborda bo'lmaganini topdi.", kim: 'Rahbar xaridni tezlashtiradi.' }],
-          kiradi: ['Savdo, xarajat va foyda', 'Reja va haqiqat', 'Sababini ochish', 'Har tong Telegramga xulosa', "Telefon uchun ko'rinish", "Kim nimani ko'rishi"],
-          ulanadi: ['1C', 'kassa', 'CRM', 'ombor', 'Excel'] },
-        { id: 'bashorat', nom: 'Savdo bashorati',
-          muammo: 'Tez sotiladigani tugab qoladi, sekini omborda pulni ushlab turadi.',
-          yechim: "Keyingi oy talabi hisoblanadi, xarid ro'yxati oldindan tayyor bo'ladi.",
-          qadamlar: [
-            { nom: "O'tgan savdo", gap: 'Oxirgi ikki yilda har oy nechta divan sotilgani olinadi.' },
-            { nom: 'Mavsum va aksiya', gap: 'Savdoga nima ta\'sir qilgani ajratiladi: umumiy o\'sish, fasl va chegirma.', ai: "Dekabrdagi o'sish sababini topdi." },
-            { nom: 'Bashorat', gap: "Keyingi oy uchun eng kam va eng ko'p talab ko'rsatiladi.", ai: 'Yanvar: 320 dan 390 donagacha.' },
-            { nom: 'Xarid rejasi', gap: "Qoldiq va yetkazish vaqti hisobga olinib, ro'yxat tuziladi.", ai: '28 mahsulot uchun buyurtma tayyorladi.', kim: "Xarid bo'limi tasdiqlaydi." }],
-          kiradi: ["Mahsulot bo'yicha bashorat", "Mavsum va aksiya ta'siri", "Qoldiq me'yori", "Xarid ro'yxati", 'Bashorat aniqligi hisoboti', "Filiallar bo'yicha taqsimot"],
-          ulanadi: ['1C', 'ombor', "onlayn do'kon"] },
-        { id: 'filial', nom: 'Filiallar xaritasi',
-          muammo: "Filiallar bir-biriga o'xshamaydi, qaysi biri orqada qolgani oy oxirida bilinadi.",
-          yechim: "Har bir filial natijasi xaritada va kun davomida ko'rinadi.",
-          qadamlar: [
-            { nom: 'Xarita', gap: "Doira kattaligi filial savdosini ko'rsatadi. Jami 4,82 mlrd so'm." },
-            { nom: 'Solishtirish', gap: "Filiallar o'tgan oy va reja bilan solishtiriladi.", ai: "Nukus 18% o'sdi, Farg'ona 7% tushdi." },
-            { nom: 'Sabab', gap: 'Tushgan filialning sababi ochiladi va yechim taklif qilinadi.', ai: "Farg'onada 3 xil mahsulot tugagan.", kim: "Rahbar yukni yo'naltiradi." }],
-          kiradi: ['Xaritada filiallar', "Reja va o'tgan davr", "Eng ko'p sotilgan mahsulotlar", 'Filiallararo yuk', 'Rahbar uchun xabar', 'Kunlik reyting'],
-          ulanadi: ['1C', 'kassa', 'ombor'] }] }
+            { nom: 'Rahbar paneli', gap: "Savdo, xarajat va foyda bitta sahifada turadi. Savdo tushsa, sababi ham yoziladi.", ai: "Divan omborda tugaganini topdi." },
+            { nom: 'Kelgusi oy savdosi', gap: "Oxirgi ikki yilga qarab keyingi oy hisoblanadi. Nima sotib olish kerakligi tayyor turadi.", kim: "Xarid bo'limi tasdiqlaydi." },
+            { nom: 'Filiallar xaritasi', gap: "Ustun baland bo'lsa, savdo ko'p. Orqada qolgan filial qizil bo'ladi va sababi ochiladi." }],
+          kiradi: ['Savdo, xarajat va foyda', 'Reja va haqiqat', 'Savdo bashorati', "Xarid ro'yxati", "Filiallar taqqosi", 'Har tong Telegramga xulosa'],
+          ulanadi: ['1C', 'kassa', 'CRM', 'ombor', 'Excel'] }] }
   };
 })();
