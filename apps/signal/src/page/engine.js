@@ -68,28 +68,25 @@ const FORM = {
       return p;
     }`,
     cam: [[0, 0, 7.6, 11.6, 0, 0, 0, 33], [.14, -.6, 6.4, 10.6, 0, .1, 0, 33], [.28, -2.2, 2.4, 8.4, .2, 0, 0, 30], [.42, -.8, 1.15, 11.4, 0, 0, 0, 36], [.58, 0, .95, 11, 0, 0, 0, 38], [.76, 0, .2, 10.6, 0, 0, 0, 44], [1, 0, 0, 10.2, 0, 0, 0, 46]] }
+  ,/* Oqim (owner, 2026-12-23): a red quasar. The disc turns fast, faster near the middle, two jets shoot out; every grain leaves a short trail */
+  kvazar: { word: false, loop: 1, speed: .02, rush: .5, n: 12500, trail: 1, glsl: `
+    float gT, gD;
+    vec3 P(float s, vec4 r, float f){
+      vec3 p;
+      if (r.w > .93) { float h = fract(r.x + gT * (.26 + .3 * r.z)), sd = r.y < .5 ? -1. : 1., y = .25 + h * h * 9., a = r.z * 18.85 + y * 1.5 - gT * 4.2, q = (.03 + .055 * y) * sqrt(fract(r.y * 37.)); p = vec3(cos(a) * q, y * sd, sin(a) * q); gD = -1. - h; }
+      else { float D = .72 + 6.4 * pow(r.y, 1.75), b = r.x * 6.28318 + gT * 3.3 / pow(D, 1.12), w = 2. * b + 5.2 * log(D) - gT * .9; b += .42 * sin(w); D *= 1. + .05 * sin(w + 1.3); p = vec3(cos(b) * D, (r.z - .5) * (.05 + .075 * D) + .1 * sin(b * 3. + D) * smoothstep(2., 6., D), -sin(b) * D); gD = D; }
+      float t = -.34; p.xy = mat2(cos(t), sin(t), -sin(t), cos(t)) * p.xy; return p;
+    }
+    vec3 C(vec4 r){
+      if (gD < 0.) return mix(vec3(1., .82, .74), vec3(1., .16, .14), smoothstep(1.05, 1.7, -gD)) * (.5 - .36 * (-gD - 1.));
+      vec3 c = mix(vec3(1., .66, .42), vec3(1., .25, .07), smoothstep(.75, 1.7, gD)); c = mix(c, vec3(1., .10, .07), smoothstep(1.7, 3.6, gD)); c = mix(c, vec3(.78, .02, .045), smoothstep(3.6, 6.6, gD));
+      return mix(c, vec3(1., .9, .84), step(.95, r.z)) * mix(.17, .95, smoothstep(.75, 3.6, gD));
+    }`,
+    cam: [[0, 0, 3.5, 12.4, 0, 0, 0, 33], [.16, -1.4, 2.9, 11, 0, 0, 0, 33], [.31, -3.8, 1.0, 7.2, .4, .1, 0, 27], [.46, -1.6, .8, 8.8, .1, 0, 0, 30], [.62, 0, .6, 9.6, 0, 0, 0, 42], [.8, 0, 0, 9.6, 0, 0, 0, 47], [1, 0, 0, 9, 0, 0, 0, 48]] }
 }[SHAKL];
 
 /* ---------- the mark: rows of dashes cut out of the logo ---------- */
 const LOGO = { R: '<path d="M21 0H58A34 34 0 0 1 58 68H21V46H58A12 12 0 0 0 58 22H21Z"/>' };
-function rows() {
-  const W = FORM.word ? 480 : 104, k = 5, c = document.createElement('canvas'); c.width = W * k; c.height = 120 * k + 2;
-  const x = c.getContext('2d', { willReadFrequently: true }); x.scale(k, k); x.fillStyle = x.strokeStyle = '#fff';
-  x.fill(new Path2D('M21 0H58A34 34 0 0 1 58 68H21V46H58A12 12 0 0 0 58 22H21Z')); x.fill(new Path2D('M50 60H76L104 120H76Z'));
-  if (FORM.word) { x.lineWidth = 15; for (const d of ['M235.5 120V36M235.5 69A25.5 25.5 0 0 1 286.5 69V120', 'M319.5 120V36M319.5 69A25.5 25.5 0 0 1 370.5 69V120', 'M472.5 36V120']) x.stroke(new Path2D(d)); for (const cx of [168, 438]) { x.beginPath(); x.arc(cx, 78, 34.5, 0, 7); x.stroke(); } }
-  const D = x.getImageData(0, 0, c.width, c.height).data, S = FORM.word ? .0142 : .02, row = FORM.word ? 2.1 : 1.5, out = [];
-  for (const [dz, dens] of [[.05, 1], [0, .8], [-.06, .5]]) for (let y = row / 2; y < 120; y += row) {
-    let st = -1; const Y = Math.floor(y * k);
-    for (let i = 0; i <= c.width; i++) { const on = i < c.width && D[(Y * c.width + i) * 4 + 3] > 128;
-      if (on && st < 0) st = i;
-      if (!on && st >= 0) { let a = st / k; const b = i / k; st = -1;
-        while (b - a > (FORM.word ? 1.2 : 1.6)) { const w = Math.min(b - a, 3 + rnd() * (FORM.word ? 7 : 8)); if (rnd() < dens) out.push([(a + w / 2 - W / 2) * S, (60 - y) * S, dz + gauss() * .004, w * S, row * .7 * S]); a += w + .7 + rnd() * .8; } } }
-  }
-  for (let c = 0; c < 6; c++) for (const dz of [.04, -.03]) { let y = rnd() * 6; while (y < 118) { const l = Math.min(119.5 - y, 9 + rnd() * 22); out.push([(1.3 + c * 1.88 - W / 2) * S, (60 - y - l / 2) * S, dz, l * S, 1.35 * S, 1]); y += l + 1 + rnd() * 2; } }
-  return { out, S, W };
-}
-const mark = rows(), NR = mark.out.length, NS = Math.round(FORM.n * (SMALL ? .55 : 1)), N = NR + NS;
-
 /* ---------- renderer ---------- */
 const cv = document.getElementById('cv'), stage = document.getElementById('stage'), story = document.getElementById('story');
 let R3;
@@ -98,20 +95,69 @@ const boot = document.getElementById('boot'), bootDone = () => boot && boot.clas
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .05, 200); scene.background = new THREE.Color(0x050506);
 const U = { uF: { value: 0 }, uPh: { value: 0 }, uT: { value: 0 }, uStretch: { value: 0 }, uIn: { value: 0 }, uPx: { value: .001 }, uEye: { value: new THREE.Vector3() }, uFwd: { value: new THREE.Vector3() }, uZone: { value: new THREE.Vector4(0, 0, 1, 1) }, uZk: { value: 0 } };
 
-const q = new THREE.InstancedBufferGeometry(); { const sg = SMALL ? 4 : 8, v = [], ix = []; for (let i = 0; i <= sg; i++) { const x = i / sg * 2 - 1; v.push(x, -1, 0, x, 1, 0); if (i < sg) { const k = i * 2; ix.push(k, k + 2, k + 3, k, k + 3, k + 1); } } q.setAttribute('position', new THREE.BufferAttribute(new Float32Array(v), 3)); q.setIndex(ix); } q.instanceCount = N;
+/* two looks to compare (switch at the bottom left, ?zarra=chang): fine light dashes, or star dust */
+/* powder: every grain is one soft point of light that rides the same formation */
+const DUST = `
+  attribute vec4 aR; attribute vec3 aT; attribute vec4 aM; attribute vec4 aC; attribute vec3 aW;
+  uniform float uF, uPh, uT, uStretch, uIn, uPx; uniform vec3 uEye, uFwd; varying vec2 vU; varying vec3 vC;
+  uniform vec4 uZone; uniform float uZk; float sq(float x){ return x * x; }
+  ${FORM.glsl.replace('floor(d * 5.) / 5.', 'd')}
+  float ez(float t){ t = clamp(t, 0., 1.); return t * t * t * (t * (t * 6. - 15.) + 10.); }
+  void main(){
+    float f = uF, s = ${FORM.lock ? 'fract(uPh)' : `fract(aR.x + aM.w * uPh${FORM.loop ? ' * (.6 + .8 * aR.z)' : ''})`}, k = ez((f - aM.x) / aM.y);
+    ${FORM.trail ? 'gT = uT;' : ''} vec3 p = P(s, aR, f);${FORM.trail ? ' vec3 own = C(aR); gT = uT - .05; vec3 pb = P(s, aR, f) - p;' : ''} vec3 dr = vec3(sin(uT * .31 + aR.y * 40.), cos(uT * .27 + aR.z * 40.), sin(uT * .23 + aR.w * 40.));
+    p += (fract(vec3(aR.y * 91.7, aR.z * 57.3, aR.w * 73.1)) - .5) * float(${FORM.trail ? .05 : .34}) + dr * float(${FORM.trail ? .012 : .05});
+    float lit = 1.; ${FORM.loop ? '' : 'lit *= smoothstep(0., .1, s) * smoothstep(1., .92, s);'}
+    if (aM.z < .5) lit *= 1. - smoothstep(.57, .77, f); if (aM.z > 1.5) lit *= pow(max(0., 1. - k), 1.5);
+    float mk = step(.5, aM.z) * step(aM.z, 1.5); lit = mix(lit, mk > .5 ? 1. : lit, k);
+    float sw = sin(3.14159 * k); vec3 q0 = mix(p, aT + dr * .006, k) + vec3(cos(aR.y * 6.283 + k * 5.), sin(aR.y * 6.283 + k * 5.), .6) * sw * .42;
+    q0 += (vec3(aR.y, aR.z, aR.w) - .5) * 5. * (1. - uIn) * (1. - uIn);
+    float dist = max(.05, dot(q0 - uEye, uFwd)), px = uPx * dist, r = mix(aC.z, .0105 + .006 * aR.y, k * mk), mn = px * 1.25, th = clamp(r / mn, .3, 1.); r = max(r, mn);
+    lit *= mix(mix(1., .3, smoothstep(9., 46., dist)), 1., k) * smoothstep(.3, 1.4, dist) * mix(th, max(th, .8), k);
+    float tw = .7 + .3 * sin(uT * (.8 + 2. * aR.z) + aR.w * 60.), shine = k * mk * (.12 * exp(-sq(fract(aT.x * .16 - aT.y * .1 - uT * .1) - .5) * 40.) + 1.7 * exp(-sq((f - .83) / .022)));
+    float land = 1. + 1.8 * exp(-sq((f - aM.x - aM.y) / .017)) * mk;
+    vec3 c = mix(mix(vec3(.86, .9, 1.), vec3(1., .86, .78), aR.y), vec3(1., .03, .06), aC.x);${FORM.trail ? ' c = mix(own * (1. - smoothstep(.5, .66, f)) * mix(1., .55, smoothstep(.2, .32, f)), c, k * mk);' : ''} vec4 cp = projectionMatrix * viewMatrix * vec4(q0, 1.); vec2 zd = (cp.xy / max(cp.w, .01) - uZone.xy) / uZone.zw; float zn = mix(1., .03 + .97 * smoothstep(.98, 1.6, sqrt(sqrt(sq(zd.x * zd.x) + sq(zd.y * zd.y)))), uZk);
+    float e = mix(aC.y * 3.1 + .6, aC.x > .5 ? .8 : .5, k * mk); vC = c * (e * land + shine) * lit * uIn * zn * tw; vU = position.xy; ${FORM.trail ? `{ vec4 cb = projectionMatrix * viewMatrix * vec4(q0 + pb * (1. - k), 1.); float as = projectionMatrix[1][1] / projectionMatrix[0][0]; vec2 dv = (cp.xy / cp.w - cb.xy / max(cb.w, .05)) * vec2(as, 1.); float L = length(dv), r1 = r * projectionMatrix[1][1] / cp.w; vec2 u = L > 1e-5 ? dv / L : vec2(1., 0.); L = min(L * (1. + uStretch), .16); vC *= mix(1., .5, clamp(L / (r1 * 14.), 0., 1.)) * 1.15; vec2 o = u * position.x * (r1 + L * .5) + vec2(-u.y, u.x) * position.y * r1; cp.xy += o * vec2(1. / as, 1.) * cp.w; }` : 'cp.xy += position.xy * r * vec2(projectionMatrix[0][0], projectionMatrix[1][1]);'} gl_Position = lit * uIn * zn < .008 ? vec4(2., 2., 2., 1.) : cp;
+  }`;
+function rows(DOT) {
+  const W = FORM.word ? 480 : 104, k = 5, c = document.createElement('canvas'); c.width = W * k; c.height = 120 * k + 2;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.scale(k, k); x.fillStyle = x.strokeStyle = '#fff';
+  x.fill(new Path2D('M21 0H58A34 34 0 0 1 58 68H21V46H58A12 12 0 0 0 58 22H21Z')); x.fill(new Path2D('M50 60H76L104 120H76Z'));
+  if (FORM.word) { x.lineWidth = 15; for (const d of ['M235.5 120V36M235.5 69A25.5 25.5 0 0 1 286.5 69V120', 'M319.5 120V36M319.5 69A25.5 25.5 0 0 1 370.5 69V120', 'M472.5 36V120']) x.stroke(new Path2D(d)); for (const cx of [168, 438]) { x.beginPath(); x.arc(cx, 78, 34.5, 0, 7); x.stroke(); } }
+  const D = x.getImageData(0, 0, c.width, c.height).data, S = FORM.word ? .0142 : .02, row = FORM.word ? 2.1 : 1.02, out = [];
+  if (DOT) {   // powder: single grains inside the letter, a little denser at its edge
+    const want = SMALL ? 5200 : 11500, on = (a, b) => a >= 0 && b >= 0 && a < c.width && b < c.height && D[((b | 0) * c.width + (a | 0)) * 4 + 3] > 128; let tries = 0;
+    while (out.length < want && tries++ < want * 30) { const a = rnd() * c.width, b = rnd() * 120 * k; if (!on(a, b)) continue; const e = 7 * k * .35, edge = !on(a + e, b) || !on(a - e, b) || !on(a, b + e) || !on(a, b - e); if (!edge && rnd() > .62) continue; out.push([(a / k - W / 2) * S, (60 - b / k) * S, gauss() * .035, 0, 0]); }
+    for (let i = 0; i < want * .16; i++) out.push([(.4 + rnd() * 11.2 - W / 2) * S, (60 - rnd() * 120) * S, gauss() * .03, 0, 0, 1]);
+    return { out, S, W };
+  }
+  for (const [dz, dens] of [[.05, 1], [0, .8], [-.06, .5]]) for (let y = row / 2; y < 120; y += row) {
+    let st = -1; const Y = Math.floor(y * k);
+    for (let i = 0; i <= c.width; i++) { const on = i < c.width && D[(Y * c.width + i) * 4 + 3] > 128;
+      if (on && st < 0) st = i;
+      if (!on && st >= 0) { let a = st / k; const b = i / k; st = -1;
+        while (b - a > (FORM.word ? 1.2 : 1.6)) { const w = Math.min(b - a, 1.7 + rnd() * (FORM.word ? 7 : 5)); if (rnd() < dens) out.push([(a + w / 2 - W / 2) * S, (60 - y) * S, dz + gauss() * .004, w * S, row * .7 * S]); a += w + .45 + rnd() * .55; } } }
+  }
+  for (let c = 0; c < 9; c++) for (const dz of [.04, -.03]) { let y = rnd() * 6; while (y < 118) { const l = Math.min(119.5 - y, 6 + rnd() * 15); out.push([(1 + c * 1.25 - W / 2) * S, (60 - y - l / 2) * S, dz, l * S, 0.8 * S, 1]); y += l + 1 + rnd() * 2; } }
+  return { out, S, W };
+}
+const mark = { S: FORM.word ? .0142 : .02, W: FORM.word ? 480 : 104 };
+function make(DOT) {
+  seed = 7; const mark = rows(DOT), NR = mark.out.length, NS = Math.round(FORM.n * (DOT ? (SMALL ? (SHAKL === 'oqim' ? 2.4 : 1.7) : SHAKL === 'oqim' ? 7.5 : 4.6) : SMALL ? .8 : 1.6)), N = NR + NS;
+  const q = new THREE.InstancedBufferGeometry(); { const sg = DOT ? 1 : SMALL ? 4 : 8, v = [], ix = []; for (let i = 0; i <= sg; i++) { const x = i / sg * 2 - 1; v.push(x, -1, 0, x, 1, 0); if (i < sg) { const k = i * 2; ix.push(k, k + 2, k + 3, k, k + 3, k + 1); } } q.setAttribute('position', new THREE.BufferAttribute(new Float32Array(v), 3)); q.setIndex(ix); } q.instanceCount = N;
 const aR = new Float32Array(N * 4), aT = new Float32Array(N * 3), aM = new Float32Array(N * 4), aC = new Float32Array(N * 4), aW = new Float32Array(N * 3);
 for (let i = 0; i < N; i++) {
   const r = i < NR ? mark.out[i] : null; aR.set([rnd(), rnd(), rnd(), rnd()], i * 4);
   let tc = 9, dur = .125, kind = 0;
-  if (r) { aT.set([r[0], r[1], r[2]], i * 3); aW.set([r[3], r[4], r[5] || 0], i * 3); tc = .5 + .105 * cl((r[1] + 1.2) / 2.4) + rnd() * .1; kind = 1; }
+  if (r) { aT.set([r[0], r[1], r[2]], i * 3); aW.set([r[3], r[4], r[5] || 0], i * 3); tc = .49 + .15 * cl((r[1] + 1.2) / 2.4) + rnd() * (DOT ? .075 : .055); kind = 1; }
   else { const t = mark.out[(rnd() * NR) | 0]; aT.set([t[0], t[1], gauss() * .15], i * 3); aW.set([.1, .02, 0], i * 3); if (rnd() < .42) { tc = .45 + rnd() * .26; dur = .075 + rnd() * .05; kind = 2; } }
   aM.set([tc, dur, kind, .75 + .5 * rnd()], i * 4);
   // size: height and length of the dash in flight, metres
-  const big = rnd() < .1, h = big ? .05 + rnd() * .03 : .02 + rnd() * .022, red = r && r[5] ? true : rnd() < (r ? .15 : .34), e = red ? .55 + rnd() * .6 : .1 + .95 * Math.pow(rnd(), 1.6);
-  aC.set([red ? 1 : 0, r ? (red ? .7 : .2 + rnd() * .42) : e, h, h * (5 + 15 * Math.pow(rnd(), 1.5))], i * 4);
+  const big = rnd() < .1, h = DOT ? (rnd() < .035 ? .02 + rnd() * .022 : .0055 + rnd() * .0085) : (big ? .022 + rnd() * .014 : .009 + rnd() * .012) * (SMALL ? 1.7 : 1), red = r && r[5] ? true : rnd() < (r ? .15 : .34), e = red ? .55 + rnd() * .6 : .1 + .95 * Math.pow(rnd(), 1.6);
+  aC.set([red ? 1 : 0, r ? (red ? .6 : .26 + rnd() * .22) : e, h, h * (7 + 19 * Math.pow(rnd(), 1.5)) / (SMALL ? 1.25 : 1)], i * 4);
 }
 q.setAttribute('aR', new THREE.InstancedBufferAttribute(aR, 4)); q.setAttribute('aT', new THREE.InstancedBufferAttribute(aT, 3)); q.setAttribute('aM', new THREE.InstancedBufferAttribute(aM, 4)); q.setAttribute('aC', new THREE.InstancedBufferAttribute(aC, 4)); q.setAttribute('aW', new THREE.InstancedBufferAttribute(aW, 3));
-const mat = new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, alphaToCoverage: true, vertexShader: `
+const mat = new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, alphaToCoverage: !DOT, transparent: DOT, depthWrite: !DOT, blending: DOT ? THREE.AdditiveBlending : THREE.NormalBlending, vertexShader: DOT ? DUST : `
   attribute vec4 aR; attribute vec3 aT; attribute vec4 aM; attribute vec4 aC; attribute vec3 aW;
   uniform float uF, uPh, uT, uStretch, uIn, uPx; uniform vec3 uEye, uFwd; varying vec2 vU; varying vec3 vC; varying float vA; varying float vL;
   uniform vec4 uZone; uniform float uZk; float sq(float x){ return x * x; }
@@ -138,7 +184,7 @@ const mat = new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, alph
     float dist = max(.05, dot(q0 - uEye, uFwd)), px = uPx * dist;                // one pixel in metres here
     float thin = clamp(h / (px * 1.15), .22, 1.); h = max(h, px * 1.15); w = max(w, h);
     lit *= mix(mix(1., .16, smoothstep(9., 46., dist)), 1., k) * smoothstep(.3, 1.6, dist) * mix(thin, 1., k * .4);
-    float shine = k * .55 * exp(-sq(fract(aT.x * .16 - aT.y * .1 - uT * .13) - .5) * 160.);      // a slow light runs over the finished mark
+    float shine = k * (.07 * exp(-sq(fract(aT.x * .16 - aT.y * .1 - uT * .1) - .5) * 40.) + 1.5 * exp(-sq((f - .83) / .022)));      // a slow light runs over the finished mark
     float land = 1. + 1.6 * exp(-sq((f - aM.x - aM.y) / .017)) * step(.5, aM.z) * step(aM.z, 1.5);
     vec3 c = mix(vec3(.92, .93, .97), vec3(.78, .0, .012), aC.x); vec4 cp = projectionMatrix * viewMatrix * vec4(mix(p0, aT, k), 1.); vec2 zd = (cp.xy / max(cp.w, .01) - uZone.xy) / uZone.zw; float zn = mix(1., .03 + .97 * smoothstep(.98, 1.6, sqrt(sqrt(sq(zd.x * zd.x) + sq(zd.y * zd.y)))), uZk);
     vC = c * (aC.y * land + shine) * lit * uIn * zn * float(${FORM.lum || .8}); lit *= zn;
@@ -146,10 +192,15 @@ const mat = new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, alph
     q0 += ey * position.y * h * .5;
     gl_Position = projectionMatrix * viewMatrix * vec4(q0, 1.);
     if (lit * uIn < .012) gl_Position = vec4(2., 2., 2., 1.);
-  }`, fragmentShader: `
+  }`, fragmentShader: DOT ? 'varying vec2 vU; varying vec3 vC; void main(){ float d = dot(vU, vU); if (d > 1.) discard; gl_FragColor = vec4(vC * (exp(-d * 4.5) * .8 + exp(-d * 22.) * .9), 1.); }' : `
   varying vec2 vU; varying vec3 vC; varying float vA; varying float vL;
   void main(){ vec2 p = vec2(max(0., abs(vU.x) * vL - (vL - 1.)), vU.y); float d = length(p), aa = fwidth(d) + .001, a = 1. - smoothstep(1. - aa, 1., d); if (a < .05) discard; gl_FragColor = vec4(vC, a); }` });
-const dash = new THREE.Mesh(q, mat); dash.frustumCulled = false; scene.add(dash);
+const mesh = new THREE.Mesh(q, mat); mesh.frustumCulled = false; mesh.renderOrder = 1; return { mesh, q, mat, NR, NS };
+}
+// owner's choice (2026-12-23): star dust everywhere; ?tanlov brings the comparison switch back
+let DOT = (Q.get('zarra') || 'chang') === 'chang', cur = make(DOT), q = cur.q; scene.add(cur.mesh);
+function setDot(v) { if (v === DOT) return; DOT = v; scene.remove(cur.mesh); cur.q.dispose(); cur.mat.dispose(); cur = make(DOT); q = cur.q; scene.add(cur.mesh); slow = 0; n = 41; }
+if (Q.has('tanlov')) { const b = document.createElement('div'); b.className = 'zar'; b.setAttribute('role', 'group'); b.setAttribute('aria-label', "Zarralar ko'rinishi"); b.innerHTML = '<button type="button">Mayda chiziq</button><button type="button">Kosmik chang</button>'; const bs = [...b.children], on = () => bs.forEach((x, i) => x.setAttribute('aria-pressed', (i === 1) === DOT)); bs.forEach((x, i) => x.onclick = () => { setDot(i === 1); on(); }); on(); stage.appendChild(b); }
 
 /* dust, soft light in the air, the red bar of the mark, the dark ball inside planet / black hole */
 const dustG = new THREE.BufferGeometry(), dp = new Float32Array(900 * 3); for (let i = 0; i < 900; i++) dp.set([(rnd() - .5) * 44, (rnd() - .5) * 22, 7 - rnd() * 42], i * 3); dustG.setAttribute('position', new THREE.BufferAttribute(dp, 3));
@@ -161,6 +212,7 @@ const barM = new THREE.Mesh(new THREE.PlaneGeometry(barW, barH), new THREE.Shade
 const barG = glow(0xd0000f, 0); barG.scale.set(barH * 3.4, barH * 2.7, 1); barG.position.set(barX, 0, -.6);
 const barH2 = glow(0xff1420, 0); barH2.scale.set(barH * .62, barH * 1.5, 1); barH2.position.set(barX, 0, -.4);
 let ball = null; if (FORM.ball) { ball = new THREE.Mesh(new THREE.SphereGeometry(FORM.ball, 64, 48), new THREE.MeshBasicMaterial({ color: 0x030304 })); scene.add(ball); }
+const core = SHAKL === 'kvazar' ? [glow(0xff2a12, 0), glow(0xffb48a, 0)] : null; if (core) core.forEach(c => c.renderOrder = 3);
 const mood = glow(FORM.word ? 0xb8101c : 0x9a0c18, 0);   // the light of the formation itself
 
 /* ---------- sizes, quality ---------- */
@@ -174,7 +226,7 @@ const K = FORM.cam;
 function camAt(f) { let i = 0; while (i < K.length - 2 && f > K[i + 1][0]) i++; const a = K[i], b = K[i + 1], h = b[0] - a[0], t = cl((f - a[0]) / h), p = K[i - 1] || a, n = K[i + 2] || b, o = [];
   for (let j = 1; j < 8; j++) { const m1 = i ? (b[j] - p[j]) / (b[0] - p[0]) * h : 0, m2 = i + 2 < K.length ? (n[j] - a[j]) / (n[0] - a[0]) * h : 0, t2 = t * t, t3 = t2 * t; o.push((2 * t3 - 3 * t2 + 1) * a[j] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * b[j] + (t3 - t2) * m2); } return o; }
 /* the picture moves aside for the words by shifting the lens, so nothing is ever cut at an edge */
-const PAN = { oqim: [[0, 0, .1], [.24, 0, .1], [.33, 0, .12], [.52, 0, .1], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], sayyora: [[0, .2, .06], [.2, .2, .06], [.34, -.1, .02], [.52, -.1, .02], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], girdob: [[0, .12, .06], [.24, .12, .06], [.34, -.1, .06], [.54, -.1, .04], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], tolqin: [[0, 0, .06], [.24, 0, .06], [.34, 0, .1], [.54, 0, .06], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], galaktika: [[0, .15, -.02], [.18, .15, -.02], [.3, .14, -.03], [.42, .17, 0], [.57, .17, 0], [.74, 0, .2], [1, 0, .2]] }[SHAKL];
+const PAN = { oqim: [[0, 0, .1], [.24, 0, .1], [.33, 0, .12], [.52, 0, .1], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], sayyora: [[0, .2, .06], [.2, .2, .06], [.34, -.1, .02], [.52, -.1, .02], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], girdob: [[0, .12, .06], [.24, .12, .06], [.34, -.1, .06], [.54, -.1, .04], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], kvazar: [[0, .19, .01], [.18, .19, .01], [.32, -.13, .05], [.5, -.13, .05], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], tolqin: [[0, 0, .06], [.24, 0, .06], [.34, 0, .1], [.54, 0, .06], [.63, -.17, 0], [.78, -.17, 0], [.86, .17, 0], [1, .17, 0]], galaktika: [[0, .15, -.02], [.18, .15, -.02], [.3, .14, -.03], [.42, .17, 0], [.57, .17, 0], [.74, 0, .2], [1, 0, .2]] }[SHAKL];
 const PANM = [[0, 0, .14], [.5, 0, .14], [.66, 0, .15], [1, 0, .15]];
 function panAt(f) { const A = asp > 1 ? PAN : PANM; for (let i = 1; i < A.length; i++) if (f <= A[i][0]) { const t = sm(A[i - 1][0], A[i][0], f); return [A[i - 1][1] + (A[i][1] - A[i - 1][1]) * t, A[i - 1][2] + (A[i][2] - A[i - 1][2]) * t]; } return A[A.length - 1].slice(1); }
 
@@ -212,16 +264,16 @@ function frame(now) {
   let tan = 18 / c[6] / (16 / 9); if (asp < 16 / 9) { const need = (FORM.word ? 7.9 : 3.1) / 2 / Math.max(3, eye.length()) / asp, k = sm(.45, .68, f); tan = Math.max(tan * (1 + (Math.min(1.7, 1.78 / asp) - 1) * .35), need * k); }
   cam.fov = 2 * Math.atan(tan) * 180 / Math.PI; cam.aspect = asp; cam.updateProjectionMatrix(); const [px, py] = panAt(f); cam.projectionMatrix.elements[8] -= 2 * px; cam.projectionMatrix.elements[9] -= 2 * py; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
   U.uEye.value.copy(eye); cam.getWorldDirection(U.uFwd.value); U.uPx.value = 2 * tan / (H * R3.getPixelRatio());
-  const g = sm(.6, .75, f), lit = sm(.62, .78, f), pulse = 1 + (RM ? 0 : .08 * Math.sin(now * .0011)); const flare = sm(.88, 1, f); bar.scale.y = Math.max(.001, g); bar.visible = g > .002; barM.material.uniforms.o.value = .35 + .65 * lit; barG.material.uniforms.o.value = (.2 + .16 * flare) * lit * pulse; barH2.material.uniforms.o.value = (.3 + .5 * flare) * lit * pulse;
+  const g = sm(.6, .75, f), lit = sm(.62, .78, f), pulse = 1 + (RM ? 0 : .08 * Math.sin(now * .0011)); const yarq = Math.exp(-Math.pow((f - .83) / .026, 2)), flare = sm(.88, 1, f) * .5 + 1.6 * yarq; bar.scale.y = Math.max(.001, g); bar.visible = g > .002; barM.material.uniforms.o.value = (.35 + .65 * lit) * (DOT ? .3 : 1); barG.material.uniforms.o.value = (.2 + .16 * flare) * lit * pulse; barH2.material.uniforms.o.value = (.3 + .5 * flare) * lit * pulse;
   air.material.uniforms.o.value = .09 * (1 - .6 * lit); air2.material.uniforms.o.value = .22 * (1 - .7 * lit);
   if (ball) { const on = SHAKL === 'sayyora' ? 1 : sm(.3, .46, f), k = on * (1 - sm(.52, .64, f)); ball.visible = k > .01; ball.scale.setScalar(Math.max(.01, k) * (SHAKL === 'sayyora' ? 1 + .5 * sm(.42, .66, f) : 1)); }
-  { const s = SHAKL, k = 1 - sm(.5, .68, f); mood.quaternion.copy(cam.quaternion); mood.position.set(0, 0, 0); let o = 0, z = 9; if (s === 'sayyora') { o = .16; z = 12; } else if (s === 'galaktika') { o = .22; z = 8 + 4 * sm(.3, .5, f); } else if (s === 'girdob') { mood.position.set(3.6, .6, -50); o = .5; z = 34; } else if (s === 'tolqin') { mood.position.set(4, 3, -34); o = .2; z = 64; } mood.scale.set(z, z * (s === 'tolqin' ? .45 : 1), 1); mood.material.uniforms.o.value = o * k; }
-  dust.rotation.y = Math.sin(U.uT.value * .02) * .1; bloom.strength = .26 + .16 * lit;
-  comp.render(dt); words(f, now); if (n++ === 1) bootDone();
+  { const s = SHAKL, k = 1 - sm(.5, .68, f); mood.quaternion.copy(cam.quaternion); mood.position.set(0, 0, 0); let o = 0, z = 9; if (s === 'sayyora') { o = .16; z = 12; } else if (s === 'galaktika') { o = .22; z = 8 + 4 * sm(.3, .5, f); } else if (s === 'girdob') { mood.position.set(3.6, .6, -50); o = .5; z = 34; } else if (s === 'kvazar') { o = .3; z = 14; const pl = 1 + (RM ? 0 : .07 * Math.sin(now * .004) + .04 * Math.sin(now * .0117)); core.forEach((c, i) => { c.quaternion.copy(cam.quaternion); c.position.set(0, 0, 0); c.scale.setScalar((i ? 1.5 : 4.6) * pl); c.material.uniforms.o.value = (i ? .95 : .3) * (1 - sm(.46, .6, f)); }); } else if (s === 'tolqin') { mood.position.set(4, 3, -34); o = .2; z = 64; } mood.scale.set(z, z * (s === 'tolqin' ? .45 : 1), 1); mood.material.uniforms.o.value = o * k * (DOT ? .45 : 1); }
+  dust.rotation.y = Math.sin(U.uT.value * .02) * .1; bloom.strength = .26 + .08 * lit + .5 * Math.exp(-Math.pow((f - .83) / .026, 2));
+  comp.render(dt); words(f, now); if (window.RonnaYulduz) { v3.set(0, 0, 0).project(cam); RonnaYulduz.frame(f, now, dt, (v3.x * .5 + .5) * W, (.5 - v3.y * .5) * H, Math.min(1, v * 5)); } if (n++ === 1) bootDone();
   // keep it smooth on weaker machines: fewer pixels first, then fewer dashes
-  if (n > 40 && pin === null) { slow += ((raw > .024 ? 1 : 0) - slow) * .03; if (slow > .6 && n % 60 === 0) { if (q01 > .6) { q01 -= .15; size(); } else if (q.instanceCount > NR + NS * .5) q.instanceCount = Math.round(q.instanceCount * .85); slow = 0; } }
+  if (n > 40 && pin === null) { slow += ((raw > .024 ? 1 : 0) - slow) * .03; if (slow > .6 && n % 60 === 0) { if (q01 > .6) { q01 -= .15; size(); } else if (q.instanceCount > cur.NR + cur.NS * .4) q.instanceCount = Math.round(q.instanceCount * .85); slow = 0; } }
 }
 if (R3) { size(); addEventListener('resize', size); document.addEventListener('ronna:body-ready', measure); requestAnimationFrame(frame); setTimeout(bootDone, 6000);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); vis = false; }); cv.addEventListener('webglcontextrestored', () => { vis = true; last = 0; size(); }); }
 else { bootDone(); const f = now => { words(cl((scrollY - top) / len), now); requestAnimationFrame(f); }; measure(); addEventListener('resize', measure); requestAnimationFrame(f); }
-window.__signal = () => ({ shakl: SHAKL, dashes: q.instanceCount, mark: NR, pos: +pos.toFixed(3), quality: q01, gl: !!R3 });
+window.__signal = () => ({ shakl: SHAKL, dashes: q.instanceCount, mark: cur.NR, chang: DOT, pos: +pos.toFixed(3), quality: q01, gl: !!R3 });

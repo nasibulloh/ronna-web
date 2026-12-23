@@ -3,12 +3,11 @@ import { useState } from 'react';
 import { start } from './start.jsx';
 
 const DESIGNS = [
-  { id: 'signal', name: 'Signal', text: "Yorug'lik oqimi tezlashadi va joyida R belgisini yig'adi." },
-  { id: 'signal-chang', name: 'Signal Chang', yangi: 1, text: "Signal'ning o'zi, lekin yulduz changidan: oqim ham, R ham mayda zarralardan yig'iladi." },
-  { id: 'signal-iplar', name: 'Signal Iplar', text: "Iplar girdobga kiradi, to'rt oqimga ajraladi va R harfini chizadi." },
+  { id: 'signal', name: 'Signal', yangi: 1, text: "Yulduz changidan oqim. Doim oqib turadi va R belgisini yig'adi." },
+  { id: 'signal-iplar', name: 'Signal Iplar', yangi: 1, text: "Chang iplari girdobga kiradi, to'rt oqimga ajraladi va R harfini chizadi." },
   { id: 'signal-girdob', name: 'Signal Girdob', text: 'Yulduz changidan girdob, oxirida R ham changdan yig\'iladi.' },
-  { id: 'signal-tolqin', name: "Signal To'lqin", text: "Mayda nur chiziqlaridan to'lqinlar ko'tarilib, R ga aylanadi." },
-  { id: 'oqim', name: 'Oqim', text: "Olovrang nur oqimi va uning yonidagi sayyoralar: har biri bitta xizmat." },
+  { id: 'signal-tolqin', name: "Signal To'lqin", yangi: 1, text: "Yulduz changidan to'lqinlar ko'tarilib, R ga aylanadi." },
+  { id: 'oqim', name: 'Oqim', yangi: 1, namuna: 1, text: "Qizg'ish kvazar tez aylanadi. Shior almashadi, yozuvlar yulduz bo'lib portlaydi, ariza shakli yangi." },
   { id: 'galaktika', name: 'Galaktika', text: "Galaktika, qora tuynuk va zarrachalardan yig'ilgan Ronna." },
   { id: 'galaktika-a', name: 'Galaktika A', text: 'Qora tuynukdan boshlanadi, shakllar almashib boradi.' },
   { id: 'galaktika-b', name: 'Galaktika B', text: 'Kamera qora tuynuk ichiga uchib kiradi.' }
@@ -24,7 +23,7 @@ function Bosh() {
       </div>
       <p className="iz">Har dizayn ikki holatda: <b>Varaq</b>da xizmatlar qog'ozdek ustma-ust tushadi, <b>Almashuv</b>da uchib kelib almashadi.</p>
       <ul>{DESIGNS.map(d => (
-        <li key={d.id}><a className="im" href={`./${d.id}/?theme=${theme}`}><img src={`./bosh/${d.id}.jpg`} alt="" width="1280" height="720" loading="lazy" /></a><h2>{d.name}</h2><p>{d.text}</p>
+        <li key={d.id}><a className="im" href={`./${d.id}/?theme=${theme}`}><img src={`./bosh/${d.id}.jpg`} alt="" width="1280" height="720" loading="lazy" /></a><h2>{d.name}{(d.namuna || d.yangi) && <em>{d.namuna ? 'Namuna' : 'Yangi'}</em>}</h2><p>{d.text}</p>
           <div className="two" role="group" aria-label={`${d.name}: xizmatlar o'tishi`}><a href={`./${d.id}/?theme=${theme}`}>Varaq</a><a href={`./${d.id}-2/?theme=${theme}`}>Almashuv</a></div></li>
       ))}</ul>
     </main>

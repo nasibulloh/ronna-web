@@ -1,25 +1,39 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="dark">
+<html lang="uz" data-theme="dark" data-shakl="kvazar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ronna — dasturiy ta'minot kompaniyasi. Mobil ilovalar, veb-platformalar, bank va CRM tizimlari, sun'iy intellekt yechimlari.">
+<meta name="description" content="Muammoingizni ayting, yechimini quramiz: ilova, sayt, avtomatik tizim va sun'iy intellekt.">
 <meta name="theme-color" content="#0B0B0C">
 <link vite-ignore rel="icon" href="./app-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link vite-ignore rel="stylesheet" href="./_ds/tokens.css">
 <link vite-ignore rel="stylesheet" href="./_ds/bundle.css">
 <link vite-ignore rel="stylesheet" href="./_blocks/body/body.css">
 <meta name="robots" content="noindex,nofollow">
-<title>Ronna — Oqim · dasturiy yechimlar</title>
+<title>Ronna: biznes uchun dasturiy yechimlar</title>
+<script>
+if (/[?&]confirm\b/.test(location.search)) document.documentElement.setAttribute('data-confirm-debug', '');
+</script>
+<script>
+/* the preview server can drop a request: retry a failed block asset once, then mount */
+window.__rbRetry = function (el) {
+  if (el.dataset.retried) return;
+  var isCss = el.tagName === 'LINK', url = (isCss ? el.href : el.src).split('?')[0] + '?r=' + Date.now();
+  var n = document.createElement(isCss ? 'link' : 'script');
+  n.dataset.retried = 1;
+  if (isCss) { n.rel = 'stylesheet'; n.href = url; }
+  else { n.src = url; n.async = false; n.onload = function () { window.__mountBlocks && window.__mountBlocks(); }; }
+  n.onerror = function () { console.warn('block asset failed twice:', url); };
+  el.after(n);
+};
+</script>
 <script vite-ignore src="./_blocks/shared/theme.js"></script>
 <script vite-ignore src="./_blocks/shared/copy.js"></script>
-<script>/* colour options under review: ?rang=kvazar|yashil and ?karta=oq|qizil */
-var root0=document.documentElement;(function(){root0.dataset.rang='olov';root0.dataset.karta='erkin';root0.dataset.yozuv='4';var q=new URLSearchParams(location.search);['rang','karta','yozuv'].forEach(function(k){var v=q.get(k);if(v)root0.dataset[k]=v})})();</script>
 </head>
-<body class="rn oq">
+<body class="rn">
 <div id="root" style="display:contents"></div>
 <script type="module" src="/src/page/index.jsx"></script>
 </body>

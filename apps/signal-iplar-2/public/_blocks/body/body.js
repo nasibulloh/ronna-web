@@ -478,6 +478,7 @@
       }
       var ps = root.querySelector('[data-rb-slot="portfolio"]');
       if (RB.portfolio && ps) { try { var ph = document.createElement('div'); ph.className = 'rb-slot__host'; ps.appendChild(ph); state.port = RB.portfolio.mount(ph, { head: false }); ps.classList.add('rb-slot--on'); } catch (err) { console.warn('RonnaBody: portfolio block failed', err); } }
+      if (opts.forma === 'yulduz') { loadCSS('yulduz/block.css'); loadJS('yulduz/block.js', function () { return !!window.RonnaYulduz; }).then(function () { if (window.RonnaYulduz) RonnaYulduz.forma(root.querySelector('#aloqa')); }); }
       document.dispatchEvent(new CustomEvent('ronna:body-ready'));
     });
   }

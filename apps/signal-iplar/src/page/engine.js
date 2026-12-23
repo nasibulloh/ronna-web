@@ -86,7 +86,7 @@ attribute vec4 aSeed;   // randoms
 attribute vec4 aInfo;   // x chan, y atlas row, z width, w text speed
 attribute vec4 aLogo;   // x path row, y unused, z red flag, w path length
 varying vec2 vUv; varying float vA, vSide, vT, vDepth, vChan, vSplit, vSeed, vLogo, vRed, vK3;
-varying vec2 vMask, vClip; uniform vec4 uBox;
+varying vec2 vMask, vClip; varying vec3 vG; uniform vec4 uBox;
 float k1, k2, k3, k4;
 
 vec3 flowP(float t){
@@ -156,9 +156,10 @@ void main(){
   vec3 sideV = cross(view, tg);
   sideV = length(sideV) < 1e-5 ? vec3(0.0, 1.0, 0.0) : normalize(sideV);
   float w = mix(aInfo.z, mix(0.05 + 0.02*aSeed.x, 0.07, aLogo.z), k3)*(1.0 - 0.35*k1*(1.0 - k2));
-  p += sideV*side*w*0.5;
+  w *= mix(1.9, 1.0, k3); vG = vec3(0., side*w*0.5, w); p += sideV*side*w*0.5;
 
   float L = mix(mix(mix(36.0, 70.0, k1), 36.0, k2), aLogo.w, k3);
+  vG.x = t*L - uTime*(.25 + aInfo.w*6.)*(1. - k3) + aSeed.w*50.;
   float rowsPerUnit = 1.0/(aInfo.z*${ATLAS/ROW_H}.0);
   vUv = vec2(t*L*rowsPerUnit - uTime*aInfo.w, 1.0 - (aInfo.y + 1.0 - (side*0.5 + 0.5))/${ROWS}.0);
 
@@ -179,13 +180,13 @@ uniform sampler2D uAtlas;
 uniform float uTime, uIntensity;
 uniform vec3 uWhite, uGrey, uRed;
 varying vec2 vUv; varying float vA, vSide, vT, vDepth, vChan, vSplit, vSeed, vLogo, vRed, vK3;
-varying vec2 vMask, vClip; uniform sampler2D uMask; uniform vec4 uZone; uniform float uZk;
+varying vec2 vMask, vClip; varying vec3 vG; float h2(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); } uniform sampler2D uMask; uniform vec4 uZone; uniform float uZk;
 void main(){
   vec4 tx = texture2D(uAtlas, vUv);
-  float g = tx.a;
+  // star dust instead of letters: soft grains scattered along the thread, two sizes
+  float g = 0.; for (int k = 0; k < 2; k++) { float cs = k == 0 ? .05 : .11; vec2 q = vG.xy/cs, id = floor(q), fr = fract(q) - .5; float a = h2(id + float(k)*17.), b = h2(id + 3.7 + float(k)*9.), n = h2(id*1.7 + 11.); vec2 o = vec2(a - .5, b - .5)*.62; float r = (k == 0 ? .15 : .1)*(.5 + n); float d = length(fr - o); g += step(k == 0 ? .30 : .72, n)*(1. - smoothstep(0., r*1.7, d))*(.35 + 1.3*n*n)*(.72 + .28*sin(uTime*(1. + 3.*a) + b*40.)); } g *= 1. - smoothstep(.55, 1., abs(vSide))*(1. - vK3); g *= 1.9;
   // identifiers: soft grey-white, strings: red, keywords: bright white
-  vec3 col = mix(uGrey, uRed*1.6, smoothstep(0.2, 0.6, tx.r)*(1.0 - smoothstep(0.7, 0.9, tx.r)));
-  col = mix(col, uWhite, smoothstep(0.75, 0.98, tx.r));
+  float tn = h2(vec2(floor(vG.x/.05), vSeed*91.)); vec3 col = mix(uGrey*1.3, uWhite, step(.45, tn)); col = mix(col, uRed*1.7, step(.8, tn));
   vec3 cc = vChan < 0.5 ? uWhite : vChan < 1.5 ? uGrey : vChan < 2.5 ? uRed*1.4 : vec3(0.95, 0.88, 0.80);
   col = mix(col, col*0.35 + cc*0.8, vSplit);
   col = mix(col, uRed*1.8 + vec3(0.12, 0.0, 0.0), vRed);
@@ -194,7 +195,7 @@ void main(){
   vec3 hi = mix(uRed*2.0, uWhite, 0.25);
   vec3 c = col*g*(0.6 + 1.2*pulse) + hi*g*pulse*0.6;
   vec3 coreCol = mix(mix(uWhite*0.6, cc, vSplit), uRed*1.5, vRed);
-  c += coreCol*core*core*(0.025 + 0.18*pulse + 0.10*vLogo + 0.25*vRed*vLogo)*(1.0 - 0.75*vSplit);
+  c += coreCol*core*core*(0.012 + 0.06*pulse + 0.10*vLogo + 0.25*vRed*vLogo)*(1.0 - 0.75*vSplit);
   c *= 1.0 + vSplit*0.6*g;
   float fog = 1.0 - smoothstep(16.0, 88.0, vDepth)*0.88;
   float nearF = smoothstep(0.5, 3.2, vDepth);

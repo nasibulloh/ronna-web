@@ -2,14 +2,14 @@
 import re, os, shutil, json
 R=os.path.dirname(os.path.abspath(__file__)); S=os.path.join(R,'..','sites')
 # every design exists in two states: <id> = services as sheets of paper stacking (deck), <id>-2 = services flying in and changing (almashuv)
-B={'signal':('signal-v2','Signal'),'signal-chang':('signal-v3/oqim','Signal Chang'),'signal-iplar':('signal-v3/iplar','Signal Iplar'),'signal-girdob':('signal-v3/girdob','Signal Girdob'),'signal-tolqin':('signal-v3/tolqin','Signal Tolqin'),'oqim':('oqim-v3','Oqim'),'galaktika':('galaxy-v3/live','Galaktika'),'galaktika-a':('galaxy-v3/variants/a','Galaktika A'),'galaktika-b':('galaxy-v3/variants/b','Galaktika B')}
+B={'signal':('signal-v3/oqim','Signal'),'signal-iplar':('signal-v3/iplar','Signal Iplar'),'signal-girdob':('signal-v3/girdob','Signal Girdob'),'signal-tolqin':('signal-v3/tolqin','Signal Tolqin'),'oqim':('signal-v3/kvazar','Oqim'),'galaktika':('galaxy-v3/live','Galaktika'),'galaktika-a':('galaxy-v3/variants/a','Galaktika A'),'galaktika-b':('galaxy-v3/variants/b','Galaktika B')}
 D={k+x:(v[0],v[1]+(' 2' if x else '')) for k,v in B.items() for x in ('','-2')}; D['batafsil']=('batafsil','Batafsil')
 A=os.path.join(R,'apps')
 def cp(a,b):
     os.makedirs(os.path.dirname(b),exist_ok=True); shutil.copy2(a,b)
 def shared(P):
     # shared blocks: only live files (no backups, no unused picture sets)
-    for d in ('body','shared','catalog','scenes','deck','ring','path','portfolio','search','almashuv','koinot'):
+    for d in ('body','shared','catalog','scenes','deck','ring','path','portfolio','search','almashuv','koinot','yulduz'):
         for f in os.listdir(f'{S}/_blocks/{d}'):
             if re.fullmatch(r'[\w-]+\.(js|css)',f) and not f.startswith('_'): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
     cp(f'{S}/_blocks/pics/pics.js',f'{P}/_blocks/pics/pics.js')
@@ -50,7 +50,7 @@ def page(app,name,src,title):
     for i,x in enumerate(steps):
         if 'code' in x: f=f'step{i}.js'; open(f'{out}/{f}','w').write(x.pop('code').strip()+'\n'); x['file']=f
     open(f'{out}/style.css','w').write(css+'\n'.join(css_extra)); open(f'{out}/markup.html','w').write(markup.strip()+'\n')
-    eng={'galaktika':'galaxy-v3/live/journey.js','galaktika-a':'galaxy-v3/variants/morph.js','galaktika-b':'galaxy-v3/variants/b/journey.js','signal-chang':'signal-v3/engine.js','signal-girdob':'signal-v3/engine.js','signal-tolqin':'signal-v3/engine.js','signal-iplar':'signal-v3/iplar.js'}.get(re.sub('-2$','',name))
+    eng={'galaktika':'galaxy-v3/live/journey.js','galaktika-a':'galaxy-v3/variants/morph.js','galaktika-b':'galaxy-v3/variants/b/journey.js','signal':'signal-v3/engine.js','oqim':'signal-v3/engine.js','signal-girdob':'signal-v3/engine.js','signal-tolqin':'signal-v3/engine.js','signal-iplar':'signal-v3/iplar.js'}.get(re.sub('-2$','',name))
     if eng:
         e=open(f'{S}/{eng}').read(); e,k=re.subn(r"import\('https://cdn\.jsdelivr\.net/npm/lenis@[^']+'\)","import('lenis')",e); assert k==(0 if 'signal-v3' in eng else 1); open(f'{out}/engine.js','w').write(e)
     imp=[f"import {'s%d'%i} from './{x['file']}?raw';" for i,x in enumerate(steps) if 'file' in x]
@@ -70,11 +70,9 @@ def page(app,name,src,title):
 for app,(src,title) in D.items():
     if app=='batafsil': continue
     P=f'{A}/{app}/public'; os.makedirs(P,exist_ok=True); shared(P); page(app,app,src,title); page(app,'batafsil',*D['batafsil'])
-    if app in ('signal','signal-2'):
-        for f in ('frames','frames-1280','frames-m'): shutil.copytree(f'{S}/signal-v2/{f}',f'{P}/{f}',dirs_exist_ok=True)
     for f in ('Scene.jsx','start.jsx'): cp(f'{R}/umumiy/{f}',f'{A}/{app}/src/{f}')
     dep={'react':'^19.3.1','react-dom':'^19.3.1'}
-    if not app.startswith('oqim') and app not in ('signal','signal-2'): dep.update({'three':'^0.170.0','lenis':'^1.1.18'})
+    if True: dep.update({'three':'^0.170.0','lenis':'^1.1.18'})
     json.dump({'name':f'ronna-{app}','private':True,'version':'0.1.0','type':'module','scripts':{'dev':'vite','build':'vite build','preview':'vite preview'},'dependencies':dep,'devDependencies':{'@vitejs/plugin-react':'^6.4.0','vite':'^8.4.5'}},open(f'{A}/{app}/package.json','w'),indent=2)
     open(f'{A}/{app}/vite.config.js','w').write(f"""import {{ defineConfig }} from 'vite';
 import react from '@vitejs/plugin-react';
