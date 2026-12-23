@@ -59,10 +59,12 @@
   E.tizim = { 0: E.uchrashuv[0], 1: E.uchrashuv[2], 2: E.kamera[2], 3: E.efir[0] }; OY.tizim = Object.assign({}, OY.uchrashuv, OY.kamera, OY.efir);
 
   T.chiz.video = function (host, api) {
-    var id, ro, O = {}, now = null, k0 = 0, kor = true, bir = true;
+    var id, ro, O = {}, now = null, k0 = 0, kor = true, bir = true, sur = 0;   // sur: while the page is being scrolled the clips rest, or Chrome drops the whole page to their 24-30 frames
     var io = window.IntersectionObserver ? new IntersectionObserver(function (e) { kor = e[e.length - 1].isIntersecting; oyna(); }) : null; if (io) io.observe(host);
-    function oyna() { Object.keys(O).forEach(function (n) { var e = O[n], v = e.querySelector('video'); if (!v) return; if (kor && !document.hidden && !api.RM && !api.tinch && !e.classList.contains('yo')) { if (v.paused) { v.preload = 'auto'; var p = v.play(); if (p) p.catch(function () {}); } } else if (!v.paused) v.pause(); }); }
+    function oyna() { Object.keys(O).forEach(function (n) { var e = O[n], v = e.querySelector('video'); if (!v) return; if (kor && !sur && !document.hidden && !api.RM && !api.tinch && !e.classList.contains('yo')) { if (v.paused) { v.preload = 'auto'; var p = v.play(); if (p) p.catch(function () {}); } } else if (!v.paused) v.pause(); }); }
     document.addEventListener('visibilitychange', oyna);
+    function surish() { var birinchi = !sur; clearTimeout(sur); sur = setTimeout(function () { sur = 0; oyna(); }, 160); if (birinchi) oyna(); }
+    if (!api.mini) addEventListener('scroll', surish, { passive: true });
     // windows go to the boxes of screen `key`: the new place is set at once, the way there is a transform
     function joyla(key, tez) {
       var p = ro.querySelector('.w[data-k="' + key + '"]'); now = key; [].forEach.call(ro.querySelectorAll('.w'), function (w) { w.classList.toggle('on', w === p); }); ro.setAttribute('data-n', key); var v0 = ro.firstChild.getBoundingClientRect();
