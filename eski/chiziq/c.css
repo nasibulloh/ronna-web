@@ -12,7 +12,7 @@ main{overflow-x:clip;max-width:1480px;margin:0 auto;padding:0 32px 120px}section
 .k .qr{width:17cqw;height:17cqw;background:#fff;border-radius:1.4cqw}.tik .qr{width:30cqw;height:30cqw}
 .boy .ln{fill:#1D1D21}.boy{background:linear-gradient(140deg,#17171A,#0C0C0E)}.boy .ch{filter:drop-shadow(0 1.4px 0 rgba(255,255,255,.26)) drop-shadow(0 -1.6px 0 #000)}
 .pl{background:linear-gradient(112deg,#8d8f94,#d9dade 22%,#a9abb0 44%,#eceded 63%,#96989d 84%,#c4c6ca);color:#141416}.pl::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,rgba(0,0,0,.05) 1px 2px)}.pl .ln{fill:#2a2b2f}
-@media(max-width:900px){main{padding:0 16px 80px}nav{padding:8px 10px}nav a{padding:12px 11px;font-size:15px}.gl,.gk{grid-template-columns:1fr}.tr{grid-template-columns:1fr;gap:20px}.jf{flex-direction:column}.k{flex:none;width:100%}.k.tik{width:270px}}
+@media(max-width:900px){main{padding:0 16px 80px}nav{padding:8px 10px}nav a{padding:12px 11px;font-size:15px}.gl,.gk{grid-template-columns:1fr}.tr{grid-template-columns:1fr;gap:20px}.jf{flex-direction:column}.k{flex:none;width:100%}.k.tik{flex:none;width:270px}nav{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap;flex:none}}
 .oqi .ln{fill:#fff}
 
 /* materials: silver, gold, foil on black, and the brand book's own colours (--signal-grad, --ink, --surface, #fff) */
