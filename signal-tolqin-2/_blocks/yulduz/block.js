@@ -32,8 +32,8 @@
     t.t += dt;
     if (!on) { if (t.st !== 'hid') { t.st = 'hid'; t.el.classList.add('yz-off'); } return; }
     if (t.st === 'hid') { to(t, 'in'); return; }
-    if (t.st === 'show') { if (t.t > 5.2 && !t.rot) { t.t = 0; t.el.classList.remove('yz-go'); void t.el.offsetWidth; t.el.classList.add('yz-go'); } if (t.rot && t.t > (t.i ? 2.5 : 3.6)) to(t, 'out'); return; }
-    var D = t.st === 'in' ? .95 : .6, u = t.t / D, red = t.cls === 'r';
+    if (t.st === 'show') { if (t.t > 13 && !t.rot) { t.t = 0; t.el.classList.remove('yz-go'); void t.el.offsetWidth; t.el.classList.add('yz-go'); } if (t.rot && t.t > (t.i ? 5.6 : 7)) to(t, 'out'); return; }
+    var D = t.st === 'in' ? 2.1 : 1.35, u = t.t / D, red = t.cls === 'r';
     if (t.st === 'in' && u > .72) t.el.classList.remove('yz-off');
     if (u >= 1) { if (t.st === 'in') to(t, 'show'); else { t.i = (t.i + 1) % ROT.length; t.el.textContent = ROT[t.i]; to(t, 'in'); } return; }
     x.globalCompositeOperation = 'lighter'; var G = t.g; if (!G) return;

@@ -33,3 +33,5 @@
   .koi-lbs--cards{grid-template-columns:1fr;gap:14px;bottom:82px}.koi-card{text-align:left}.koi-card em{margin:0 0 4px;font-size:12px;padding:2px 9px}.koi-card b{font-size:18px}.koi-card span{font-size:14px;margin-top:3px}
   .koi-nav{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;bottom:18px}.koi-nav button{font-size:15px;padding:9px 11px}
 }
+
+.koi-sub{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.koi-sub button{min-height:46px;padding:0 18px;border-radius:99px;border:1px solid rgba(242,241,238,.32);background:rgba(8,8,10,.6);color:#F2F1EE;font:600 16px var(--font-sans);cursor:pointer}@media (hover:hover){.koi-sub button:hover{background:#F2F1EE;color:#0B0B0C}}
