@@ -7,15 +7,15 @@
     ['mobil', 'mobil', ['mobile', 'bankapp', 'delivery', 'miniapp', 'booking', 'telemed']],
     ['veb', 'veb', ['site', 'shop', 'market', 'web', 'b2b', 'edu']],
     ['tizim', 'tizim', ['crm', 'erp', 'hr', 'logis', 'factory', 'clinic']],
-    ['avto', 'avto', ['workflow', 'edo', 'contracts', 'integr', 'paygate', 'control']],
-    ['ai', 'x-agent', ['agent', 'jarayon', 'koz', 'kod', 'energiya', 'dala']],
-    ['malumot', 'malumot', ['bi', 'mktstat', 'dwh']],
-    ['backend', 'backend', ['api', 'integr', 'highload', 'dbase', 'legacy']],
-    ['infra', 'infra', ['cloud', 'devops', 'watch', 'network']],
+    ['avto', 'h-avto', ['workflow', 'edo', 'contracts', 'integr', 'paygate', 'control']],
+    ['ai', 'h-ai', ['agent', 'jarayon', 'koz', 'kod', 'energiya', 'dala']],
+    ['malumot', 'h-tahlil', ['bi', 'mktstat', 'dwh']],
+    ['backend', 'h-ulash', ['api', 'eski', 'baza', 'yuklama', 'mcp']],
+    ['infra', 'h-server', ['cloud', 'devops', 'watch', 'network']],
     ['xavfsizlik', 'x-hujum', ['antifraud', 'hujum', 'kirish', 'tekshiruv']],
-    ['dizayn', 'dizayn', ['uiux', 'arvr']],
-    ['audit', 'sifat', ['sysaudit', 'audit', 'bizan', 'itplan']],
-    ['startap', 'startap', ['mvp', 'uiux', 'team', 'custom']]
+    ['dizayn', 'h-dizayn', ['uiux', 'arvr']],
+    ['audit', 'h-audit', ['sysaudit', 'audit', 'bizan', 'itplan']],
+    ['startap', 'h-startap', ['mvp', 'uiux', 'team', 'custom']]
   ];
   // services that have an inner page of their own (../ichki): kinds are topics of that page
   var ICH = {   // the ten lists below come from ../ichki/block2.js
@@ -24,7 +24,7 @@
     tizim: { tur: {"erp":"ERP","ombor":"Ombor","hr":"Kadrlar","crm":"CRM","kredit":"Kredit arizalari","aloqa":"Qo'ng'iroq markazi"} },
     avto: { tur: {"buyurtma":"Buyurtma jarayoni","ichki":"Ichki arizalar","edo":"Elektron hujjat","shart":"Shartnomalar","tolov":"To'lovlarni solishtirish","kredit":"Kredit to'lovlari","kampaniya":"Mijozlarga xabar"} },
     malumot: { tur: {"bi":"Hisobotlar","sabab":"Sabab va bashorat","xarita":"Filiallar xaritasi","reklama":"Reklama tahlili","ombor":"Ma'lumotlar ombori"} },
-    backend: { tur: {"api":"API va integratsiya","mcp":"AI uchun ulanish","yuklama":"Katta yuklama","baza":"Ma'lumotlar bazasi","eski":"Eski tizimni yangilash"} },
+    backend: { title: 'Tizimlar integratsiyasi', qisqa: 'Integratsiya', lead: "Sayt, kassa, 1C, bank va ombor bir-biri bilan o'zi ma'lumot almashadi. Bir ma'lumot ikki marta kiritilmaydi.", tur: {"api":"Dasturlarni ulash","mcp":"AI uchun ulanish","yuklama":"Katta yuklama","baza":"Ma'lumotlar bazasi","eski":"Eski tizimni yangilash"} },
     infra: { tur: {"kuzatuv":"Kuzatuv","reliz":"Uzluksiz yangilash","bulut":"Bulut xarajati","tarmoq":"Tarmoq"} },
     dizayn: { tur: {"ekran":"Ilova va sayt dizayni","sinov":"Foydalanuvchi sinovi","tizim":"Dizayn tizimi","fazo":"3D va AR"} },
     audit: { tur: {"tizim":"Tizim auditi","kod":"Kod auditi","jarayon":"Biznes-tahlil","reja":"IT strategiya"} },
@@ -44,14 +44,14 @@
   }, true);
   // product: tone, one headline, and which feature is marked at which part of the screen's story
   var P = {
-    'p-oquv': { tone: 'kul', h: "O'quv markazingiz bitta tizimda", at: [[.08, 'Jonli darslar', "Dars onlayn o'tadi, o'quvchi uydan ham qatnashadi."], [.28, 'Dars chati', "Savol va javoblar dars davomida yoziladi."], [.54, 'AI tahlil', "Qaysi mavzu va guruhga e'tibor kerakligini ko'rsatadi."], [.68, 'Nazorat va hisobotlar', "Davomat, baho va to'lovlar rahbar ko'z oldida."]] },
-    'p-kredit': { tone: 'qizil', h: "Kredit to'lovlari o'z vaqtida, avtomatik", at: [[.04, 'Navbat', "Muddati kelgan kreditlar o'zi yig'iladi va tartiblanadi."], [.12, 'Avtomatik yechish', "To'lov jadval bo'yicha kartadan yechiladi."], [.34, 'Qayta urinish', "Mablag' yetmasa, tizim keyinroq o'zi qaytadan yechadi."], [.68, 'Bank nazorati', "Rahbar natijani, operator esa hal bo'lmagan holatlarni ko'radi."]] },
-    'p-antifraud': { tone: 'tun', h: "Shubhali amal pul ketmasidan oldin to'xtaydi", at: [[0, 'Jonli tekshiruv', "Har bir amal o'tayotgan paytda tekshiriladi."], [.28, 'Xavf darajasi', "Ball va uning sabablari ko'rinadi."], [.42, 'Mijozdan tasdiq', "Shubhali amal bo'yicha mijozning o'zidan so'raladi."], [.6, "To'xtatish", "Amal bajarilmaydi, karta himoyaga olinadi."]] },
-    'p-hr': { tone: 'qum', h: "Ishga olishdan ish haqigacha bitta platforma", at: [[.06, 'Nomzodlar', "Har bir nomzod qaysi bosqichda ekani ko'rinadi."], [.25, 'Suhbatlar', "Vaqt belgilanadi, taklif o'zi yuboriladi."], [.35, 'Ish haqi', "Ish kunlari va ta'til hisobga olinib hisoblanadi."], [.55, 'Hujjat almashish', "Xodim hujjatni telefonida imzolaydi."]] }
+    'p-oquv': { ek: 'h-oquv', nom: "Ta'lim CRM", tone: 'kul', h: "O'quv markazlari va onlayn ta'lim uchun CRM", at: [[0, 'Murojaatlar', "Sayt, Telegram va qo'ng'iroqdan kelgan har bir o'quvchi bitta ro'yxatda turadi."], [.17, "Sinov darsi va to'lov", "Kim sinov darsiga yozilgani va kim to'lagani ko'rinadi."], [.34, 'Guruh va jadval', "O'quvchi guruhga qo'shiladi, dars jadvali o'zi tuziladi."], [.56, 'Jonli darslar', "Dars xonada va onlayn birga o'tadi, davomat o'zi yoziladi."]] },
+    'p-kredit': { ek: 'h-kredit', tone: 'qizil', h: "Kredit to'lovlari o'z vaqtida, avtomatik", at: [[0, 'Kuzatuv', "Muddati kelgan kreditlar bo'yicha kartadagi mablag' o'zi tekshiriladi."], [.31, "Mablag' tushdi", "Kartaga pul tushishi bilan tizim buni ko'radi."], [.42, 'Avtomatik yechish', "Faqat qarz miqdori yechiladi, qolgani mijozda qoladi."], [.55, 'Bank nazorati', "Har bir amal tarixi saqlanadi, bank xodimi hammasini ko'radi."]] },
+    'p-antifraud': { ek: 'h-qalqon', nom: 'Qalqon', tone: 'tun', h: "Firibgarni pul ketmasidan oldin to'xtatadi", at: [[0, 'Jonli tekshiruv', "Har bir to'lov o'tayotgan paytda tekshiriladi."], [.22, "Bog'lanishlar", "Bir-biriga ulangan shubhali karta va hisoblar topiladi."], [.36, 'Sababi aniq', "To'lov nega to'xtagani oddiy tilda yoziladi."], [.6, 'Mijoz javobi', "Mijoz rad etsa, to'lov bekor bo'ladi va pul joyida qoladi."]] },
+    'p-hr': { ek: 'h-jamoa', nom: 'Jamoa', tone: 'qum', h: 'Kadrlar ishi boshidan oxirigacha bir joyda', at: [[0, 'Nomzod', "Arizalar yig'iladi, talabga moslari yuqorida turadi."], [.25, 'Suhbat', "Bo'sh vaqt topiladi va taklif yuboriladi."], [.49, 'Shartnoma', "Hujjat tayyorlanadi, xodim telefonida imzolaydi."], [.735, 'Ish haqi', "Oylik, mukofot va soliq hisoblanadi."]] }
   };
   function list() {
     var C = window.RonnaCatalog, by = {}; C.groups.forEach(function (g) { by[g.id] = g; });
-    return X.map(function (x) { var g = by[x[0]], c = ICH[x[0]], o = Object.assign({}, g, { ekran: x[1], eg: '' }); if (c) { if (c.title) { o.title = c.title; o.lead = c.lead; } o.tur = (c.title ? x[2] : Object.keys(c.tur)).map(function (id) { return [id, c.tur[id]]; }); return o; } o.tur = x[2].map(function (id) { var it = g.items.filter(function (i) { return i.id === id; })[0]; return it && [id, it.title]; }).filter(Boolean); return o; });
+    return X.map(function (x) { var g = by[x[0]], c = ICH[x[0]], o = Object.assign({}, g, { ekran: x[1], eg: '' }); if (c) { if (c.title) { o.title = c.title; o.lead = c.lead; if (c.qisqa) { o.short = c.qisqa; o.en = c.qisqa; } } o.tur = (c.title ? x[2] : Object.keys(c.tur)).map(function (id) { return [id, c.tur[id]]; }); return o; } o.tur = x[2].map(function (id) { var it = g.items.filter(function (i) { return i.id === id; })[0]; return it && [id, it.title]; }).filter(Boolean); return o; });
   }
   function menyu() {
     var nv = document.getElementById('nav'), l = nv && nv.querySelector('.rn-nav__links'); if (!l) return; var i = /iplar-ronna/.test(location.pathname) ? '../ichki/' : '/ichki/', u = /iplar-ronna-2\//.test(location.pathname) ? '&u=2' : '';
@@ -59,18 +59,26 @@
     var b = document.createElement('button'), d = document.createElement('div'); b.type = 'button'; b.className = 'xo-mb'; b.textContent = 'Menyu'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'xo-mn'); d.id = 'xo-mn'; d.hidden = true; d.innerHTML = h; (nv.querySelector('.ntools') || nv).appendChild(b); nv.appendChild(d);
     function yop(v) { d.hidden = !v; b.setAttribute('aria-expanded', v); } b.addEventListener('click', function () { yop(d.hidden); }); d.addEventListener('click', function () { yop(false); }); addEventListener('keydown', function (e) { if (e.key === 'Escape') yop(false); });
   }
+  // the order form as a clear white sheet: services are tiles with a drawing, the constellation of the R stands in its corner
+  var AI = ['M7 2h10v20H7zM11 18.500h2', 'M3 4h18v14H3zM3 8.500h18M9 22h6', 'M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5', 'M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z', 'M12 3l2 6.500 6.500 2.500-6.500 2.500L12 21l-2-6.500L3.500 12 10 9.500z', 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5M8 11l2.500 2.500L14.500 9', 'M3 4h18v12H11l-5 5v-5H3zM8 10h8'];
+  function ariza(n) {
+    var s = document.querySelector('#aloqa.yz-f'); if (!s) { if (n < 40) setTimeout(function () { ariza(n + 1); }, 100); return; } if (s.classList.contains('xo-f')) return; s.classList.add('xo-f');
+    var f = s.querySelector('.rb-form'), h = f.querySelector('.rb-form__h'), st = s.querySelector('.yz-st'), tg = f.querySelector('.rb-tags').closest('.rn-field'); if (st) { h.appendChild(st); } h.insertAdjacentHTML('beforeend', '');
+    h.after(tg); tg.querySelector('.rn-label').textContent = 'Sizga nima kerak?';
+    [].forEach.call(tg.querySelectorAll('.rn-tag'), function (b, i) { b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="' + (AI[i] || AI[6]) + '"/></svg>'); });
+  }
   function portfolio(after) {
     var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, C = window.RonnaCatalog, esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var sec = document.createElement('section'); sec.className = 'xo-port'; sec.id = 'mahsulotlar'; sec.setAttribute('aria-labelledby', 'xo-h');
     var L = C.portfolio.filter(function (p) { return P[p.id]; });
     sec.innerHTML = '<header class="xo-head"><h2 id="xo-h">Portfolio</h2><p>O\'zimiz ishlab chiqayotgan mahsulotlar. Tashkilotingiz jarayonlariga moslab joriy qilamiz.</p></header>' +
-      L.map(function (p) { var d = P[p.id]; return '<article class="xo-p xo-' + d.tone + '"><div class="xo-in"><div class="xo-t"><p class="xo-k"><b>' + esc(p.title) + '</b><span>' + (p.status === 'tayyor' ? 'Tayyor' : 'Tez orada') + '</span></p><h3>' + esc(d.h) + '</h3></div>' +
-        '<div class="xo-scr"></div><div class="xo-r"><ol>' + d.at.map(function (a) { return '<li><b>' + esc(a[1]) + '</b><span>' + esc(a[2]) + '</span></li>'; }).join('') + '</ol><a class="xo-b" href="#aloqa" data-xizmat="' + esc(p.tag) + '" data-note="' + esc('Mahsulot: ' + p.title) + '">Taklif so\'rash</a></div></div></article>'; }).join('');
+      L.map(function (p) { var d = P[p.id]; return '<article class="xo-p xo-' + d.tone + '"><div class="xo-in"><div class="xo-t"><p class="xo-k"><b>' + esc(d.nom || p.title) + '</b><span>' + (p.status === 'tayyor' ? 'Tayyor' : 'Tez orada') + '</span></p><h3>' + esc(d.h) + '</h3></div>' +
+        '<div class="xo-scr"></div><div class="xo-r"><ol>' + d.at.map(function (a) { return '<li><b>' + esc(a[1]) + '</b><span>' + esc(a[2]) + '</span></li>'; }).join('') + '</ol><a class="xo-b" href="#aloqa" data-xizmat="' + esc(p.tag) + '" data-note="' + esc('Mahsulot: ' + (d.nom || p.title)) + '">Taklif so\'rash</a></div></div></article>'; }).join('');
     after.parentNode.insertBefore(sec, after.nextSibling);
-    menyu();
+    menyu(); ariza(0);
     var A = [].slice.call(sec.querySelectorAll('.xo-p')), M = [], cur = -1, tk = 0, dead = false;
     function mark(i, f) { var d = P[L[i].id].at, k = 0; d.forEach(function (a, n) { if (f >= a[0]) k = n; }); var a = A[i]; if (a._k === k) return; a._k = k; [].forEach.call(a.querySelectorAll('.xo-r li'), function (e, n) { e.classList.toggle('on', n === k); }); }
-    function need(i) { if (!A[i] || M[i]) return; M[i] = RonnaEkran.mount(A[i].querySelector('.xo-scr'), { scene: RonnaEkran.id(L[i].id), still: RM, onTime: function (f) { mark(i, f); } }); mark(i, 0); }
+    function need(i) { if (!A[i] || M[i]) return; M[i] = RonnaEkran.mount(A[i].querySelector('.xo-scr'), { scene: RonnaEkran.id(P[L[i].id].ek), still: RM, onTime: function (f) { mark(i, f); } }); mark(i, 0); }
     function read() { tk = 0; if (dead) return; var H = innerHeight, r = sec.getBoundingClientRect(), n = -1; if (r.top < H * 2 && r.bottom > -H) { A.forEach(function (a, i) { var b = a.getBoundingClientRect(); if (b.top < H * .6 && b.bottom > H * .3) n = i; if (b.top < H * 1.8 && b.bottom > -H) need(i); }); }
       if (n !== cur) { if (M[cur]) M[cur].pause(); cur = n; if (M[n] && !RM) M[n].play(); } }
     function on() { if (!tk) tk = requestAnimationFrame(read); }
