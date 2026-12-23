@@ -30,3 +30,5 @@
 /* owner, 2026-12-23: no green in Iplar Ronna */
 :root{--yd:#fff;--yl:#0B0B0C;--yb:#3a3b42;--yr:rgba(255,255,255,.16);--dk:radial-gradient(90% 110% at 40% 20%,#2c2d32,#141417);--dr:#4a4b52}
 .xo-kul{--f:#fff;--bg:radial-gradient(80% 90% at 34% 78%,#71757e,#2f3238 74%)}
+.xo-mb{display:none}#xo-mn[hidden]{display:none!important}
+@media (max-width:900px){.xo-mb{display:block;min-height:40px;padding:0 15px;border:0;border-radius:99px;background:#26262a;color:#fff;font:700 15px var(--font-sans);cursor:pointer}#xo-mn{display:grid;margin-top:8px;padding:8px 20px 12px;border-radius:24px;background:#1B1C20}#xo-mn a{color:#fff;text-decoration:none;font-size:20px;font-weight:700;padding:14px 0;border-top:1px solid #34353b}#xo-mn a:first-child{border:0}#nav .ntools .rn-btn{display:none}}
