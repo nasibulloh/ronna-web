@@ -1,0 +1,75 @@
+.rk .rk-card{aspect-ratio:90/50}
+.rk-own{display:block!important}
+.v-art{position:absolute;inset:0;width:100%;height:100%}
+.v-ln{fill:none;stroke:url(#vg);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}.v-ln.thin{stroke-width:6;stroke:#E10014}.v-ln.hair{stroke-width:3.4;stroke:#E10014}
+.v-bar,.v-dot{fill:#E10014}.v-ring{stroke:#E10014}.v-gap{stroke:var(--face,#1f1e21)}.v-out{fill:none;stroke:currentColor;stroke-width:.9;opacity:.75}
+.v-front{position:absolute;inset:0;padding:8cqw;display:flex;flex-direction:column;justify-content:space-between}
+.v-front .rk-logo{height:8.2cqw}.v-front p{margin:0;font:500 3.5cqw/1.35 Manrope,sans-serif;opacity:.86}
+.v-back{position:absolute;inset:0;display:grid;grid-template-columns:1fr 34%}.v-who{padding:7.4cqw 2cqw 7.4cqw 7cqw;display:flex;flex-direction:column}
+.v-who b{font:700 5cqw/1.15 Manrope,sans-serif;letter-spacing:-.02em;white-space:nowrap}.v-who em{font:500 3.3cqw/1.4 Manrope,sans-serif;opacity:.72;margin-top:1.2cqw}
+.v-rows{margin-top:auto;display:grid;gap:1.3cqw;font:500 3.3cqw/1.2 Manrope,sans-serif}
+.v-qr{background:linear-gradient(150deg,#F5182B,#E10014 45%,#8A000C);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqw}.v-qr svg{width:68%}.v-qr small{font:600 2.7cqw/1 Manrope,sans-serif;color:#fff}
+.rk[data-look=qora]{--face:#2b2a2d}.rk[data-look=hoshiya]{--face:#1f1e21}.rk[data-look=marvarid]{--face:#FBF8F5}
+.rk[data-look=qora] .v-qr small,.rk .v-qr small{opacity:.95}
+.v-ln.white{stroke:#fff}.v-ln.tangle{stroke-width:5;stroke:#E10014}.v-pt{fill:currentColor}.v-cut{fill:currentColor;opacity:.9}
+.rk[data-look=oq]{--face:#fff}.rk[data-look=oq] .rk-card{background:#fff;color:#0B0B0C}
+.rk[data-look=oq] .rk-film{mix-blend-mode:multiply;opacity:.2;background:repeating-linear-gradient(115deg,#fff 0%,#ffd9dc 8%,#fff 16%,#ffe9e2 24%,#fff 36%)}
+.rk[data-look=qizil]{--face:#E10014}.rk[data-look=qizil] .rk-card{background:linear-gradient(135deg,#F5182B,#E10014 45%,#8A000C);color:#fff}
+.rk[data-look=qizil] .rk-film{mix-blend-mode:soft-light;opacity:.75;background:repeating-linear-gradient(115deg,#ff6a4a 0%,#ffe6cf 9%,#ff3b7a 18%,#7a0010 27%,#ff6a4a 36%)}
+.rk[data-look=qizil] .rk-logo rect{fill:#fff}.rk[data-look=qizil] .v-qr{background:rgba(0,0,0,.28)}
+.rk[data-look=qoramat] .rk-card{background:#0B0B0C}.rk[data-look=qoramat] .rk-film{opacity:.12}
+/* the mark draws itself once, when the card comes into view */
+.v-dr{fill:none;stroke:#fff;stroke-width:34;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.02;stroke-dashoffset:0}
+.rk-seen .v-dr{animation:v-draw 3.4s cubic-bezier(.45,.05,.3,1) backwards}
+@keyframes v-draw{from{stroke-dashoffset:1.02}}
+.rk[data-look=qizil] .v-art:not(.v-nat) stop{stop-color:#fff}
+/* two-sided card */
+.v-pair{cursor:pointer;outline-offset:4px}.v-pair .rk-card{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.v-pair .rk-bk{position:absolute;inset:0;transform:rotateY(180deg)}
+.v-pair .rk-plane{transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--fl,0deg)));transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+.v-pair.v-back-on{--fl:180deg}
+.v-b2{position:absolute;inset:0;padding:7cqw;display:flex;flex-direction:column}.v-b2 b{font:700 5.2cqw/1.15 Manrope,sans-serif;letter-spacing:-.02em;white-space:nowrap}.v-b2 em{font:500 3.3cqw/1.4 Manrope,sans-serif;opacity:.74;margin-top:1cqw}
+.v-q2{position:absolute;right:7cqw;top:7cqw;width:20cqw;filter:drop-shadow(0 0 .35cqw rgba(0,0,0,.12))}
+@media (prefers-reduced-motion:reduce){.v-dr{animation:none!important}}
+.rk-seen .v-dt{animation:v-dots 1.2s 2.2s ease-out backwards}@keyframes v-dots{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.v-dt{animation:none!important}}
+/* national cards: tones n1 main, n2 deep, n3 light, n4 the card itself */
+.v-natc[data-look=qoramat]{--face:#0B0B0C;--n1:#C80012;--n2:#5E0009;--n3:#F2E6DE;--n4:#0B0B0C;--r:#fff}
+.v-natc[data-look=qizil]{--face:#C80012;--n1:#8C000D;--n2:#5E0009;--n3:#FFD9D2;--n4:#D60013;--r:#fff}
+.v-natc[data-look=oq]{--face:#fff;--n1:#E10014;--n2:#8C000D;--n3:#FFE3DC;--n4:#fff;--r:#0B0B0C}
+.v-natc[data-look=oq] .rk-film{opacity:.12}.v-natc[data-look=qizil] .rk-film{opacity:.4}
+.n-halo{fill:none;stroke:var(--face);stroke-width:46;stroke-linecap:round;stroke-linejoin:round}
+.n-r{fill:none;stroke:var(--r);stroke-width:17;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.02}
+.rk-seen .n-r{animation:v-draw 3.4s cubic-bezier(.45,.05,.3,1) backwards}
+.v-q3{right:6.4cqw;top:50%;translate:0 -50%;width:20.5cqw;filter:drop-shadow(0 .6cqw 1.6cqw rgba(0,0,0,.4))}
+@media (prefers-reduced-motion:reduce){.n-r{animation:none!important}}
+.n-run{fill:none;stroke:#FF5A66;stroke-width:9;stroke-linecap:round;stroke-dasharray:.07 1.2;stroke-dashoffset:.08;animation:n-run 4.6s 3.4s cubic-bezier(.4,0,.5,1) infinite backwards;filter:drop-shadow(0 0 9px #ff2a3f)}
+@keyframes n-run{from{stroke-dashoffset:.08}70%,to{stroke-dashoffset:-1.02}}
+@media (prefers-reduced-motion:reduce){.n-run{display:none}}
+/* national cards in their own colours: set data-pal on the card (option pal) */
+.v-natc{--n5:var(--n4)}.v-natc[data-look=qoramat]{--n5:#1A0406}.v-natc[data-look=qizil]{--n5:#B80011}.v-natc[data-look=oq]{--n5:#FFF3EF}
+.v-natc[data-pal=xonatlas]{--face:#FBF4E4;--n1:#1F4FA8;--n2:#15120F;--n3:#F3B70E;--n4:#FBF4E4;--r:#D90015}
+.v-natc[data-pal=adras]{--face:#0E4F43;--n1:#F0B429;--n2:#A3184A;--n3:#FFF3DC;--n4:#0E4F43;--n5:#12695A;--r:#fff}
+.v-natc[data-pal=iroqi]{--face:#7A0A1C;--n1:#1B7F6B;--n2:#E8A317;--n3:#FFF1D6;--n4:#7A0A1C;--n5:#A5122B;--r:#fff}
+.v-natc[data-pal=zar]{--face:#4A0410;--n1:#D9A53A;--n2:#8C5A12;--n3:#FFE7A6;--n4:#4A0410;--r:#FFF6DF}
+.v-natc[data-pal=zar-kok]{--face:#0A1B3F;--n1:#D9A53A;--n2:#8C5A12;--n3:#FFE7A6;--n4:#0A1B3F;--r:#FFF6DF}
+.v-natc[data-pal=chust]{--face:#0B0B0C;--n1:#0B0B0C;--n3:#F6F2EA;--n4:#0B0B0C;--r:#E10014}
+.v-natc[data-pal] .rk-card{background:var(--face)!important}.v-natc[data-pal] .rk-film{opacity:.22}
+.n-hl{fill:none;stroke:var(--face);stroke-linecap:round;stroke-linejoin:round}.n-hf path{fill:var(--face);stroke:var(--face);stroke-width:15;stroke-linejoin:round}
+.n-ink{fill:var(--r)}.n-bar{fill:var(--bar,#E10014)}.n-rg{fill:none;stroke:var(--r);stroke-linecap:round;stroke-linejoin:round}
+.n-dots .v-pt{fill:var(--r)}.n-dots .v-dot{fill:var(--bar,#E10014)}.n-disc{fill:var(--face)}.n-c1{fill:none;stroke:var(--r);stroke-width:3}.n-c2{fill:none;stroke:var(--r);stroke-width:7;stroke-dasharray:.1 15.8;stroke-linecap:round}
+.v-natc[data-look=qizil]:not([data-pal]){--bar:#fff}
+.v-natc[data-pal=xonatlas]{--r:#15120F}
+.rk-seen .n-mark{animation:n-in 1.3s .25s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:660px 250px}@keyframes n-in{from{opacity:0;transform:scale(.9)}}
+@media (prefers-reduced-motion:reduce){.n-mark{animation:none!important}}
+
+/* Safari ignores backface-visibility on a face that holds masks and blended light: the hidden face is switched off half way through the turn */
+.v-pair .rk-card{transition:visibility 0s .3s}.v-pair .rk-card.rk-bk,.v-pair.v-back-on .rk-card:not(.rk-bk){visibility:hidden}.v-pair.v-back-on .rk-card.rk-bk{visibility:visible}
+
+.o-pl{fill:#E10014}
+
+/* neon tube: it catches light once, then breathes; a brighter pulse runs through the glass */
+.nr-r{stroke-dasharray:.10 1.4;stroke-dashoffset:.12;opacity:.95}
+.rk-seen .nr-g{animation:nr-on 1.5s steps(1) backwards,nr-br 4.6s 1.5s ease-in-out infinite}.rk-seen .nr-t{animation:nr-on 1.5s steps(1) backwards}.rk-seen .nr-r{animation:nr-run 5.2s 1.6s cubic-bezier(.45,.1,.4,1) infinite backwards}
+@keyframes nr-on{0%{opacity:.12}14%{opacity:1}20%{opacity:.2}34%{opacity:.9}40%{opacity:.35}58%{opacity:1}}@keyframes nr-br{50%{opacity:.78}}@keyframes nr-run{from{stroke-dashoffset:.12}75%,to{stroke-dashoffset:-1.12}}
+@media (prefers-reduced-motion:reduce){.nr-r{display:none}.nr-g,.nr-t{animation:none!important}}
