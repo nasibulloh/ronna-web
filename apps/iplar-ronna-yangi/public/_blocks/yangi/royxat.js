@@ -1,29 +1,32 @@
-/* Ronna block: yangi/royxat (owner's yes, 2026-12-24): the ten services in four directions. The only source for the new home and for /yangi-xizmat/<id>/.
+/* Ronna block: yangi/royxat (owner's yes, 2026-12-24): twelve services: our main work (web, mobile, ERP and CRM, HRM) comes first under its own name. The only source for the new home and for /yangi-xizmat/<id>/.
    ich: [name, one plain sentence, view]; view = ['tur', drawing, product, step?] (../tur) or ['ek', scene] (../ekran). Load after tur/matn.js and tur/uy.js, before xona/block.js. */
 (function () {
   'use strict';
   var T = window.RonnaTur, Y = window.RonnaYangi = {};
-  Y.yon = ['Boshlash', 'Yaratish', 'Aqlli qilish', 'Ishonchli ishlatish'];
+  Y.yon = ['Maslahat', 'Yaratish', 'Aqlli qilish', 'Ishonchli ishlatish'];
   Y.X = [
-    { id: 'konsalting', y: 0, nom: 'IT konsalting', gap: "Ishingizni o'rganamiz va nimadan boshlashni aniq ko'rsatamiz.", uy: ['konsalt', 0], ich: [
-      ['Tizim auditi', "Qaysi ish qo'lda, qaysi biri tizimda ekani bitta xaritada ko'rinadi.", ['tur', 'konsalt', 0, 1]],
-      ['Raqamlashtirish rejasi', "Eng foydali ish birinchi turadi, shart bo'lmagani keyinga qoladi.", ['tur', 'konsalt', 0, 2]],
-      ['Texnik topshiriq', "Dastur nima qilishi oddiy tilda yoziladi, keyin tortishuv chiqmaydi.", ['tur', 'konsalt', 0, 3]],
-      ['Arxitektura', "Hamma bo'lim bitta bazaga ulanadi va bir xil raqamni ko'radi.", ['tur', 'konsalt', 0, 4]]] },
-    { id: 'dastur', y: 1, nom: "Dasturiy ta'minot", gap: "Sayt, mobil ilova va platformalar, aynan sizning ishingizga moslab.", uy: ['veb', 0], ich: [
+    { id: 'veb', y: 1, nom: 'Veb-saytlar', gap: "Kompaniya sayti, onlayn do'kon va mijoz kabineti.", uy: ['veb', 0], ich: [
       ["Onlayn do'kon", "Tanlash, to'lov va yetkazish bitta joyda.", ['tur', 'veb', 0]],
       ['Korporativ sayt', "Kompaniyangizni tanitadi va arizalarni qabul qiladi.", ['tur', 'veb', 1]],
-      ['Mobil ilova', "iPhone va Android uchun. Buyurtma holati telefonda ko'rinadi.", ['tur', 'mobil', 1]],
+      ['Bron qilish', "Mijoz bo'sh joy va vaqtni o'zi tanlaydi.", ['tur', 'veb', 2]],
       ['Marketpleys', "Ko'p sotuvchi bitta maydonda, har birining o'z kabineti bor.", ['ek', 'n-market']],
-      ['Telegram Mini App', "Do'kon Telegram ichida ochiladi, ilova o'rnatish shart emas.", ['tur', 'mobil', 2]],
       ['Startap uchun MVP', "G'oyani sinash uchun eng kerakli qismidan boshlaymiz.", ['ek', 'startap']]] },
-    { id: 'biznes', y: 1, nom: 'Biznes tizimlari', gap: "Savdo, ombor, xodimlar va hujjatlar bitta tizimda yuradi.", uy: ['erp', 1], ich: [
+    { id: 'mobil', y: 1, nom: 'Mobil ilovalar', gap: "iPhone va Android uchun ilovalar hamda Telegram ichidagi do'konlar.", uy: ['mobil', 1], ich: [
+      ['Yetkazib berish', "Mijoz va kuryer bitta buyurtmani bir vaqtda ko'radi.", ['tur', 'mobil', 1]],
+      ["To'lov va o'tkazma", "Pul o'tkazish bir necha bosishda tugaydi.", ['tur', 'mobil', 0]],
+      ['Telegram Mini App', "Do'kon Telegram ichida ochiladi, ilova o'rnatish shart emas.", ['tur', 'mobil', 2]]] },
+    { id: 'erp', y: 1, nom: 'ERP va CRM', gap: "Mijoz, savdo, ombor va moliya bitta tizimda yuradi.", uy: ['erp', 1], ich: [
       ['CRM', "Har bir mijoz va kelishuv qaysi bosqichda ekani ko'rinib turadi.", ['tur', 'erp', 1]],
       ['ERP', "Savdo, xarid, ombor va moliya bitta bazada ishlaydi.", ['ek', 'tizim']],
-      ['HRM', "Ishga olish, ta'til va oylik bitta joyda.", ['tur', 'erp', 0]],
       ['Ombor', "Nima bor, nima tugayapti, har kuni aniq.", ['tur', 'erp', 2]],
       ["O'quv markazi tizimi", "Guruhlar, to'lovlar va davomat bitta ekranda.", ['tur', 'erp', 3]],
       ['Elektron hujjat', "Kelishish va imzolash qog'ozsiz o'tadi.", ['ek', 'n-edo']]] },
+    { id: 'hrm', y: 1, nom: 'HRM', gap: "Ishga olishdan oylikkacha xodimlar bilan bog'liq hamma ish bitta tizimda.", uy: ['erp', 0], ich: [
+      ['Ishga olish', "Hamma rezyume bitta ro'yxatga tushadi, mosi yuqorida turadi.", ['tur', 'erp', 0, 1]],
+      ['Suhbat', "Vaqt belgilanadi, savol va baholar bir joyda qoladi.", ['tur', 'erp', 0, 2]],
+      ['Hujjatlar', "Shartnoma va buyruq to'ldiriladi, elektron imzolanadi.", ['tur', 'erp', 0, 3]],
+      ["Davomat va ta'til", "Ariza yozish va tasdiqlash telefonda o'tadi.", ['tur', 'erp', 0, 4]],
+      ['Oylik', "Ish kuni, mukofot va soliq hisoblanadi.", ['tur', 'erp', 0, 5]]] },
     { id: 'integratsiya', y: 1, nom: 'Integratsiya', gap: "Ishlab turgan dasturlaringiz qoladi, ular orasida ma'lumot o'zi yuradi.", uy: ['ulash', 0], ich: [
       ['1C bilan ulash', "Savdo, qoldiq va hisob-faktura ikki marta yozilmaydi.", ['tur', 'ulash', 0]],
       ["Bank va to'lov tizimlari", "To'lov kelsa, buyurtma holati o'zi o'zgaradi.", ['tur', 'ulash', 1]],
@@ -64,7 +67,12 @@
       ['Eski tizimni yangilash', "Dastur yangilanadi, ma'lumot joyida qoladi.", ['tur', 'yordam', 0, 1]],
       ['Testlash', "Xatoni mijozdan oldin topib, tuzatamiz.", ['tur', 'yordam', 0, 2]],
       ['Texnik yordam', "Savol yozasiz, muammo topilib hal qilinadi.", ['tur', 'yordam', 0, 3]],
-      ['Tezlikni oshirish', "Sekin ochiladigan sahifalar tezlashadi.", ['tur', 'yordam', 0, 4]]] }
+      ['Tezlikni oshirish', "Sekin ochiladigan sahifalar tezlashadi.", ['tur', 'yordam', 0, 4]]] },
+    { id: 'konsalting', y: 0, nom: 'IT konsalting', gap: "Ishingizni o'rganamiz va nimadan boshlashni aniq ko'rsatamiz.", uy: ['konsalt', 0], ich: [
+      ['Tizim auditi', "Qaysi ish qo'lda, qaysi biri tizimda ekani bitta xaritada ko'rinadi.", ['tur', 'konsalt', 0, 1]],
+      ['Raqamlashtirish rejasi', "Eng foydali ish birinchi turadi, shart bo'lmagani keyinga qoladi.", ['tur', 'konsalt', 0, 2]],
+      ['Texnik topshiriq', "Dastur nima qilishi oddiy tilda yoziladi, keyin tortishuv chiqmaydi.", ['tur', 'konsalt', 0, 3]],
+      ['Arxitektura', "Hamma bo'lim bitta bazaga ulanadi va bir xil raqamni ko'radi.", ['tur', 'konsalt', 0, 4]]] }
   ];
   Y.top = function (id) { return Y.X.filter(function (x) { return x.id === id; })[0]; };
   // drawings that have no page of their own in /tur/
@@ -73,7 +81,7 @@
 
   var LIVE = /\/ronna-web\//.test(location.pathname);
   Y.manzil = function (id, k) { return (Y.ildiz || (LIVE ? '../yangi-xizmat/' : '/yangi-xizmat/')) + id + '/' + (k == null || k === '' ? '' : '#' + k); };
-  // the home blocks ask RonnaTur for their list, sheets and addresses: here they get the ten services
+  // the home blocks ask RonnaTur for their list, sheets and addresses: here they get these services
   if (T.uyga) {
     var uyga = T.uyga; Y.jonli = uyga;
     T.uyga = function (L, id) { var x = Y.top(id); if (!x) return uyga(L, id); var r = uyga(L, x.uy[0], { m: x.uy[1], ms: x.uy[0] === 'yordam' ? 4200 : 3600 }); L.lastChild.setAttribute('data-xiz', id); return r; };
