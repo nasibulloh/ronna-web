@@ -21,7 +21,7 @@
     video: ['tur/video'],
     bank: ['tur/bank'],
     himoya: ['ekran/block', 'ekran/malumot', 'ekran/malumot2', 'ekran/malumot3', 'ekran/block2', 'ekran/block3', 'ekran/block5', 'ekran/block7', 'ekran/block8', 'ekran/block12', 'tur/sahna', 'tur/himoya'],
-    tahlil: N.concat(['tur/tahlil'])
+    tahlil: ['ekran/malumot2', 'tur/tahlil']
   };
 
   T.matn = {
