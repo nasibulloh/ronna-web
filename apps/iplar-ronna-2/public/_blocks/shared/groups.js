@@ -124,6 +124,7 @@
     function layer() { var d = document.createElement('div'); d.className = 'rg-layer'; host.appendChild(d); return d; }
     function fill(L, spec) {
       L.innerHTML = ''; L.scene = null; L.kind = null;
+      if (spec.ekran && window.RonnaEkran) { L.kind = 'ekran'; L.classList.add('rg-ekran'); L.scene = RonnaEkran.mount(L, { scene: RonnaEkran.id(spec.ekran), orta: spec.orta, still: reduced() }); return; }   // a whole working product screen (../ekran), only where a page asks for it
       var P = spec.pic && pic(spec.pic);
       if (P && !spec.noPic) {
         L.kind = 'pic';
@@ -158,7 +159,7 @@
       if (same) { m.spec.label = spec.label; return; }
       // a group with no picture showing the same scene: keep the running scene
       if (m.cur && m.cur.kind === 'scene' && !pic(spec.pic) && m.spec && sceneName(m.spec.scene) === sceneName(spec.scene) && !m.cur.pending) { m.spec = spec; return; }
-      m.spec = { pic: spec.pic, scene: spec.scene, label: spec.label };
+      m.spec = { pic: spec.pic, scene: spec.scene, label: spec.label, ekran: spec.ekran, orta: spec.orta };
       var old = m.cur, L = layer();
       fill(L, m.spec);
       m.cur = L;

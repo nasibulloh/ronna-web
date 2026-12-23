@@ -12,6 +12,11 @@ def shared(P):
     for d in ('body','shared','catalog','scenes','deck','ring','path','portfolio','search','almashuv','koinot','yulduz','sayt'):
         for f in os.listdir(f'{S}/_blocks/{d}'):
             if re.fullmatch(r'[\w-]+\.(js|css)',f) and not f.startswith('_'): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
+    if 'iplar-ronna' in P or 'xizmatlar' in P:   # working product screens: only where they are used
+        for d in ('ekran','xona'):
+            for f in os.listdir(f'{S}/_blocks/{d}'):
+                if re.fullmatch(r'[\w-]+\.(js|css)',f): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
+        for f in os.listdir(f'{S}/_blocks/ekran/rasm'): cp(f'{S}/_blocks/ekran/rasm/{f}',f'{P}/_blocks/ekran/rasm/{f}')
     cp(f'{S}/_blocks/pics/pics.js',f'{P}/_blocks/pics/pics.js')
     for f in ('tokens.css','bundle.css','bundle.js'): cp(f'{S}/_ds/{f}',f'{P}/_ds/{f}')
     # preview build: the contacts are samples, so nothing is sent anywhere
@@ -29,6 +34,7 @@ def page(app,name,src,title):
     if "forma: 'yulduz'" not in h: h,k=re.subn(r"(RonnaBody\.mount\([^{\n]*\{)",r"\1 forma: 'yulduz',",h); assert k==1,(name,'forma')
     if not sub and 'yulduz/block.js' not in h: i=h.index('<script type="module"'); h=h[:i]+f'<link rel="stylesheet" href="{up}_blocks/yulduz/block.css">\n<script src="{up}_blocks/yulduz/block.js"></script>\n'+h[i:]
     if not sub: h,k=re.subn(r"categories: '\w+'","categories: '%s'"%('almashuv' if name=='namuna' or name.endswith('-2') else 'deck'),h); assert k==1,(name,k)
+    if name=='iplar-ronna': h=h.replace("step: 'almashuv' === 'deck'","step: 'deck' === 'deck'")
     head=re.search(r'<head>(.*?)</head>',h,re.S).group(1); body=re.search(r'<body([^>]*)>(.*)</body>',h,re.S); battr,body=body.group(1),body.group(2); hattr=re.search(r'<html([^>]*)>',h).group(1)
     css='\n'.join(re.findall(r'<style[^>]*>(.*?)</style>',head,re.S)); steps=[]; mod=None
     def take(m):

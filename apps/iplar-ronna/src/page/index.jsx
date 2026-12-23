@@ -9,6 +9,10 @@ const steps = [
   { code: s0 },
   { src: './_blocks/yulduz/block.js' },
   { code: s2 },
+  { src: './_blocks/catalog/catalog.js' },
+  { src: './_blocks/ekran/block.js' },
+  { src: './_blocks/ekran/block2.js' },
+  { src: './_blocks/xona/block.js' },
   { src: './_ds/bundle.js' },
   { src: './_blocks/body/body.js' },
   { load: () => import('./engine.js') }

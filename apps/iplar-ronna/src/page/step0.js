@@ -1,6 +1,7 @@
 /* opening text from _blocks/shared/copy.js (same words on every design); Signal only decides line breaks and accents */
 (function () {
   var C = window.RonnaCopy; if (!C) return;
+  C.slogan = "Qiyini bizga. Osoni sizga."; C.hero = C.hero.slice(0, 3).concat([{ h: C.slogan, s: '', cta: true }]);
   var E = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var AR = ' <span class="rn-ar">→</span>';
   // two lines, broken near the middle; the second line carries Signal's accent

@@ -49,7 +49,7 @@
     var hp = headParts(g), look = 'v' + (i % LOOKS);
     var num = '<div class="rb-deck__num"><i></i>' + pad(i + 1) + (g.en ? '<span class="rb-deck__en">' + esc(g.en) + '</span>' : '') + '</div>';   // en: the professional name, small
     var head = '<h3 class="rb-deck__h">' + esc(hp[0]) + (hp[1] ? '<span style="--l2:' + hp[1].length + '">' + esc(hp[1]) + '</span>' : '') + '</h3>';
-    var lead = '<p class="rb-deck__lead">' + esc(g.lead) + '</p>' + (g.eg ? '<p class="rb-deck__eg"><b>Masalan:</b> ' + esc(g.eg) + '</p>' : '');   // eg: examples in client words
+    var lead = '<p class="rb-deck__lead">' + esc(g.lead) + '</p>' + (g.eg ? '<p class="rb-deck__eg"><b>Masalan:</b> ' + esc(g.eg) + '</p>' : '') + (g.tur ? '<div class="xo-tur" aria-label="Xizmat turlari">' + g.tur.map(function (s) { return '<button type="button" data-enter="' + esc(g.id) + '" data-item="' + esc(s[0]) + '">' + esc(s[1]) + '</button>'; }).join('') + '</div>' : '');   // eg: examples in client words
     var cta = '<div class="rb-deck__cta"><button type="button" class="rn-btn rn-btn--primary rb-deck__in" data-enter="' + esc(g.id) + '">Batafsil <span class="rn-ar">→</span></button></div>';
     var dark = look === 'v1' && P && P.forceDark;   // v1 follows the page theme unless opts.followTheme === false
     return '<article class="rb-deck__panel rb-deck__panel--' + look + '" data-i="' + i + '" data-g="' + esc(g.id) + '" aria-label="' + esc(g.title) + '" style="--lw:' + longest(g.title) + ';--tl:' + g.title.length + '"' + (dark ? ' data-theme="dark"' : '') + '>' +
@@ -91,7 +91,7 @@
 
   function build(root, opts, api) {
     var G = window.RonnaGroups;
-    var P = G.plan({ order: opts.order, main: opts.main, rest: opts.rest }); P.forceDark = opts.followTheme === false;   // default: every panel follows the page theme
+    var P = opts.list ? { chapter: null, main: opts.list, rest: [], seq: opts.list } : G.plan({ order: opts.order, main: opts.main, rest: opts.rest }); P.forceDark = opts.followTheme === false;   // default: every panel follows the page theme
     var list = P.seq, N = list.length, STOPS = G.stops(P), S = STOPS.length;
     var sec = root;
     if (!root.classList.contains('rb-deck')) {
@@ -100,7 +100,7 @@
       sec.className = 'rb-deck';
       root.appendChild(sec);
     }
-    sec.classList.add('rn');
+    sec.classList.add('rn'); if (list[0].ekran) sec.classList.add('rb-deck--ek');
     if (opts.theme === 'light' || opts.theme === 'dark') sec.setAttribute('data-theme', opts.theme);
     var showIntro = opts.intro !== false;
     var allHref = opts.allHref || '';   // no link by default: the solutions page does not exist yet
@@ -127,7 +127,7 @@
     /* media: picture first, live scene as fallback; created when a panel comes near */
     var sws = panels.map(function (p) { return p.querySelector('.rb-deck__sw'); });
     var medias = panels.map(function () { return null; });
-    function spec(i) { var g = list[i], first = g.items[0] || {}; return { pic: G.picKey(g), scene: g.scene || first.scene, label: g.title }; }
+    function spec(i) { var g = list[i], first = g.items[0] || {}; return { pic: G.picKey(g), scene: g.scene || first.scene, label: g.title, ekran: g.ekran, orta: 1 }; }
     function ensure(i) {
       if (i < 0 || i >= N || medias[i]) return;
       medias[i] = G.media(sws[i], { start: .45, lazy: false, sizes: '(max-width: 820px) 100vw, 60vw', spec: spec(i) });
@@ -137,7 +137,7 @@
     function onClick(e) {
       if (jump && jump.el.contains(e.target)) return;
       var en = e.target.closest('[data-enter]');
-      if (en && sec.contains(en)) { var pn = en.closest('.rb-deck__panel'); G.enter(en.getAttribute('data-enter'), { from: en.classList.contains('rb-deck__sw') ? pn.querySelector('.rb-deck__in') : en, y: yOf ? yOf(+pn.getAttribute('data-i')) : null }); return; }
+      if (en && sec.contains(en)) { var pn = en.closest('.rb-deck__panel'); G.enter(en.getAttribute('data-enter'), { item: en.getAttribute('data-item') || undefined, from: en.classList.contains('rb-deck__sw') ? pn.querySelector('.rb-deck__in') : en, y: yOf ? yOf(+pn.getAttribute('data-i')) : null }); return; }
       var b = e.target.closest('[data-xizmat]');
       if (b && sec.contains(b)) {
         e.preventDefault();
