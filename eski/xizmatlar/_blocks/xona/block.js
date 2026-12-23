@@ -8,7 +8,7 @@
     ['veb', 'veb', ['site', 'shop', 'market', 'web', 'b2b', 'edu']],
     ['tizim', 'tizim', ['crm', 'erp', 'hr', 'logis', 'factory', 'clinic']],
     ['avto', 'avto', ['workflow', 'edo', 'contracts', 'integr', 'paygate', 'control']],
-    ['ai', 'x-agent', ['agent', 'jarayon', 'koz', 'kod', 'mcp', 'dala']],
+    ['ai', 'x-agent', ['agent', 'jarayon', 'koz', 'kod', 'energiya', 'dala']],
     ['malumot', 'malumot', ['bi', 'mktstat', 'dwh']],
     ['backend', 'backend', ['api', 'integr', 'highload', 'dbase', 'legacy']],
     ['infra', 'infra', ['cloud', 'devops', 'watch', 'network']],
@@ -19,7 +19,7 @@
   ];
   // services that have an inner page of their own (../ichki): kinds are topics of that page
   var ICH = {
-    ai: { title: "Sun'iy intellekt va avtomatlashtirish", lead: "Tashkilotning ichki ishlarini bajaradigan, tizimlarni boshqaradigan va kamera, ovoz, hujjatlarni tahlil qiladigan AI yechimlar.", tur: { agent: 'AI agentlar', jarayon: 'Ichki jarayonlar', koz: 'Video nazorat', kod: 'Dasturlashni avtomatlashtirish', mcp: 'MCP server', dala: "Qishloq xo'jaligi" } },
+    ai: { title: "Sun'iy intellekt va avtomatlashtirish", lead: "Tashkilotning ichki ishlarini bajaradigan, tizimlarni boshqaradigan va kamera, ovoz, hujjatlarni tahlil qiladigan AI yechimlar.", tur: { agent: 'AI agentlar', jarayon: 'Ichki jarayonlar', koz: 'Video nazorat', kod: 'Dasturlashni avtomatlashtirish', energiya: 'Shahar va energiya', dala: "Qishloq xo'jaligi" } },
     xavfsizlik: { title: 'Axborot xavfsizligi va antifraud', lead: "Tizim, ma'lumot va to'lovlarni himoya qilamiz: hujum va firibgarlik zarar yetkazishidan oldin to'xtatiladi.", tur: { antifraud: 'Antifraud', hujum: 'Hujumdan himoya', kirish: 'Kirish nazorati', tekshiruv: 'Xavfsizlik tekshiruvi' } }
   };
   function och(x, id) { var two = /iplar-ronna-2\//.test(location.pathname), live = /iplar-ronna/.test(location.pathname); location.href = (live ? '../ichki/' : '/ichki/') + '?x=' + x + (two ? '&u=2' : '') + (id ? '#' + id : ''); }
