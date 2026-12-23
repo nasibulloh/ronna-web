@@ -3,20 +3,14 @@ import { useState } from 'react';
 import { start } from './start.jsx';
 
 const DESIGNS = [
-  { id: 'signal', name: 'Signal', yangi: 1, text: "Tuzatildi: tiniq, chetlari qirqilmaydi, R oxirigacha turadi. Xizmatlar ustma-ust kartalarda." },
-  { id: 'signal-2', name: 'Signal 2', yangi: 1, text: "Kirish sahnasi Signal bilan bir xil. Xizmatlar burchakdan uchib kelib almashadi." },
-  { id: 'galaktika-b', name: 'Galaktika B', yangi: 1, text: "Kamera qora tuynukka uchib kiradi. Xizmatlar Oqim 2 dagidek almashadi, keyin sohalar, portfolio va jarayon." },
-  { id: 'oqim', name: 'Oqim', text: "Sariq nur oqimi. Mijozning muammolari nurga kiradi, oxirida yechilgan holda chiqadi." },
-  { id: 'oqim-2', name: 'Oqim 2', text: "Kirish sahnasi Oqim bilan bir xil. Xizmatlar burchakdan uchib kelib almashadi, xona rangi o'zgaradi." },
+  { id: 'signal', name: 'Signal', text: "Yorug'lik oqimi tezlashadi va joyida R belgisini yig'adi." },
+  { id: 'signal-iplar', name: 'Signal Iplar', text: "Iplar girdobga kiradi, to'rt oqimga ajraladi va R harfini chizadi." },
+  { id: 'signal-girdob', name: 'Signal Girdob', text: 'Nur girdobi ichidan uchib o\'tiladi, oxirida R yonadi.' },
+  { id: 'signal-tolqin', name: "Signal To'lqin", text: "Nurdan yasalgan to'lqinlar ko'tarilib, R ga aylanadi." },
+  { id: 'oqim', name: 'Oqim', text: "Oltin nur oqimi: vazifalar kiradi, tayyor yechim bo'lib chiqadi." },
   { id: 'galaktika', name: 'Galaktika', text: "Galaktika, qora tuynuk va zarrachalardan yig'ilgan Ronna." },
   { id: 'galaktika-a', name: 'Galaktika A', text: 'Qora tuynukdan boshlanadi, shakllar almashib boradi.' },
-  { id: 'signal-iplar', name: 'Signal Iplar', yangi: 1, text: "Eng birinchi Signal: iplar girdobga kiradi, to'rtga ajraladi va R harfini chizadi." },
-  { id: 'tuynuk', name: 'Tuynuk', yangi: 1, text: "Qora tuynuk atrofidagi nur daryosi. Halqa kichrayib Ronna so'zidagi «o» harfiga aylanadi." },
-  { id: 'koinot', name: 'Koinot', yangi: 1, text: "Har bir xizmat yulduzlardan yig'iladi: galaktika, tishli g'ildirak, telefon. Sohalar, portfolio va jarayon ham bor." },
-  { id: 'galaktika-signal', name: 'Galaktika Signal', yangi: 1, text: "Galaktika B ning nusxasi, animatsiyasi Signal uslubida: nur chiziqlaridan galaktika, tuynuk va Ronna." },
-  { id: 'signal-sayyora', name: 'Signal Sayyora', yangi: 1, text: "Nur chiziqlari halqali sayyora atrofida aylanadi, keyin R ga yig'iladi." },
-  { id: 'signal-girdob', name: 'Signal Girdob', yangi: 1, text: "Nur girdobi ichidan uchib o'tiladi, oxirida R chiqadi." },
-  { id: 'signal-tolqin', name: "Signal To'lqin", yangi: 1, text: "Nurdan yasalgan tog'dek to'lqinlar ko'tariladi va R ga aylanadi." }
+  { id: 'galaktika-b', name: 'Galaktika B', text: 'Kamera qora tuynuk ichiga uchib kiradi.' }
 ];
 
 function Bosh() {
@@ -27,8 +21,10 @@ function Bosh() {
       <div className="top"><h1>Dizaynlar</h1>
         <div className="sw" role="group" aria-label="Rejim">{[['dark', 'Qora'], ['light', 'Oq']].map(([k, t]) => <button key={k} aria-pressed={theme === k} onClick={() => setTheme(k)}>{t}</button>)}</div>
       </div>
+      <p className="iz">Har dizayn ikki holatda: <b>Varaq</b>da xizmatlar qog'ozdek ustma-ust tushadi, <b>Almashuv</b>da uchib kelib almashadi.</p>
       <ul>{DESIGNS.map(d => (
-        <li key={d.id}><a href={`./${d.id}/?theme=${theme}`}><img src={`./bosh/${d.id}.jpg`} alt="" width="1280" height="760" loading="lazy" /><h2>{d.name}{d.yangi && <em>Yangi</em>}</h2><p>{d.text}</p></a></li>
+        <li key={d.id}><a className="im" href={`./${d.id}/?theme=${theme}`}><img src={`./bosh/${d.id}.jpg`} alt="" width="1280" height="760" loading="lazy" /></a><h2>{d.name}</h2><p>{d.text}</p>
+          <div className="two" role="group" aria-label={`${d.name}: xizmatlar o'tishi`}><a href={`./${d.id}/?theme=${theme}`}>Varaq</a><a href={`./${d.id}-2/?theme=${theme}`}>Almashuv</a></div></li>
       ))}</ul>
     </main>
   );

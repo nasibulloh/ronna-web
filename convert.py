@@ -1,7 +1,9 @@
 """Turns the five reviewed static designs into five separate React apps (apps/<id>). Source: ../sites. Run again after a design changes."""
 import re, os, shutil, json
 R=os.path.dirname(os.path.abspath(__file__)); S=os.path.join(R,'..','sites')
-D={'signal':('signal-v2','Signal'),'signal-2':('signal-v2','Signal 2'),'signal-iplar':('signal-v3/iplar','Signal Iplar'),'signal-sayyora':('signal-v3/sayyora','Signal Sayyora'),'signal-girdob':('signal-v3/girdob','Signal Girdob'),'signal-tolqin':('signal-v3/tolqin','Signal Tolqin'),'galaktika-signal':('signal-v3/galaktika','Galaktika Signal'),'tuynuk':('signal-v3/ufq','Tuynuk'),'koinot':('galaxy-v3/variants/b-2','Koinot'),'galaktika':('galaxy-v3/live','Galaktika'),'galaktika-a':('galaxy-v3/variants/a','Galaktika A'),'galaktika-b':('galaxy-v3/variants/b','Galaktika B'),'oqim':('oqim-v3','Oqim'),'oqim-2':('oqim-v3','Oqim 2'),'batafsil':('batafsil','Batafsil')}
+# every design exists in two states: <id> = services as sheets of paper stacking (deck), <id>-2 = services flying in and changing (almashuv)
+B={'signal':('signal-v2','Signal'),'signal-iplar':('signal-v3/iplar','Signal Iplar'),'signal-girdob':('signal-v3/girdob','Signal Girdob'),'signal-tolqin':('signal-v3/tolqin','Signal Tolqin'),'oqim':('oqim-v3','Oqim'),'galaktika':('galaxy-v3/live','Galaktika'),'galaktika-a':('galaxy-v3/variants/a','Galaktika A'),'galaktika-b':('galaxy-v3/variants/b','Galaktika B')}
+D={k+x:(v[0],v[1]+(' 2' if x else '')) for k,v in B.items() for x in ('','-2')}; D['batafsil']=('batafsil','Batafsil')
 A=os.path.join(R,'apps')
 def cp(a,b):
     os.makedirs(os.path.dirname(b),exist_ok=True); shutil.copy2(a,b)
@@ -23,9 +25,7 @@ def page(app,name,src,title):
     h=open(f'{S}/{src}/index.html').read(); out=f'{A}/{app}/src/{name if sub else "page"}'; os.makedirs(out,exist_ok=True)
     h=re.sub(r'(\.\./)+(_blocks|_ds)/',up+r'\2/',h).replace('../../live/app-icon.svg','app-icon.svg').replace('../signal-v2/app-icon.svg','../app-icon.svg' if sub else 'app-icon.svg').replace('../signal-v2/','../')
     h=h.replace('href="../app-icon.svg"','href="app-icon.svg"') if not sub else h
-    if name=='signal-2': assert h.count("categories: 'deck'")==1; h=h.replace("categories: 'deck'","categories: 'almashuv'")   # same opening, the other service change
-    if name=='koinot': assert h.count("categories: 'almashuv'")==1; h=h.replace("categories: 'almashuv'","categories: 'koinot'")   # same opening as Galaktika B, services as star-dust shapes
-    if name=='oqim-2': assert h.count("categories: 'ring'")==1; h=h.replace("categories: 'ring'","categories: 'almashuv'")   # same opening, the jacket-style service change
+    if not sub: h,k=re.subn(r"categories: '\w+'","categories: '%s'"%('almashuv' if name.endswith('-2') else 'deck'),h); assert k==1,(name,k)
     head=re.search(r'<head>(.*?)</head>',h,re.S).group(1); body=re.search(r'<body([^>]*)>(.*)</body>',h,re.S); battr,body=body.group(1),body.group(2); hattr=re.search(r'<html([^>]*)>',h).group(1)
     css='\n'.join(re.findall(r'<style[^>]*>(.*?)</style>',head,re.S)); steps=[]; mod=None
     def take(m):
@@ -50,7 +50,7 @@ def page(app,name,src,title):
     for i,x in enumerate(steps):
         if 'code' in x: f=f'step{i}.js'; open(f'{out}/{f}','w').write(x.pop('code').strip()+'\n'); x['file']=f
     open(f'{out}/style.css','w').write(css+'\n'.join(css_extra)); open(f'{out}/markup.html','w').write(markup.strip()+'\n')
-    eng={'galaktika':'galaxy-v3/live/journey.js','galaktika-a':'galaxy-v3/variants/morph.js','galaktika-b':'galaxy-v3/variants/b/journey.js','koinot':'galaxy-v3/variants/b/journey.js','galaktika-b-2':'galaxy-v3/variants/b/journey.js','signal-sayyora':'signal-v3/engine.js','signal-girdob':'signal-v3/engine.js','signal-tolqin':'signal-v3/engine.js','galaktika-signal':'signal-v3/engine.js','signal-iplar':'signal-v3/iplar.js','tuynuk':'signal-v3/ufq.js'}.get(name)
+    eng={'galaktika':'galaxy-v3/live/journey.js','galaktika-a':'galaxy-v3/variants/morph.js','galaktika-b':'galaxy-v3/variants/b/journey.js','signal-girdob':'signal-v3/engine.js','signal-tolqin':'signal-v3/engine.js','signal-iplar':'signal-v3/iplar.js'}.get(re.sub('-2$','',name))
     if eng:
         e=open(f'{S}/{eng}').read(); e,k=re.subn(r"import\('https://cdn\.jsdelivr\.net/npm/lenis@[^']+'\)","import('lenis')",e); assert k==(0 if 'signal-v3' in eng else 1); open(f'{out}/engine.js','w').write(e)
     imp=[f"import {'s%d'%i} from './{x['file']}?raw';" for i,x in enumerate(steps) if 'file' in x]

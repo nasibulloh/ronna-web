@@ -1,0 +1,66 @@
+<picture id="first" aria-hidden="true"><source media="(max-width:767px)" srcset="posters/h1.webp"><img src="posters/h0.webp" alt="" fetchpriority="high"></picture>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="poster" hidden aria-hidden="true"><picture><source media="(max-width:767px)" srcset="posters/m0.webp"><img src="posters/s0.webp" alt=""></picture><picture><source media="(max-width:767px)" srcset="posters/m1.webp"><img src="posters/s1.webp" alt=""></picture><picture><source media="(max-width:767px)" srcset="posters/m2.webp"><img src="posters/s2.webp" alt=""></picture><picture><source media="(max-width:767px)" srcset="posters/m3.webp"><img src="posters/s3.webp" alt=""></picture><picture><source media="(max-width:767px)" srcset="posters/m4.webp"><img src="posters/s4.webp" alt=""></picture></div>
+<div class="vignette"></div>
+
+<header id="hdr">
+  <a class="logo off" href="#" aria-label="Ronna bosh sahifa">
+    <svg class="ronna-logo" viewBox="0 0 480 120" role="img" aria-label="Ronna" xmlns="http://www.w3.org/2000/svg"><rect class="rl-line" x="0" y="0" width="12" height="120" fill="#E10014"/><g fill="currentColor"><path d="M21 0H58A34 34 0 0 1 58 68H21V46H58A12 12 0 0 0 58 22H21Z"/><path d="M50 60H76L104 120H76Z"/></g><g fill="none" stroke="currentColor" stroke-width="15"><circle cx="168" cy="78" r="34.5"/><path d="M235.5 120V36M235.5 69A25.5 25.5 0 0 1 286.5 69V120"/><path d="M319.5 120V36M319.5 69A25.5 25.5 0 0 1 370.5 69V120"/><circle cx="438" cy="78" r="34.5"/><path d="M472.5 36V120"/></g></svg>
+  </a>
+  <nav>
+    <a href="#xizmatlar">Xizmatlar</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#jarayon">Jarayon</a>
+    <a href="#savollar">Savollar</a>
+  </nav>
+  <div class="hdr-r"><button data-theme-toggle></button>
+  <a class="btn sm" href="#aloqa"><i></i>Taklif so'rash</a></div>
+</header>
+
+
+
+
+<section id="story" aria-label="Muammodan yechimgacha">
+  <div class="stage">
+    <!-- 0: hero -->
+    <div class="panel" id="p0" data-s="0" style="opacity:1">
+      <div class="hero-side">
+        <h1 data-copy="h">Muammodan <em>yechimgacha.</em></h1>
+        <p data-copy="s">Ronna: biznes uchun dasturiy yechimlar.</p>
+        <div class="cue on"><a class="btn" data-copy="main" href="#aloqa"><i></i>Taklif so'rash</a><a class="btn ghost" data-copy="second" href="#xizmatlar">Xizmatlarimiz</a></div>
+      </div>
+      <svg class="hero-mark ronna-logo oy" viewBox="0 0 480 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><!-- "Sayyora cheti" wordmark (~/ronna/logo/oy): the first O is a planet's lit rim -->
+        <rect class="rl-line" width="12" height="120" fill="#E10014"/>
+        <g fill="#F2F1EE"><path d="M21 0H58A34 34 0 0 1 58 68H21V46H58A12 12 0 0 0 58 22H21Z"/><path d="M50 60H76L104 120H76Z"/></g>
+        <defs>
+          <linearGradient id="hm-oy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F1EE"/><stop offset=".42" stop-color="#F2F1EE" stop-opacity=".75"/><stop offset=".8" stop-color="#F2F1EE" stop-opacity=".12"/></linearGradient>
+          <mask id="hm-shadow" maskUnits="userSpaceOnUse" x="100" y="10" width="160" height="150"><rect x="100" y="10" width="160" height="150" fill="#fff"/><circle id="hm-sh" cx="172" cy="82" r="36.5" fill="#000"/></mask>
+        </defs>
+        <circle cx="168" cy="78" r="42" fill="url(#hm-oy)" mask="url(#hm-shadow)"/>
+        <g fill="none" stroke="#F2F1EE" stroke-width="15"><path d="M235.5 120V36M235.5 69A25.5 25.5 0 0 1 286.5 69V120M319.5 120V36M319.5 69A25.5 25.5 0 0 1 370.5 69V120"/><circle cx="438" cy="78" r="34.5"/><path d="M472.5 36V120"/></g>
+      </svg>
+      
+    </div>
+    <!-- the four scenes take their words from _blocks/shared/copy.js (RonnaCopy.hero); flight and universe pass without text -->
+    <!-- B: the galaxy tilts and we dive = scene 2 -->
+    <div class="panel st right" id="p1" data-s="2" data-scene="1">
+      <div class="sc"><h2 class="hl"><span class="ln">Muammoingizni</span><span class="ln"><em>aytasiz.</em></span></h2>
+      <p class="sub">Qaysi ish sekin, qiyin yoki qo'lda bajarilayotganini birga aniqlaymiz.</p></div>
+    </div>
+    <!-- E: black hole = scene 3 -->
+    <div class="panel st right" id="p4" data-s="3" data-scene="2">
+      <div class="sc"><h2 class="hl"><span class="ln">Yechimini</span><span class="ln"><em>quramiz.</em></span></h2>
+      <p class="sub">Ilova, sayt, avtomatik tizim va sun'iy intellekt: sizga keragini tanlaymiz.</p></div>
+    </div>
+    <!-- F: burst into the glowing wordmark (particles; the name is in the heading below for screen readers) -->
+    <div class="panel st fin" id="p5" data-s="4" data-scene="3">
+      <div class="sc"><h2 class="hl fin-h"><span class="ln">Natijasini <em>ko'rasiz.</em></span></h2>
+      <p class="sub">Har bosqichda tayyor qismini ko'rib, tasdiqlaysiz.</p>
+      <div class="cue on"><a class="btn" data-copy="main" href="#aloqa"><i></i>Taklif so'rash</a></div></div>
+    </div>
+  </div>
+</section>
+
+<a id="skip" class="btn ghost sm" href="#main">O'tkazib yuborish <span aria-hidden="true">↓</span></a>
+
+<main id="main"><div id="body"></div></main>

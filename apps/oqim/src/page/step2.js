@@ -656,7 +656,7 @@
   /* ================= the shared information body ================= */
   const mountBody = () => {
     if (!window.RonnaBody) { console.warn('oqim: RonnaBody missing'); return; }
-    RonnaBody.mount(document.getElementById('ronna-body'), { categories: 'ring' });
+    RonnaBody.mount(document.getElementById('ronna-body'), { categories: 'deck' });
     RonnaBody.find(document.getElementById('find'), { placeholder: innerWidth <= 820 ? "Sizga nima kerak?" : "Sizga nima kerak? Masalan: onlayn do'kon" });
     measure();
   };

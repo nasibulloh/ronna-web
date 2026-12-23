@@ -139,7 +139,7 @@ void main(){
   float d = aSeed.w*0.05 + t*0.045;
   k1 = smoothstep(0.10, 0.31, uP - d);
   k2 = smoothstep(0.37, 0.52, uP - d);
-  k3 = smoothstep(0.67, 0.81, uP - d*0.8);
+  k3 = smoothstep(0.67, 0.81, uP - d*0.55);
   k4 = smoothstep(0.885, 0.985, uP - aSeed.w*0.02);
   float e = 0.004;
   vec3 p = posAt(t);
@@ -331,8 +331,8 @@ function frame(now) {
   requestAnimationFrame(frame); if (!vis || document.hidden) return; const raw = last ? (now - last) / 1000 : 1 / 60, dt = Math.min(.05, raw); last = now; if (!RM) time += dt;
   const tg = pin !== null ? +pin : cl((scrollY - top) / len); at = RM || pin !== null ? tg : at + (tg - at) * (1 - Math.exp(-dt * 6)); if (Math.abs(tg - at) < 1e-5) at = tg;
   const f = at, p = story2(f), U = ribbonMat.uniforms, R = sm(.72, .84, p); inten += (.34 - inten) * (1 - Math.exp(-dt * 2.4));
-  U.uTime.value = time; U.uP.value = p; U.uIntensity.value = inten * (1 + 1.0 * R); if (!RM) dustT += dt * (1 + band(p, .12, .24, .36, .46) * 16); dustMat.uniforms.uTime.value = dustT; singMat.uniforms.uTime.value = time; singMat.uniforms.uO.value = band(p, .14, .26, .4, .5) * 1.4; barMat.uniforms.o.value = sm(.8, .862, p); barMat.uniforms.t.value = time;
-  bloom.strength = .56 + band(p, .2, .28, .38, .46) * .2 - R * .22;
+  U.uTime.value = time; U.uP.value = p; const yarq = Math.exp(-Math.pow((f - .845) / .028, 2)); U.uIntensity.value = inten * (1 + 1.0 * R + 2.2 * yarq); if (!RM) dustT += dt * (1 + band(p, .12, .24, .36, .46) * 16); dustMat.uniforms.uTime.value = dustT; singMat.uniforms.uTime.value = time; singMat.uniforms.uO.value = band(p, .14, .26, .4, .5) * 1.4; barMat.uniforms.o.value = sm(.825, .862, p) * (.55 + .8 * yarq); barMat.uniforms.t.value = time;
+  bloom.strength = .56 + .5 * yarq + band(p, .2, .28, .38, .46) * .2 - R * .22;
   const c = camAt(p), k = 1 + (far - 1) * (p > .12 && p < .46 ? 0 : 1); mS.lerp(mN, 1 - Math.exp(-dt * 4)); const par = RM ? 0 : 1 - band(p, .15, .25, .42, .5);
   camera.position.set(c[4] + (c[1] - c[4]) * k + mS.x * .45 * par, c[5] + (c[2] - c[5]) * k + mS.y * .3 * par, c[6] + (c[3] - c[6]) * k); const r = c[7] + Math.sin(time * .15) * .02; camera.up.set(Math.sin(r), Math.cos(r), 0); camera.lookAt(v.set(c[4], c[5], c[6])); camera.updateProjectionMatrix();
   const [px, py] = panAt(f); camera.projectionMatrix.elements[8] -= 2 * px; camera.projectionMatrix.elements[9] -= 2 * py; camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert(); camera.updateMatrixWorld(); sing.lookAt(camera.position);

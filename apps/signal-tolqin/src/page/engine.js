@@ -103,12 +103,12 @@ const aR = new Float32Array(N * 4), aT = new Float32Array(N * 3), aM = new Float
 for (let i = 0; i < N; i++) {
   const r = i < NR ? mark.out[i] : null; aR.set([rnd(), rnd(), rnd(), rnd()], i * 4);
   let tc = 9, dur = .125, kind = 0;
-  if (r) { aT.set([r[0], r[1], r[2]], i * 3); aW.set([r[3], r[4], r[5] || 0], i * 3); tc = .5 + .105 * cl((r[1] + 1.2) / 2.4) + rnd() * .1; kind = 1; }
+  if (r) { aT.set([r[0], r[1], r[2]], i * 3); aW.set([r[3], r[4], r[5] || 0], i * 3); tc = .49 + .15 * cl((r[1] + 1.2) / 2.4) + rnd() * .055; kind = 1; }
   else { const t = mark.out[(rnd() * NR) | 0]; aT.set([t[0], t[1], gauss() * .15], i * 3); aW.set([.1, .02, 0], i * 3); if (rnd() < .42) { tc = .45 + rnd() * .26; dur = .075 + rnd() * .05; kind = 2; } }
   aM.set([tc, dur, kind, .75 + .5 * rnd()], i * 4);
   // size: height and length of the dash in flight, metres
   const big = rnd() < .1, h = big ? .05 + rnd() * .03 : .02 + rnd() * .022, red = r && r[5] ? true : rnd() < (r ? .15 : .34), e = red ? .55 + rnd() * .6 : .1 + .95 * Math.pow(rnd(), 1.6);
-  aC.set([red ? 1 : 0, r ? (red ? .7 : .2 + rnd() * .42) : e, h, h * (5 + 15 * Math.pow(rnd(), 1.5))], i * 4);
+  aC.set([red ? 1 : 0, r ? (red ? .6 : .26 + rnd() * .22) : e, h, h * (5 + 15 * Math.pow(rnd(), 1.5))], i * 4);
 }
 q.setAttribute('aR', new THREE.InstancedBufferAttribute(aR, 4)); q.setAttribute('aT', new THREE.InstancedBufferAttribute(aT, 3)); q.setAttribute('aM', new THREE.InstancedBufferAttribute(aM, 4)); q.setAttribute('aC', new THREE.InstancedBufferAttribute(aC, 4)); q.setAttribute('aW', new THREE.InstancedBufferAttribute(aW, 3));
 const mat = new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, alphaToCoverage: true, vertexShader: `
@@ -138,7 +138,7 @@ const mat = new THREE.ShaderMaterial({ uniforms: U, side: THREE.DoubleSide, alph
     float dist = max(.05, dot(q0 - uEye, uFwd)), px = uPx * dist;                // one pixel in metres here
     float thin = clamp(h / (px * 1.15), .22, 1.); h = max(h, px * 1.15); w = max(w, h);
     lit *= mix(mix(1., .16, smoothstep(9., 46., dist)), 1., k) * smoothstep(.3, 1.6, dist) * mix(thin, 1., k * .4);
-    float shine = k * .55 * exp(-sq(fract(aT.x * .16 - aT.y * .1 - uT * .13) - .5) * 160.);      // a slow light runs over the finished mark
+    float shine = k * (.07 * exp(-sq(fract(aT.x * .16 - aT.y * .1 - uT * .1) - .5) * 40.) + 1.5 * exp(-sq((f - .83) / .022)));      // a slow light runs over the finished mark
     float land = 1. + 1.6 * exp(-sq((f - aM.x - aM.y) / .017)) * step(.5, aM.z) * step(aM.z, 1.5);
     vec3 c = mix(vec3(.92, .93, .97), vec3(.78, .0, .012), aC.x); vec4 cp = projectionMatrix * viewMatrix * vec4(mix(p0, aT, k), 1.); vec2 zd = (cp.xy / max(cp.w, .01) - uZone.xy) / uZone.zw; float zn = mix(1., .03 + .97 * smoothstep(.98, 1.6, sqrt(sqrt(sq(zd.x * zd.x) + sq(zd.y * zd.y)))), uZk);
     vC = c * (aC.y * land + shine) * lit * uIn * zn * float(${FORM.lum || .8}); lit *= zn;
@@ -212,11 +212,11 @@ function frame(now) {
   let tan = 18 / c[6] / (16 / 9); if (asp < 16 / 9) { const need = (FORM.word ? 7.9 : 3.1) / 2 / Math.max(3, eye.length()) / asp, k = sm(.45, .68, f); tan = Math.max(tan * (1 + (Math.min(1.7, 1.78 / asp) - 1) * .35), need * k); }
   cam.fov = 2 * Math.atan(tan) * 180 / Math.PI; cam.aspect = asp; cam.updateProjectionMatrix(); const [px, py] = panAt(f); cam.projectionMatrix.elements[8] -= 2 * px; cam.projectionMatrix.elements[9] -= 2 * py; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
   U.uEye.value.copy(eye); cam.getWorldDirection(U.uFwd.value); U.uPx.value = 2 * tan / (H * R3.getPixelRatio());
-  const g = sm(.6, .75, f), lit = sm(.62, .78, f), pulse = 1 + (RM ? 0 : .08 * Math.sin(now * .0011)); const flare = sm(.88, 1, f); bar.scale.y = Math.max(.001, g); bar.visible = g > .002; barM.material.uniforms.o.value = .35 + .65 * lit; barG.material.uniforms.o.value = (.2 + .16 * flare) * lit * pulse; barH2.material.uniforms.o.value = (.3 + .5 * flare) * lit * pulse;
+  const g = sm(.6, .75, f), lit = sm(.62, .78, f), pulse = 1 + (RM ? 0 : .08 * Math.sin(now * .0011)); const yarq = Math.exp(-Math.pow((f - .83) / .026, 2)), flare = sm(.88, 1, f) * .5 + 1.6 * yarq; bar.scale.y = Math.max(.001, g); bar.visible = g > .002; barM.material.uniforms.o.value = .35 + .65 * lit; barG.material.uniforms.o.value = (.2 + .16 * flare) * lit * pulse; barH2.material.uniforms.o.value = (.3 + .5 * flare) * lit * pulse;
   air.material.uniforms.o.value = .09 * (1 - .6 * lit); air2.material.uniforms.o.value = .22 * (1 - .7 * lit);
   if (ball) { const on = SHAKL === 'sayyora' ? 1 : sm(.3, .46, f), k = on * (1 - sm(.52, .64, f)); ball.visible = k > .01; ball.scale.setScalar(Math.max(.01, k) * (SHAKL === 'sayyora' ? 1 + .5 * sm(.42, .66, f) : 1)); }
   { const s = SHAKL, k = 1 - sm(.5, .68, f); mood.quaternion.copy(cam.quaternion); mood.position.set(0, 0, 0); let o = 0, z = 9; if (s === 'sayyora') { o = .16; z = 12; } else if (s === 'galaktika') { o = .22; z = 8 + 4 * sm(.3, .5, f); } else if (s === 'girdob') { mood.position.set(3.6, .6, -50); o = .5; z = 34; } else if (s === 'tolqin') { mood.position.set(4, 3, -34); o = .2; z = 64; } mood.scale.set(z, z * (s === 'tolqin' ? .45 : 1), 1); mood.material.uniforms.o.value = o * k; }
-  dust.rotation.y = Math.sin(U.uT.value * .02) * .1; bloom.strength = .26 + .16 * lit;
+  dust.rotation.y = Math.sin(U.uT.value * .02) * .1; bloom.strength = .26 + .08 * lit + .5 * Math.exp(-Math.pow((f - .83) / .026, 2));
   comp.render(dt); words(f, now); if (n++ === 1) bootDone();
   // keep it smooth on weaker machines: fewer pixels first, then fewer dashes
   if (n > 40 && pin === null) { slow += ((raw > .024 ? 1 : 0) - slow) * .03; if (slow > .6 && n % 60 === 0) { if (q01 > .6) { q01 -= .15; size(); } else if (q.instanceCount > NR + NS * .5) q.instanceCount = Math.round(q.instanceCount * .85); slow = 0; } }
