@@ -3,13 +3,13 @@ import re, os, shutil, json
 R=os.path.dirname(os.path.abspath(__file__)); S=os.path.join(R,'..','sites')
 # every design exists in two states: <id> = services as sheets of paper stacking (deck), <id>-2 = services flying in and changing (almashuv)
 B={'signal':('signal-v3/oqim','Signal'),'signal-iplar':('signal-v3/iplar','Signal Iplar'),'signal-girdob':('signal-v3/girdob','Signal Girdob'),'signal-tolqin':('signal-v3/tolqin','Signal Tolqin'),'oqim':('signal-v3/kvazar','Oqim'),'galaktika':('galaxy-v3/live','Galaktika'),'galaktika-a':('galaxy-v3/variants/a','Galaktika A'),'galaktika-b':('galaxy-v3/variants/b','Galaktika B'),'galaktika-signal':('signal-v3/galaktika','Galaktika Signal'),'signal-sayyora':('signal-v3/sayyora','Signal Sayyora'),'tuynuk':('signal-v3/gargantua','Tuynuk'),'koinot':('galaxy-v3/variants/b-2','Koinot')}
-D={k+x:(v[0],v[1]+(' 2' if x else '')) for k,v in B.items() for x in ('','-2')}; D['batafsil']=('batafsil','Batafsil')
+D={k+x:(v[0],v[1]+(' 2' if x else '')) for k,v in B.items() for x in ('','-2')}; D['namuna']=('signal-v3/yangi','Namuna'); D['batafsil']=('batafsil','Batafsil')
 A=os.path.join(R,'apps')
 def cp(a,b):
     os.makedirs(os.path.dirname(b),exist_ok=True); shutil.copy2(a,b)
 def shared(P):
     # shared blocks: only live files (no backups, no unused picture sets)
-    for d in ('body','shared','catalog','scenes','deck','ring','path','portfolio','search','almashuv','koinot','yulduz'):
+    for d in ('body','shared','catalog','scenes','deck','ring','path','portfolio','search','almashuv','koinot','yulduz','sayt'):
         for f in os.listdir(f'{S}/_blocks/{d}'):
             if re.fullmatch(r'[\w-]+\.(js|css)',f) and not f.startswith('_'): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
     cp(f'{S}/_blocks/pics/pics.js',f'{P}/_blocks/pics/pics.js')
@@ -28,7 +28,7 @@ def page(app,name,src,title):
     # every design carries the same living headline, star labels and order form (owner, 2026-12-23)
     if "forma: 'yulduz'" not in h: h,k=re.subn(r"(RonnaBody\.mount\([^{\n]*\{)",r"\1 forma: 'yulduz',",h); assert k==1,(name,'forma')
     if not sub and 'yulduz/block.js' not in h: i=h.index('<script type="module"'); h=h[:i]+f'<link rel="stylesheet" href="{up}_blocks/yulduz/block.css">\n<script src="{up}_blocks/yulduz/block.js"></script>\n'+h[i:]
-    if not sub: h,k=re.subn(r"categories: '\w+'","categories: '%s'"%('almashuv' if name.endswith('-2') else 'deck'),h); assert k==1,(name,k)
+    if not sub: h,k=re.subn(r"categories: '\w+'","categories: '%s'"%('almashuv' if name=='namuna' or name.endswith('-2') else 'deck'),h); assert k==1,(name,k)
     head=re.search(r'<head>(.*?)</head>',h,re.S).group(1); body=re.search(r'<body([^>]*)>(.*)</body>',h,re.S); battr,body=body.group(1),body.group(2); hattr=re.search(r'<html([^>]*)>',h).group(1)
     css='\n'.join(re.findall(r'<style[^>]*>(.*?)</style>',head,re.S)); steps=[]; mod=None
     def take(m):
@@ -41,7 +41,7 @@ def page(app,name,src,title):
     def keep(m):
         a,c=m.group(1),m.group(2); g=re.search(r'src="([^"]+)"',a)
         if 'importmap' in a: return ''
-        if g and re.search(r'theme\.js|copy\.js',g.group(1)): pre.append(m.group(0)); return ''   # must run before the first paint
+        if g and re.search(r'theme\.js|copy\.js|sayt/block\.js',g.group(1)): pre.append(m.group(0)); return ''   # must run before the first paint
         if g: steps.append({'src':g.group(1),'defer':True}); return ''
         pre.append(m.group(0)); return ''
     head2=re.sub(r'<style[^>]*>.*?</style>','',head,flags=re.S); head2=re.sub(r'<script([^>]*)>(.*?)</script>',keep,head2,flags=re.S)
@@ -53,7 +53,7 @@ def page(app,name,src,title):
     for i,x in enumerate(steps):
         if 'code' in x: f=f'step{i}.js'; open(f'{out}/{f}','w').write(x.pop('code').strip()+'\n'); x['file']=f
     open(f'{out}/style.css','w').write(css+'\n'.join(css_extra)); open(f'{out}/markup.html','w').write(markup.strip()+'\n')
-    eng={'galaktika':'galaxy-v3/live/journey.js','galaktika-a':'galaxy-v3/variants/morph.js','galaktika-b':'galaxy-v3/variants/b/journey.js','galaktika-signal':'signal-v3/engine.js','signal-sayyora':'signal-v3/engine.js','tuynuk':'signal-v3/engine.js','koinot':'galaxy-v3/variants/b/journey.js','signal':'signal-v3/engine.js','oqim':'signal-v3/engine.js','signal-girdob':'signal-v3/engine.js','signal-tolqin':'signal-v3/engine.js','signal-iplar':'signal-v3/iplar.js'}.get(re.sub('-2$','',name))
+    eng={'namuna':'signal-v3/engine.js','galaktika':'galaxy-v3/live/journey.js','galaktika-a':'galaxy-v3/variants/morph.js','galaktika-b':'galaxy-v3/variants/b/journey.js','galaktika-signal':'signal-v3/engine.js','signal-sayyora':'signal-v3/engine.js','tuynuk':'signal-v3/engine.js','koinot':'galaxy-v3/variants/b/journey.js','signal':'signal-v3/engine.js','oqim':'signal-v3/engine.js','signal-girdob':'signal-v3/engine.js','signal-tolqin':'signal-v3/engine.js','signal-iplar':'signal-v3/iplar.js'}.get(re.sub('-2$','',name))
     if eng:
         e=open(f'{S}/{eng}').read(); e,k=re.subn(r"import\('https://cdn\.jsdelivr\.net/npm/lenis@[^']+'\)","import('lenis')",e); assert k==(0 if 'signal-v3' in eng else 1); open(f'{out}/engine.js','w').write(e)
     imp=[f"import {'s%d'%i} from './{x['file']}?raw';" for i,x in enumerate(steps) if 'file' in x]

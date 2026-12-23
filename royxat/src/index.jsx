@@ -33,6 +33,7 @@ function Bosh() {
       <div className="top"><h1>Hamma dizaynlar</h1>
         <div className="sw" role="group" aria-label="Rejim">{[['dark', 'Qora'], ['light', 'Oq']].map(([k, t]) => <button key={k} aria-pressed={theme === k} onClick={() => setTheme(k)}>{t}</button>)}</div>
       </div>
+      <a className="nam" href={`./namuna/?theme=${theme}`}><img src="./bosh/namuna.jpg" alt="" width="1280" height="720" /><span><strong>Yangi redizayn: namuna</strong><i>Signal kirish sahnasi, 5 xizmat yo'nalishi, sohalar, mahsulotlar, ish tartibi va narx, kompaniya, ariza.</i><b>Ochish</b></span></a>
       <h2 className="bol">Hozirgi 12 ta dizayn</h2>
       <p className="iz">Har dizayn ikki holatda: <b>Varaq</b>da xizmatlar qog'ozdek ustma-ust tushadi, <b>Almashuv</b>da uchib kelib almashadi.</p>
       <ul>{DESIGNS.map(d => (
