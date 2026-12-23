@@ -12,6 +12,7 @@ const steps = [
   { src: './_blocks/catalog/catalog.js' },
   { src: './_blocks/ekran/block.js' },
   { src: './_blocks/ekran/block2.js' },
+  { src: './_blocks/ekran/block3.js' },
   { src: './_blocks/xona/block.js' },
   { src: './_ds/bundle.js' },
   { src: './_blocks/body/body.js' },

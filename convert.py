@@ -13,10 +13,15 @@ def shared(P):
         for f in os.listdir(f'{S}/_blocks/{d}'):
             if re.fullmatch(r'[\w-]+\.(js|css)',f) and not f.startswith('_'): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
     if 'iplar-ronna' in P or 'xizmatlar' in P:   # working product screens: only where they are used
-        for d in ('ekran','xona'):
+        for d in ('ekran','xona'):   # block4 belongs to the inner page only
             for f in os.listdir(f'{S}/_blocks/{d}'):
-                if re.fullmatch(r'[\w-]+\.(js|css)',f): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
-        for f in os.listdir(f'{S}/_blocks/ekran/rasm'): cp(f'{S}/_blocks/ekran/rasm/{f}',f'{P}/_blocks/ekran/rasm/{f}')
+                if re.fullmatch(r'[\w-]+\.(js|css)',f) and f[:6]!='block4': cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
+        for f in os.listdir(f'{S}/_blocks/ekran/rasm'):
+            if f!='chorva.webp': cp(f'{S}/_blocks/ekran/rasm/{f}',f'{P}/_blocks/ekran/rasm/{f}')
+    if 'iplar-ronna' in P:   # the loan product is a tool for bank staff, customers have no part in it (owner, 2026-12-23)
+        p=f'{P}/_blocks/catalog/catalog.js'; s=open(p).read()
+        for a,b in (("\"Mijozga eslatma\"",'"Bank xodimlari uchun nazorat paneli"'),("Mijoz to'lov kunidan oldin eslatma oladi.","Hal bo'lmagan holatlar operatorga o'zi topshiriladi.")): assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)
+        open(p,'w').write(s)
     cp(f'{S}/_blocks/pics/pics.js',f'{P}/_blocks/pics/pics.js')
     for f in ('tokens.css','bundle.css','bundle.js'): cp(f'{S}/_ds/{f}',f'{P}/_ds/{f}')
     # preview build: the contacts are samples, so nothing is sent anywhere
@@ -101,3 +106,12 @@ for f in os.listdir(f'{S}/_blocks/xizmat/3d'): cp(f'{S}/_blocks/xizmat/3d/{f}',f
 for f in ('block.js','block.css'): cp(f'{S}/_blocks/ekran/{f}',f'{P}/_blocks/ekran/{f}')
 for f in os.listdir(f'{S}/_blocks/ekran/rasm'): cp(f'{S}/_blocks/ekran/rasm/{f}',f'{P}/_blocks/ekran/rasm/{f}')
 open(f'{P}/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'./\1/',open(f'{S}/xizmatlar/index.html').read()))
+
+# ichki page: inner pages of the services (AI, security), a plain static page at /ronna-web/ichki/ (owner, 2026-12-23)
+P=f'{R}/eski/ichki'
+for d in ('ekran','koz','ichki'):
+    for f in os.listdir(f'{S}/_blocks/{d}'):
+        if re.fullmatch(r'block\d?\.(js|css)',f): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
+    if os.path.isdir(f'{S}/_blocks/{d}/rasm'): shutil.copytree(f'{S}/_blocks/{d}/rasm',f'{P}/_blocks/{d}/rasm',dirs_exist_ok=True)
+cp(f'{S}/_ds/tokens.css',f'{P}/_ds/tokens.css')
+open(f'{P}/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'./\1/',open(f'{S}/ichki/index.html').read()))

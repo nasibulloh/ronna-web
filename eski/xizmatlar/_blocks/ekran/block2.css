@@ -81,3 +81,11 @@
 [data-m=orta] .ek-win{transform:scale(.84);left:0;top:0}[data-m=orta] .ek-ph{transform:scale(.82)}[data-m=orta] .ek-cur{display:none}
 [data-m=orta] .e-two .ek-ph{transform:none;bottom:30px;height:600px}[data-m=orta] .e-pa{right:auto;left:70px}[data-m=orta] .e-pb{right:70px}
 .ek-stage em.r{opacity:1;transform:none}
+
+/* bank side of the automatic loan repayment: staff only, no customer phone (owner, 2026-12-23) */
+.kn-b{position:absolute;right:0;bottom:0;width:300px;padding:20px 20px 18px;border-radius:20px;background:#F6F4F0;color:#121214;box-shadow:0 44px 70px -26px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.08);display:grid;gap:10px}
+.kn-b h5{margin:0;font-size:21px;letter-spacing:-.03em}.kn-b small{font-size:13.5px;color:#5E5E63;margin-top:-8px}.kn-b .rg{width:150px}.kn-b .rg svg{width:150px}.kn-b .rg b{font-size:36px}
+.kn-b ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.kn-b li{display:flex;align-items:center;gap:9px;font-size:14.5px;background:#fff;border-radius:11px;padding:9px 12px}.kn-b li b{margin-left:auto;font-size:16px;font-variant-numeric:tabular-nums}.kn-b li i{width:9px;height:9px;border-radius:9px}.kn-b .g{background:#1C9A4B}.kn-b .s{background:#E0A21B}.kn-b .q{background:#E10014}
+.kn-b .op{border-radius:12px;padding:10px 12px;background:#E10014;color:#fff;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}.kn-b .op.ok{background:#121214}.kn-b .op.on{opacity:1;transform:none}.kn-b .op b{display:block;font-size:14.5px}.kn-b .op span{font-size:13px;opacity:.9}
+[data-m=oyna] .kn-b{display:none}[data-m=tor] .kn-b{transform:scale(.8);transform-origin:100% 100%}
+.e-kr .mt_{right:58px;width:72px}
