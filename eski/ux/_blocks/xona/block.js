@@ -55,7 +55,7 @@
   }
   function menyu() {
     var nv = document.getElementById('nav'), l = nv && nv.querySelector('.rn-nav__links'); if (!l) return; var i = /iplar-ronna/.test(location.pathname) ? '../ichki/' : '/ichki/', u = /iplar-ronna-2\//.test(location.pathname) ? '&u=2' : '';
-    var h = [['#xizmatlar', 'Xizmatlar'], ['#mahsulotlar', 'Mahsulotlar'], [i + '?x=sohalar' + u, 'Sohalar'], ['#aloqa', 'Aloqa']].map(function (a) { return '<a href="' + a[0] + '">' + a[1] + '</a>'; }).join(''); l.innerHTML = h;
+    var h = [['#xizmatlar', 'Xizmatlar'], ['#portfolio', 'Portfolio'], [i + '?x=sohalar' + u, 'Sohalar'], ['#aloqa', 'Aloqa']].map(function (a) { return '<a href="' + a[0] + '">' + a[1] + '</a>'; }).join(''); l.innerHTML = h;
     var b = document.createElement('button'), d = document.createElement('div'); b.type = 'button'; b.className = 'xo-mb'; b.textContent = 'Menyu'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'xo-mn'); d.id = 'xo-mn'; d.hidden = true; d.innerHTML = h; (nv.querySelector('.ntools') || nv).appendChild(b); nv.appendChild(d);
     function yop(v) { d.hidden = !v; b.setAttribute('aria-expanded', v); } b.addEventListener('click', function () { yop(d.hidden); }); d.addEventListener('click', function () { yop(false); }); addEventListener('keydown', function (e) { if (e.key === 'Escape') yop(false); });
   }
@@ -67,10 +67,17 @@
     h.after(tg); tg.querySelector('.rn-label').textContent = 'Sizga nima kerak?';
     [].forEach.call(tg.querySelectorAll('.rn-tag'), function (b, i) { b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="' + (AI[i] || AI[6]) + '"/></svg>'); });
   }
+  // PORTFOLIO (owner, 2026-12-23): no finished works yet, only its place is kept. When works are ready put their ids here, e.g. ['p-hr'], and the full section comes back
+  var ISHLAR = [];
+  function joyi(after) {
+    var s = document.createElement('section'); s.className = 'xo-joy'; s.id = 'portfolio'; s.setAttribute('aria-labelledby', 'xo-h'); s.innerHTML = '<h2 id="xo-h">Portfolio</h2><p><b>Tez orada</b>Tayyor ishlarimiz shu yerda chiqadi.</p>';
+    after.parentNode.insertBefore(s, after.nextSibling); menyu(); ariza(0); return { el: s, destroy: function () { s.remove(); } };
+  }
   function portfolio(after) {
+    if (!ISHLAR.length) return joyi(after);
     var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, C = window.RonnaCatalog, esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var sec = document.createElement('section'); sec.className = 'xo-port'; sec.id = 'mahsulotlar'; sec.setAttribute('aria-labelledby', 'xo-h');
-    var L = C.portfolio.filter(function (p) { return P[p.id]; });
+    var L = C.portfolio.filter(function (p) { return P[p.id] && ISHLAR.indexOf(p.id) > -1; });
     sec.innerHTML = '<header class="xo-head"><h2 id="xo-h">Portfolio</h2><p>O\'zimiz ishlab chiqayotgan mahsulotlar. Tashkilotingiz jarayonlariga moslab joriy qilamiz.</p></header>' +
       L.map(function (p) { var d = P[p.id]; return '<article class="xo-p xo-' + d.tone + '"><div class="xo-in"><div class="xo-t"><p class="xo-k"><b>' + esc(d.nom || p.title) + '</b><span>' + (p.status === 'tayyor' ? 'Tayyor' : 'Tez orada') + '</span></p><h3>' + esc(d.h) + '</h3></div>' +
         '<div class="xo-scr"></div><div class="xo-r"><ol>' + d.at.map(function (a) { return '<li><b>' + esc(a[1]) + '</b><span>' + esc(a[2]) + '</span></li>'; }).join('') + '</ol><a class="xo-b" href="#aloqa" data-xizmat="' + esc(p.tag) + '" data-note="' + esc('Mahsulot: ' + (d.nom || p.title)) + '">Taklif so\'rash</a></div></div></article>'; }).join('');

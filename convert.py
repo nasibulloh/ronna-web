@@ -137,6 +137,20 @@ shutil.copytree(f'{S}/ai-variant-2',f'{R}/eski/ai-variant-2',dirs_exist_ok=True)
 os.system(f'python3 {S}/xizmat-toliq/gen.py')
 shutil.copytree(f'{S}/xizmat-toliq',f'{R}/eski/xizmat-toliq',dirs_exist_ok=True,ignore=shutil.ignore_patterns('gen.py','yangi.js'))  # full view of the 12 services (owner, 2026-12-23)
 shutil.copytree(f'{S}/sokin',f'{R}/eski/sokin',dirs_exist_ok=True)  # the calm version
+# tur: the service-type pages, plain static pages at /ronna-web/tur/<id>/ (owner, 2026-12-23)
+P=f'{R}/eski/tur'
+for d in ('ekran','koz','tur'):
+    os.makedirs(f'{P}/_blocks/{d}',exist_ok=True)
+    for f in os.listdir(f'{S}/_blocks/{d}'):
+        if re.fullmatch(r'[\w-]+\.(js|css)',f) and f!='tekshir.js': cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
+    for k in ('rasm','hayot','katta','afisha'):
+        if os.path.isdir(f'{S}/_blocks/{d}/{k}'): shutil.copytree(f'{S}/_blocks/{d}/{k}',f'{P}/_blocks/{d}/{k}',dirs_exist_ok=True,ignore=shutil.ignore_patterns('shahar-*','MANBA.txt'))
+cp(f'{S}/_ds/tokens.css',f'{P}/_ds/tokens.css')
+for i in os.listdir(f'{S}/tur'):
+    if os.path.isfile(f'{S}/tur/{i}/index.html'):
+        h=open(f'{S}/tur/{i}/index.html').read(); os.makedirs(f'{P}/{i}',exist_ok=True)
+        open(f'{P}/{i}/index.html','w').write(re.sub(r'\.\./\.\./(_blocks|_ds)/',r'../\1/',h))
+
 # xizmat: all twelve services in the sheet look of the inner pages; parts come from tanlov/ and ichki/ (owner, 2026-12-23)
 for f in ('x.css','x.js'): cp(f'{S}/xizmat/{f}',f'{R}/eski/xizmat/{f}')
 h=re.sub(r'\.\./_blocks/(koz|ichki)/',r'../ichki/_blocks/\1/',open(f'{S}/xizmat/index.html').read())
