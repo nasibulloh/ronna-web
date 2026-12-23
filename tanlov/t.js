@@ -1,0 +1,47 @@
+/* Five samples for each of the twelve services, to choose from (owner, 2026-12-23: "har bir xizmat turi bo'yicha 5tadan sample design ber, tanlayman").
+   The first one is always what stands on the home page now. */
+(function () {
+  'use strict';
+  var E = window.RonnaEkran, RM = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = function (i) { return document.getElementById(i); };
+  var X = [
+    ['mobil', 'Mobil ilovalar', [['mobil', 'Bank ilovasi', "Pul o'tkazish, to'lov va karta bitta ilovada."], ['n-kuryer', 'Yetkazib berish', "Kuryerlar jonli xaritada, yangi buyurtma eng yaqiniga beriladi."], ['n-mini', "Telegram ichidagi do'kon", "Mijoz ilova o'rnatmaydi, Telegramdan chiqmay xarid qiladi."], ['n-bron', 'Joy band qilish', "Mijoz stolni zal rejasidan o'zi tanlaydi."], ['x-qabul', 'Shifokor qabuli', 'Navbat, tashxis va dori bitta kartada.']]],
+    ['veb', 'Saytlar va veb-platformalar', [['veb', "Onlayn do'kon", "Tanlash, savat, to'lov va yetkazishni kuzatish."], ['s-qurilish', 'Qurilish kompaniyasi', "Obyekt qanday ko'tarilayotgani saytda ko'rinadi."], ['s-yuk', 'Yuk tashish kompaniyasi', "Mijoz yuki qayerdaligini raqami bo'yicha biladi."], ['s-klinika', 'Klinika', "Shifokor va bo'sh vaqtni bemor o'zi tanlaydi."], ['n-market', 'Marketpleys', "Ko'p sotuvchi bitta maydonda savdo qiladi."]]],
+    ['tizim', 'ERP va CRM tizimlari', [['tizim', 'Savdo va ombor', "Buyurtma, ombor va hisob-faktura bir joyda."], ['n-crm', 'Mijozlar bazasi', "Har bitim qaysi bosqichda ekani ko'rinadi."], ['n-ombor', 'Aqlli ombor', "Yig'uvchi mahsulotga eng qisqa yo'ldan boradi."], ['n-kredit', 'Kredit arizasi', "Ariza ball bilan baholanadi, sababi yoziladi."], ['n-crmt', "O'quv markazi", "Qiziqqan o'quvchidan guruhgacha hammasi nazoratda."]]],
+    ['avto', 'Biznes jarayonlarni avtomatlashtirish', [['avto', 'Buyurtma yo\'li', "Arizadan omborgacha hujjat o'zi yuradi."], ['n-edo', 'Elektron hujjat', "Hujjat telefonda imzolanadi, qog'oz yurmaydi."], ['n-shart', 'Shartnoma tekshiruvi', "Xavfli bandlar topiladi, tuzatish taklif qilinadi."], ['n-kamp', 'Mijozlarga xabar', "Kelmay qo'ygan mijoz topiladi va unga xabar boradi."], ['x-jarayon', 'Xodim arizasi', "Ta'til arizasi buyruqgacha o'zi yetib boradi."]]],
+    ['ai', "Sun'iy intellekt", [['x-agent', 'AI xodimlar', "Har bo'limning ishini AI bajaradi, qarorni rahbar beradi."], ['x-ovoz', 'Ovozli yordamchi', "Qo'ng'iroqni eshitadi, tushunadi va ishni bajaradi."], ['x-hisob', "Hujjat o'quvchi", "Hisob-fakturani o'qiydi, xatosini topadi."], ['x-mahsulot', 'Kamera bilan sanash', "Javonda nima tugayotganini ko'radi."], ['x-uskuna', 'Uskuna nazorati', "Dastgoh buzilishidan oldin ogohlantiradi."]]],
+    ['malumot', "Ma'lumotlar tahlili va BI", [['malumot', 'Savdo hisoboti', "Tushum, foyda va reja bitta ekranda."], ['x-tahlil', 'Savolga javob', "Oddiy tilda so'raysiz, sababi raqamlar bilan chiqadi."], ['n-xarita', 'Filiallar xaritasi', "Qaysi viloyat oldinda, qaysi biri orqada."], ['n-mkt', 'Reklama samarasi', "Pul qayerga ketdi, qaysi biri xaridor olib keldi."], ['n-dwh', "Yagona ma'lumotlar bazasi", "Tarqoq yozuvlar tozalanib, bitta mijoz kartasiga aylanadi."]]],
+    ['backend', 'Tizimlar integratsiyasi', [['backend', 'Dasturlarni ulash', "Sayt, kassa, 1C va bank ma'lumotni o'zi almashadi."], ['n-tolov', 'Bank va buxgalteriya', "Har to'lov o'z hisobiga o'zi tushadi."], ['x-mcp', 'AI uchun ulanish', "AI kompaniya dasturlaridan xavfsiz foydalanadi."], ['n-baza', "Tezkor ma'lumotlar bazasi", "Sekin so'rov topiladi va bir zumda javob beradi."], ['n-eski', "Eski dasturdan ko'chish", "Ish to'xtamaydi, ma'lumot yo'qolmaydi."]]],
+    ['infra', 'DevOps va infratuzilma', [['infra', 'Kuzatuv markazi', "Serverlar holati va yangi versiya bir ekranda."], ['n-yuk', 'Katta yuklama', "Mijoz ko'paysa, tizim o'zi kengayadi."], ['n-reliz', "To'xtovsiz yangilash", "Yangi versiya avval oz odamda sinaladi."], ['n-bulut', 'Server xarajati', "Bo'sh turgan serverlar o'chiriladi."], ['n-tarmoq', 'Filiallar tarmog\'i', "Filiallar himoyalangan yo'l bilan ulanadi."]]],
+    ['xavfsizlik', 'Axborot xavfsizligi va antifraud', [['x-hujum', 'Hujumdan himoya', "Yolg'on so'rovlar devorda qoladi, mijoz o'tadi."], ['p-antifraud', "Shubhali to'lov", "Pul ketmasidan oldin mijozdan so'raladi."], ['xavfsizlik', 'Kirish nazorati', "Begona kirish shu zahoti to'xtatiladi."], ['t-zaif', 'Xavfsizlik tekshiruvi', "Zaif joylar topiladi va yopiladi."], ['t-maxfiy', "Maxfiy ma'lumot", "Mijoz ma'lumoti tashqariga chiqib ketmaydi."]]],
+    ['dizayn', 'UI/UX dizayn', [['dizayn', 'Ilova dizayni', "Ekran ko'z oldingizda yig'iladi."], ['t-oldin', 'Oldin va keyin', "Murakkab shakl uch bosishli ekranga aylanadi."], ['n-sinov', 'Foydalanuvchi sinovi', "Odam qayerda adashgani ko'rinadi."], ['n-uslub', 'Dizayn tizimi', "Hamma ekran bir xil qismlardan yig'iladi."], ['n-fazo', "Uch o'lchamli ko'rish", "Mahsulot xaridorning xonasida turadi."]]],
+    ['audit', 'Audit va biznes-tahlil', [['sifat', 'Tizim auditi', "Muammolar ro'yxati va tuzatilgandagi natija."], ['n-kodx', 'Kod auditi', "Dasturning kasal joylari xaritada ko'rinadi."], ['n-jarayon', 'Jarayon tahlili', "Ariza qayerda kutib qolayotgani topiladi."], ['t-yuk', 'Yuklama sinovi', "Tizim necha kishini ko'tarishi aniqlanadi."], ['n-reja', 'IT rejasi', "Nimadan boshlash foydali ekani ko'rinadi."]]],
+    ['startap', 'Startaplar uchun mahsulot', [['startap', 'Birinchi versiya', "Vazifalar tugaydi, ilova yig'iladi."], ['t-eskiz', 'Eskizdan ilovagacha', "Chizma, prototip va tayyor mahsulot yonma-yon."], ['t-talab', "G'oyani sinash", "Qurishdan oldin odamlardan so'raladi."], ['n-oy', "Foydalanuvchi qaytishi", "Odamlar nega ketayotgani raqamda ko'rinadi."], ['n-jamoa', 'Ajratilgan jamoa', "Ish borishi mijozga ochiq turadi."]]]
+  ];
+  var T = ['tun', 'qum', 'qizil', 'kul', 'oq'], KEY = 'ronna-tanlov', P = {}, cur = 0, s = 0, big = null, small = [], esc = function (x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  try { P = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { P = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { /* private window: the choice lives until the page is closed */ } }
+  $('nav').innerHTML = X.map(function (x, i) { return '<button type="button" data-i="' + i + '">' + esc(['Mobil', 'Veb', 'ERP va CRM', 'Avtomatlashtirish', 'AI', 'BI', 'Integratsiya', 'DevOps', 'Xavfsizlik', 'Dizayn', 'Audit', 'Startap'][i]) + '</button>'; }).join('');
+  function marks() {
+    [].forEach.call($('nav').children, function (b, i) { b.setAttribute('aria-current', i === cur); b.classList.toggle('ok', P[X[i][0]] != null); });
+    [].forEach.call($('besh').children, function (b, i) { b.setAttribute('aria-selected', i === s); b.classList.toggle('ok', P[X[cur][0]] === i); });
+    var L = X.filter(function (x) { return P[x[0]] != null; }), t = L.map(function (x) { return $('nav').children[X.indexOf(x)].textContent + ' ' + (P[x[0]] + 1); }).join(', ');
+    $('tanlangan').innerHTML = L.length ? '<span>' + L.length + ' / 12: ' + esc(t) + '</span><button type="button">Nusxa olish</button>' : '';
+    if (L.length) $('tanlangan').lastChild.onclick = function () { var b = this; navigator.clipboard.writeText(t).then(function () { b.textContent = 'Nusxa olindi'; }, function () { prompt('Nusxa oling:', t); }); };
+    var y = document.querySelector('#matn button'), on = P[X[cur][0]] === s; if (y) { y.setAttribute('aria-pressed', on); y.textContent = on ? 'Tanlandi' : 'Shuni tanlayman'; }
+  }
+  function show(n) {
+    s = n; var x = X[cur], d = x[2][n]; if (big) big.destroy(); $('bosh').className = T[n];
+    $('matn').innerHTML = '<p class="x">' + esc(x[1]) + ', ' + (n + 1) + '\u2011namuna</p><h1>' + esc(d[1]) + '</h1><p class="n">' + esc(d[2]) + '</p><button type="button"></button>';
+    $('matn').lastChild.onclick = function () { if (P[x[0]] === s) delete P[x[0]]; else P[x[0]] = s; save(); marks(); };
+    big = E.mount($('sahna'), { scene: E.id(d[0]) }); if (!RM) big.play(); marks(); history.replaceState(null, '', '#' + x[0] + '-' + (n + 1));
+  }
+  function open(i, n) {
+    cur = i; small.forEach(function (m) { m.destroy(); }); var b = $('besh'); b.innerHTML = X[i][2].map(function (d, k) { return '<button type="button" role="tab" class="' + T[k] + '"><span class="k"></span><b>' + (k + 1) + '. ' + esc(d[1]) + '</b></button>'; }).join('');
+    show(n || 0); small = X[i][2].map(function (d, k) { b.children[k].onclick = function () { show(k); if ($('bosh').getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: 'smooth' }); }; return E.mount(b.children[k].firstChild, { scene: E.id(d[0]), still: true }); });
+    var a = $('nav').children[i], nv = $('nav'); nv.scrollLeft = a.offsetLeft - nv.clientWidth / 2 + a.offsetWidth / 2;
+  }
+  $('nav').onclick = function (e) { var b = e.target.closest('button'); if (b) { open(+b.dataset.i); scrollTo(0, 0); } };
+  addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') show((s + 1) % 5); if (e.key === 'ArrowLeft') show((s + 4) % 5); });
+  function hash() { var h = location.hash.slice(1).split('-'), i = X.findIndex(function (x) { return x[0] === h[0]; }); return [Math.max(0, i), Math.min(4, Math.max(0, (h[1] | 0) - 1))]; }
+  window.RonnaTanlov = { X: X }; var h = hash(); open(h[0], h[1]); addEventListener('hashchange', function () { var z = hash(); if (z[0] !== cur) open(z[0], z[1]); else if (z[1] !== s) show(z[1]); });
+})();
