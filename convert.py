@@ -137,6 +137,9 @@ shutil.copytree(f'{S}/ai-variant-2',f'{R}/eski/ai-variant-2',dirs_exist_ok=True)
 os.system(f'python3 {S}/xizmat-toliq/gen.py')
 shutil.copytree(f'{S}/xizmat-toliq',f'{R}/eski/xizmat-toliq',dirs_exist_ok=True,ignore=shutil.ignore_patterns('gen.py','yangi.js'))  # full view of the 12 services (owner, 2026-12-23)
 shutil.copytree(f'{S}/sokin',f'{R}/eski/sokin',dirs_exist_ok=True)  # the calm version
+# orta: the services section with live screens; its scripts and pictures come from tanlov/ (owner, 2026-12-23)
+for f in ('o.css','o.js','namunalar.js'): cp(f'{S}/orta/{f}',f'{R}/eski/orta/{f}')
+open(f'{R}/eski/orta/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'../tanlov/\1/',open(f'{S}/orta/index.html').read()))
 
 # ux page: three UX variants of the home page to choose from, plain static pages at /ronna-web/ux/ (owner, 2026-12-23)
 P=f'{R}/eski/ux'

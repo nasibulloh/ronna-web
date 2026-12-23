@@ -39,7 +39,7 @@ function Bosh() {
       <h2 className="bol">Hozirgi 13 ta dizayn</h2>
       <p className="iz"><a href="./ichki/?x=veb"><b>Yangi: xizmatlarning ichki sahifalari</b></a>. Iplar Ronna ichida "Batafsil" bosilganda ochiladi. <a href="./ux/">UX sinovlari</a></p>
       <p className="iz"><a href="./tanlov/"><b>Yangi: 12 xizmat, har biriga 5 namuna</b></a>. <a href="./chiziq/"><b>Yangi: brend chiziqlari, kumush va tilla vizitkalar</b></a></p>
-      <p className="iz"><a href="./sokin/"><b>Yangi: xizmatlar, sokin dizayn, 3 ko'rinish</b></a>. <a href="./xizmat-toliq/">Oldingi to'liq ko'rinish</a></p>
+      <p className="iz"><a href="./orta/"><b>Yangi: xizmatlar, jonli ekranlar</b></a>. <a href="./sokin/">Sokin dizayn, 3 ko'rinish</a>. <a href="./xizmat-toliq/">Oldingi to'liq ko'rinish</a></p>
       <p className="iz"><a href="./ai-variant-2/"><b>Yangi: AI bo'limi, muammo va yechim, 9 variant</b></a>. <a href="./ai-variant/">Oldingi 6 variant</a>. Hozirgi sahifalarga tegilmagan.</p>
       <p className="iz">Har dizayn ikki holatda: <b>Varaq</b>da xizmatlar qog'ozdek ustma-ust tushadi, <b>Almashuv</b>da uchib kelib almashadi.</p>
       <ul>{DESIGNS.map(d => (
