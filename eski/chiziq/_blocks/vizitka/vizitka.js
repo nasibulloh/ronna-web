@@ -46,6 +46,14 @@
   LINE.k = LINE.a.replace('v-ln', 'v-ln white');
   // l: almost nothing: one red bar on the edge
   LINE.l = '<rect class="v-bar" x="866" y="0" width="34" height="500"/>';
+  // rorbita: the logo's own R, untouched, inside a ring of threads; the far half of the ring runs behind it, the near half in front, a small planet goes round (owner, 2026-12-24)
+  LINE.rorbita = (function () {
+    function arc(i, front) { var a = 184 + i * 6, b = a * .27; return 'M' + (front ? -a : a) + ' 0A' + a + ' ' + b.toFixed(1) + ' 0 0 0 ' + (front ? a : -a) + ' 0'; }
+    function ring(front) { var o = ''; for (var i = 0; i < 8; i++) o += '<path d="' + arc(i, front) + '" fill="none" stroke="#E10014" stroke-width="' + (1.3 + 2.5 * Math.pow(Math.sin(Math.PI * (i + .6) / 8.2), 2)).toFixed(2) + '" opacity="' + (front ? 1 : .55) + '"/>'; return o; }
+    function planet(front) { return '<g opacity="' + (front ? 1 : 0) + '"><circle class="o-pl" r="17"/><circle cx="-5" cy="-6" r="5" fill="#FF8A90"/><animateMotion dur="11s" repeatCount="indefinite" calcMode="linear" keyTimes="0;.5;1" keyPoints="' + (front ? '0;1;1' : '0;0;1') + '" path="' + arc(3.5, front) + '"/><animate attributeName="opacity" dur="11s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.5" values="' + (front ? '1;0' : '0;1') + '"/></g>'; }
+    var T = '<g transform="translate(668 250) rotate(-19)">';
+    return T + ring(false) + planet(false) + '</g><g transform="translate(546 109) scale(2.35)"><rect class="v-bar" width="12" height="120"/><g fill="currentColor"><path d="' + R + '"/><path d="' + LEG + '"/></g></g>' + T + '<path d="' + arc(3.5, true) + '" fill="none" stroke="var(--face,#1f1e21)" stroke-width="27" class="o-gap"/>' + ring(true) + planet(true) + '</g>';
+  })();
   var DEF = '<defs><linearGradient id="vg" x1="0" x2="1"><stop offset="0" stop-color="#8A000C" stop-opacity="0"/><stop offset=".3" stop-color="#C40011"/><stop offset=".7" stop-color="#F5182B"/><stop offset="1" stop-color="#FF4A56"/></linearGradient><linearGradient id="vb" gradientUnits="userSpaceOnUse" x1="0" x2="900"><stop offset="0" stop-color="#8A000C" stop-opacity="0"/><stop offset=".14" stop-color="#A80010"/><stop offset=".34" stop-color="#D00013"/><stop offset=".72" stop-color="#F5182B"/><stop offset="1" stop-color="#FF4A56"/></linearGradient></defs>';
   // Ronna's own marks (belgi.js), by name: r, tugun, cheksiz, lenta, nol, galaktika, sayyora, tuynuk, robot, chip, neyron
   Object.keys(window.RonnaBelgi || {}).forEach(function (k) { var b = RonnaBelgi[k]; if (LINE[k]) return;

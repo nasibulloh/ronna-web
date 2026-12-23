@@ -65,3 +65,5 @@
 
 /* Safari ignores backface-visibility on a face that holds masks and blended light: the hidden face is switched off half way through the turn */
 .v-pair .rk-card{transition:visibility 0s .3s}.v-pair .rk-card.rk-bk,.v-pair.v-back-on .rk-card:not(.rk-bk){visibility:hidden}.v-pair.v-back-on .rk-card.rk-bk{visibility:visible}
+
+.o-pl{fill:#E10014}
