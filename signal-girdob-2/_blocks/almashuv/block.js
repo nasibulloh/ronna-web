@@ -5,7 +5,7 @@
   'use strict';
   var RB = window.RonnaBlocks = window.RonnaBlocks || {};
   // room colours: [background, centre light, text theme]
-  var ROOM = [['#0E0E10', '#2B2B31', 'dark'], ['#E8962E', '#FFC777', 'light'], ['#DEDCD6', '#FFFFFF', 'light'], ['#8E000E', '#D90A1C', 'dark'], ['#17181C', '#3A3D47', 'dark'], ['#D9A35B', '#FFE3B4', 'light'], ['#CFCDC7', '#F7F6F3', 'light'], ['#6D000B', '#C20616', 'dark']];
+  var ROOM = [['#0E0E10', '#2B2B31', 'dark'], ['#D5CBBB', '#F6F0E5', 'light'], ['#7E000C', '#C80A1A', 'dark'], ['#DEDCD6', '#FFFFFF', 'light'], ['#0F1620', '#2A394C', 'dark'], ['#C6CDD3', '#F1F4F6', 'light'], ['#17181C', '#3A3D47', 'dark'], ['#6D000B', '#B90616', 'dark']];
   function mount(root, opts) {
     opts = opts || {};
     var G = window.RonnaGroups, list = G.plan({}).seq, N = list.length, esc = G.esc, RM = matchMedia('(prefers-reduced-motion: reduce)').matches, STEP = .85;
@@ -13,7 +13,7 @@
     sec.innerHTML = '<div class="alm-track" style="height:' + (RM ? 'auto' : 'calc(' + Math.round((N - 1) * STEP * 100 + 40) + 'vh + 100svh)') + '"><div class="alm-pin">' +
       list.map(function (g, i) { var r = ROOM[i % ROOM.length]; return '<i class="alm-room" style="background:radial-gradient(58% 70% at 63% 48%,' + r[1] + ',' + r[0] + ' 100%)"></i>'; }).join('') +
       '<div class="alm-items">' + list.map(function (g, i) { return '<div class="alm-x" data-theme="' + ROOM[i % ROOM.length][2] + '"><div class="alm-y"><div class="alm-pic"></div><i class="alm-sh"></i></div></div>'; }).join('') + '</div>' +
-      '<div class="alm-texts">' + list.map(function (g, i) { return '<article class="alm-t" data-theme="' + ROOM[i % ROOM.length][2] + '"><h3>' + esc(g.title) + '</h3><p>' + esc(g.lead) + '</p><button type="button" class="rn-btn rn-btn--lg" data-enter="' + esc(g.id) + '">Batafsil <span class="rn-ar">→</span></button></article>'; }).join('') + '</div>' +
+      '<div class="alm-texts">' + list.map(function (g, i) { return '<article class="alm-t" data-theme="' + ROOM[i % ROOM.length][2] + '">' + (g.en ? '<span class="alm-en">' + esc(g.en) + '</span>' : '') + '<h3>' + esc(g.title) + '</h3><p>' + esc(g.lead) + '</p>' + (g.eg ? '<p class="alm-eg">' + esc(g.eg) + '</p>' : '') + '<button type="button" class="rn-btn rn-btn--lg" data-enter="' + esc(g.id) + '">Batafsil <span class="rn-ar">→</span></button></article>'; }).join('') + '</div>' +
       '<button type="button" class="alm-next"><span>Keyingisi</span><b></b></button><nav class="alm-nav" aria-label="Xizmatni tanlang">' + list.map(function (g, i) { return '<button type="button" data-go="' + i + '" aria-label="' + esc(G.short(g)) + '"></button>'; }).join('') + '</nav></div></div>';
     root.innerHTML = ''; root.appendChild(sec);
     var $$ = function (s) { return [].slice.call(sec.querySelectorAll(s)); }, track = sec.querySelector('.alm-track'), pin = sec.querySelector('.alm-pin'), rooms = $$('.alm-room'), items = $$('.alm-x'), texts = $$('.alm-t'), dots = $$('.alm-nav button'), next = sec.querySelector('.alm-next'), nb = next.querySelector('b');
