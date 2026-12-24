@@ -1,8 +1,8 @@
 /* opening text from _blocks/shared/copy.js (same words on every design); Signal only decides line breaks and accents */
 (function () {
   var C = window.RonnaCopy; if (!C) return;
-C.title = "Ronna: to'liq siklli IT kompaniya"; C.description = "Dasturiy ta'minot, biznes tizimlari, integratsiya, sun'iy intellekt, kiberxavfsizlik va DevOps. Maslahatdan qo'llab-quvvatlashgacha."; C.slogan = "Iloji bor.";   /* the motto: one place, change it here */
-  C.hero = [{ h: "Iloji yo'q, deyishdimi?", s: "Ronna: to'liq siklli IT kompaniya. G'oyadan ishlaydigan tizimgacha, hammasi bir joyda." }, { h: "Ishingizni o'rganamiz.", s: "Nima xalaqit berayotganini va nimadan boshlashni aniqlaymiz." }, { h: "Tizimni quramiz.", s: "Yangisini yozamiz, borini ulaymiz, AI qo'shamiz." }, { h: C.slogan, s: '', cta: true }];
+C.title = "Ronna: to'liq siklli IT kompaniya"; C.description = "Dasturiy ta'minot, biznes tizimlari, integratsiya, sun'iy intellekt, kiberxavfsizlik va DevOps. Maslahatdan qo'llab-quvvatlashgacha."; C.slogan = "Aql bilan quramiz.";   /* the motto: one place, change it here */
+  C.hero = [{ h: "Biznes uchun IT yechimlar.", s: "Ronna dasturiy mahsulotlarni loyihalaydi, ishlab chiqadi va qo'llab-quvvatlaydi." }, { h: "Biznesingizni o'rganamiz.", s: "Jarayonlar va yo'qotishlarni tahlil qilib, texnik topshiriq tayyorlaymiz." }, { h: "Yechimni yaratamiz.", s: "Mobil ilova, web-platforma, ERP va CRM, integratsiyalar va sun'iy intellekt." }, { h: C.slogan, s: '', cta: true }];
   var E = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var AR = ' <span class="rn-ar">→</span>';
   // two lines, broken near the middle; the second line carries Signal's accent

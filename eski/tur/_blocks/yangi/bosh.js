@@ -16,6 +16,7 @@
     var kom = el('haqida', 'yn-haq', '<div class="yn-q yn-kom" id="kompaniya"><img src="' + R('bloklar') + '" alt="" loading="lazy"><h2><b>Ronna</b> chegarasiz o\'sish degani.</h2><p>Biznesingiz kattalashsa, tizimingiz ham u bilan birga o\'sadi. Maslahat, dastur, AI va kundalik yordam: hammasi bitta jamoada.</p></div><div class="yn-q yn-mah" id="mahsulotlar"><img src="' + R('shisha') + '" alt="" loading="lazy"><h3>Mahsulotlar</h3><p>Tez orada</p></div>');
     ona.insertBefore(ai, xz.nextSibling); ona.insertBefore(kom, ai.nextSibling);
     var vn = Y.vn || +new URLSearchParams(location.search).get('v') || 0, VS = vn && Y.variant ? Y.variant(xz, vn) : null;   // ?v=1..12: another look of the services
+    if (VS && !Y.sayt) ai.insertAdjacentHTML('beforeend', '<p class="yn-man">Videolar: Intel IoT DevKit (CC BY 4.0, qirqilgan) va Mixkit. AI belgilari namuna.</p>');   // films are inside the service sheets
     try { sessionStorage.setItem('ronna-uy', location.pathname + location.search); } catch (e) {}   // service pages come back to this home
     // one stage: the chosen field shows its picture and what AI marks on it; changes by itself until the visitor chooses
     var B = [].slice.call(ai.querySelectorAll('.yn-l button')), K = [].slice.call(ai.querySelectorAll('.yn-k')), LI = ai.querySelector('.yn-l'), cp = ai.querySelector('figcaption p'), ca = ai.querySelector('figcaption a'), hz = 0, soat = 0, tanladi = RM;

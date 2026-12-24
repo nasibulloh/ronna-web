@@ -6,7 +6,7 @@
   'use strict';
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2, cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; }, eo = function (x) { return 1 - Math.pow(1 - cl(x), 3); };
   var ROT = ['IT yechimlar.', 'mobil ilovalar.', 'web-platformalar.', 'ERP va CRM.', "sun'iy intellekt."];
-  var BOSH = 'Biznes uchun'; if (window.RonnaYangi && RonnaYangi.vn) { BOSH = "Iloji yo'q,"; ROT = ['deyishdimi?']; }   // the fifteen sites open with the new question
+  var BOSH = 'Biznes uchun'; if (window.RonnaYangi && RonnaYangi.vn && /^Iloji/.test((window.RonnaCopy || {}).slogan || '')) { BOSH = "Iloji yo'q,"; ROT = ['deyishdimi?']; }   // the fifteen sites open with the new question
   // [scene start, scene end, word, x, y from the centre of the scene (share of the screen), side of the text, kind of star]
   var LB = [[-1, .17, 'Mobil ilovalar', -.13, -.27, 'r', 0], [-1, .17, 'Web-platformalar', .13, -.165, 'r', 1], [-1, .17, 'ERP va CRM', .15, .17, 'r', 3], [-1, .17, "Sun'iy intellekt", -.1, .29, 'r', 2],
     [.29, .5, 'Jarayonlar', -.2, -.24, 'r', 2], [.29, .5, 'Moliya', .12, -.27, 'r', 0], [.29, .5, "Ma'lumotlar", .27, -.1, 'r', 1], [.29, .5, 'Mijozlar', -.24, .23, 'r', 3]];
