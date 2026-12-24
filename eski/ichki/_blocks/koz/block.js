@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var BASE = new URL('rasm/', document.currentScript.src).href, RM = matchMedia('(prefers-reduced-motion: reduce)').matches, W = 960, H = 540, FPS = 12;
-  var C = { g: '#2BE08A', r: '#FF3B4E', y: '#FFC247', w: '#E9EDF2' }, RGB = { g: [.17, .88, .54], r: [1, .23, .3], y: [1, .76, .28], w: [.91, .93, .95] };
+  var C = { g: '#F2F1EE', r: '#FF3B4E', y: '#FFC247', w: '#E9EDF2' }, RGB = { g: [.95, .95, .93], r: [1, .23, .3], y: [1, .76, .28], w: [.91, .93, .95] };
   var BONE = [[5, 7], [7, 9], [6, 8], [8, 10], [5, 6], [5, 11], [6, 12], [11, 12], [11, 13], [13, 15], [12, 14], [14, 16]];
   function mid(b) { return (b[0] + b[2]) / 2; }
   function speed(t, i) { var a = Math.max(0, i - 6), b = Math.min(t.b.length - 1, i + 6), A = t.b[a], B = t.b[b], h = (B[3] - B[1]) || 1; return Math.hypot(mid(B) - mid(A), B[3] - A[3]) / h / Math.max(1, b - a) * FPS; }
@@ -54,7 +54,13 @@
       st: function (t, i) { return MOSH(t) || (speed(t, i) < .1 ? ['r', 'Kutmoqda'] : ['g', 'Harakatda']); },
       kpi: function (L) { var y = L.filter(function (o) { return o.s === 'r'; }).length; return [['Kadrda', L.length + ' mashina'], ['Kutmoqda', y + ' ta', 'r'], ['Harakatda', (L.length - y) + ' ta', 'g']]; },
       soz: { r: "Yon tomonda mashinalar to'planmoqda. Yashil chiroqni uzaytirish taklif qilindi.", g: "Chorrahada harakat erkin." } };
-  var KATTA = { suhbat: 1, chorraha: 1,  ishchi: 1, haydovchi: 1, avtobus: 1, oqim: 1, ofis: 1 };   // clips with a large file; used only with o.katta
+  /* the road from above, cars come from afar (Mixkit 3124; real plates are blurred, the shown one is a sample) */
+  var TZ = [64, 69, 67, 96, 66, 62];
+  K.yolkam = { nom: "Yo'l kamerasi", kam: "Kamera 03, magistral", faqat: 1, at0: 6,
+      st: function (t, i, f, d) { var n = d.t.indexOf(t), v = TZ[n % 6] + Math.round(Math.sin(i * .14 + n)); return v > 90 ? ['r', v + ' km/soat'] : ['g', n ? v + ' km/soat' : '01 A 123 BC, ' + v + ' km/soat']; },
+      kpi: function (L) { var r = L.filter(function (o) { return o.s === 'r'; }).length; return [['Kadrda', L.length + ' mashina'], ['Tezlik oshgan', r + ' ta', r ? 'r' : ''], ['Ruxsat', '70 km/soat']]; },
+      soz: { r: "Tezlik oshdi: ruxsat 70 km/soat. Vaqt va yo'lak yozib olindi.", g: "Raqam, tezlik va yo'lak aniqlandi." } };
+  var KATTA = { yolkam: 1, suhbat: 1, chorraha: 1,  ishchi: 1, haydovchi: 1, avtobus: 1, oqim: 1, ofis: 1 };   // clips with a large file; used only with o.katta
   var CACHE = {};
   function data(k) { return CACHE[k] || (CACHE[k] = fetch(BASE + k + '.json').then(function (r) { return r.json(); }).then(function (d) { var m = K[k].min; if (m) d.t = d.t.filter(function (t) { return t.b.length >= m; }); return d; })); }
   function pic(s) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = s; }); }
