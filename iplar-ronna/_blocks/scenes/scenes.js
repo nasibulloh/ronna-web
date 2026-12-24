@@ -129,7 +129,7 @@
 
   /* =============================== VEB =============================== */
   S.veb = {
-    label: "Veb-platforma: boshqaruv paneli o'zini quradi",
+    label: "Web-platforma: boshqaruv paneli o'zini quradi",
     dur: 8000, still: .74,
     html: function () {
       var nav = ['Panel', 'Buyurtmalar', 'Mahsulotlar', 'Ombor', 'Mijozlar'].map(function (n, i) { return '<div class="nv' + (i ? '' : ' on') + '" style="top:' + (52 + i * 26) + 'px">' + n + '</div>'; }).join('');
@@ -2423,7 +2423,7 @@
     var P5 = ['M126 66H168C188 66 188 118 208 118', 'M126 122H208', 'M126 178H168C188 178 188 126 208 126', 'M338 110C360 110 360 62 382 62', 'M338 122H382', 'M338 134C360 134 360 182 382 182'];
     S.b_backend = def("Server qismi: so'rovlar API orqali xizmatlarga va ma'lumotlar bazasiga boradi", .8,
       '<svg class="bz wr" style="left:0;top:0" width="560" height="260" viewBox="0 0 560 260">' + P5.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '<path d="M466 206V226"/>' + P5.map(function (d, i) { return '<circle class="pk" data-p="' + i + '" r="4"/>'; }).join('') + '</svg>' +
-      node(4, 40, 122, 'web', 'Veb-sayt', 'Mijozlar') + node(4, 96, 122, 'phone', 'Mobil ilova', 'iOS, Android') + node(4, 152, 122, 'chart', '1C, bank', 'Tashqi tizimlar') +
+      node(4, 40, 122, 'web', 'Web-sayt', 'Mijozlar') + node(4, 96, 122, 'phone', 'Mobil ilova', 'iOS, Android') + node(4, 152, 122, 'chart', '1C, bank', 'Tashqi tizimlar') +
       '<div class="bz nd api" style="left:208px;top:74px;width:130px"><b>API</b><small>Yagona kirish nuqtasi</small><hr><small class="l">' + ic('shield', 12) + 'Avtorizatsiya</small><small class="l">' + ic('chart', 12) + 'Yuklama nazorati</small></div>' +
       node(382, 36, 172, 'cart', 'Buyurtmalar xizmati', '3 nusxa ishlayapti') + node(382, 96, 172, 'pay', "To'lovlar xizmati", '3 nusxa ishlayapti') + node(382, 156, 172, 'box', 'Ombor xizmati', '2 nusxa ishlayapti') +
       '<div class="bz win log" style="left:4px;top:226px;width:356px;height:166px">' + bar("So'rovlar jurnali", '<b class="live">Jonli</b>') + '<div class="lg2">' + [['POST', '/orders', '201', '38 ms'], ['GET', '/stock/2140', '200', '12 ms'], ['POST', '/payments', '201', '64 ms'], ['GET', '/orders/48213', '200', '9 ms'], ['PUT', '/stock/2140', '200', '21 ms']].map(function (r, i) { return '<div data-a="' + (.08 + i * .15).toFixed(2) + '"><b>' + r[0] + '</b><span>' + r[1] + '</span><i>' + r[2] + '</i><u>' + r[3] + '</u></div>'; }).join('') + '</div></div>' +

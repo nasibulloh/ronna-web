@@ -6,13 +6,13 @@ window.RonnaPage = (function () { var b = new URL('../../batafsil/', (document.c
 window.RonnaCopy = {
   title: "Ronna: dasturiy ta'minot ishlab chiquvchi IT kompaniya",
   slogan: "Biznes uchun IT yechimlar.",
-  description: "Ronna: mobil ilovalar, veb-platformalar, ERP va CRM tizimlari, integratsiyalar va sun'iy intellekt yechimlarini ishlab chiqamiz va qo'llab-quvvatlaymiz.",
+  description: "Ronna: mobil ilovalar, web-platformalar, ERP va CRM tizimlari, integratsiyalar va sun'iy intellekt yechimlarini ishlab chiqamiz va qo'llab-quvvatlaymiz.",
   nav: [["Xizmatlar", "#xizmatlar"], ["Mahsulotlar", RonnaPage("portfolio")], ["Yechimlar", RonnaPage("yechim")], ["Jarayon", RonnaPage("jarayon")], ["Savollar", RonnaPage("savollar")]],
   cta: { main: ["Loyihani boshlash", "#aloqa"], second: ["Xizmatlar", "#xizmatlar"] },
   hero: [
     { h: "Biznes uchun IT yechimlar.", s: "Ronna dasturiy mahsulotlarni loyihalaydi, ishlab chiqadi va qo'llab-quvvatlaydi." },
     { h: "Biznesingizni o'rganamiz.", s: "Jarayonlar va yo'qotishlarni tahlil qilib, texnik topshiriq tayyorlaymiz." },
-    { h: "Yechimni yaratamiz.", s: "Mobil ilova, veb-platforma, ERP va CRM, integratsiyalar va sun'iy intellekt." },
+    { h: "Yechimni yaratamiz.", s: "Mobil ilova, web-platforma, ERP va CRM, integratsiyalar va sun'iy intellekt." },
     { h: "Ishga tushiramiz.", s: "Sinovdan o'tkazamiz, xodimlaringizni o'qitamiz va tizimni kuzatib boramiz.", cta: true }
   ]
 };

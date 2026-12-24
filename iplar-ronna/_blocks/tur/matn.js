@@ -110,7 +110,7 @@
           ulanadi: ['Payme', 'Click', 'Telegram', 'telefoniya'] }] },
 
     /* ------------------------------------------------------------------ 3 */
-    veb: { nom: 'Veb-saytlar', qisqa: 'Veb-saytlar', en: 'Web development', fon: 'oq', uy: 0,
+    veb: { nom: 'Web-saytlar', qisqa: 'Web-saytlar', en: 'Web development', fon: 'oq', uy: 0,
       lead: "Kompaniya sayti, onlayn do'kon va mijoz kabineti. Telefonda ham, kompyuterda ham qulay.",
       yana: ['Marketpleys', 'Ulgurji savdo kabineti', "Ko'chmas mulk sayti", 'Mehmonxona sayti', "O'quv platformasi", 'Klinika sayti'],
       mahsulotlar: [
