@@ -8,5 +8,3 @@ cat > "$1/index.html" <<'H'
 <script>location.replace('iplar-ronna-yangi/'+location.search+location.hash)</script><meta http-equiv="refresh" content="1;url=iplar-ronna-yangi/"><style>body{background:#0B0B0C;color:#fff}a{color:#fff}</style></head>
 <body><noscript><a href="iplar-ronna-yangi/">Ronna</a></noscript></body></html>
 H
-# the earlier address of the same site
-mkdir -p "$1/iplar-ronna"; sed "s#'iplar-ronna-yangi/'#'../iplar-ronna-yangi/'#;s#url=iplar#url=../iplar#;s#href=\"iplar#href=\"../iplar#" "$1/index.html" > "$1/iplar-ronna/index.html"

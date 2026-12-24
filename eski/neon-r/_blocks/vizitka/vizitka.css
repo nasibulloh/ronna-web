@@ -73,3 +73,8 @@
 .rk-seen .nr-g{animation:nr-on 1.5s steps(1) backwards,nr-br 4.6s 1.5s ease-in-out infinite}.rk-seen .nr-t{animation:nr-on 1.5s steps(1) backwards}.rk-seen .nr-r{animation:nr-run 5.2s 1.6s cubic-bezier(.45,.1,.4,1) infinite backwards}
 @keyframes nr-on{0%{opacity:.12}14%{opacity:1}20%{opacity:.2}34%{opacity:.9}40%{opacity:.35}58%{opacity:1}}@keyframes nr-br{50%{opacity:.78}}@keyframes nr-run{from{stroke-dashoffset:.12}75%,to{stroke-dashoffset:-1.12}}
 @media (prefers-reduced-motion:reduce){.nr-r{display:none}.nr-g,.nr-t{animation:none!important}}
+
+/* neon bulbs and tubes dim one after another; the dark red card */
+.rk-seen .nr-l{animation:nr-l 3.6s calc(var(--i)*.16s) ease-in-out infinite}@keyframes nr-l{0%,60%,100%{opacity:1}28%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.nr-l{animation:none!important}}
+.rk[data-look=toqqizil]{--face:#5E0009}.rk[data-look=toqqizil] .rk-card{background:#5E0009;color:#fff}.rk[data-look=toqqizil] .rk-film{opacity:.12}.rk[data-look=toqqizil] .rk-logo rect{fill:#fff}

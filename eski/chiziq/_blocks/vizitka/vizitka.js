@@ -54,6 +54,39 @@
     var T = '<g transform="translate(668 250) rotate(-19)">';
     return T + ring(false) + planet(false) + '</g><g transform="translate(546 109) scale(2.35)"><rect class="v-bar" width="12" height="120"/><g fill="currentColor"><path d="' + R + '"/><path d="' + LEG + '"/></g></g>' + T + '<path d="' + arc(3.5, true) + '" fill="none" stroke="var(--face,#1f1e21)" stroke-width="27" class="o-gap"/>' + ring(true) + planet(true) + '</g>';
   })();
+  // neonr: the logo's own R as a neon sign, its exact contour: the bar in red glass, the letter in white glass; it hangs just above a floor that mirrors it. Glow is stacked soft strokes, no filters (owner, 2026-12-24)
+  LINE.neonr = (function () {
+    var K = 2.46, bar = 'M0 0H12V120H0Z', let_ = 'M21 0H58A34 34 0 0 1 77.02 62.18L104 120H76L53.47 68H21V46H58A12 12 0 0 0 58 22H21Z', floor = 'M-40 398H940';
+    function s(d, w, c, o, k) { return '<path d="' + d + '" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="' + c + '" stroke-width="' + w + '" opacity="' + o + '"' + (k || '') + '/>'; }
+    function at(h) { return '<g transform="translate(588 72) scale(' + K + ')">' + h + '</g>'; }
+    var halo = '', haze = '', i; for (i = 0; i < 13; i++) { halo += s(bar + let_, ((112 - i * 8.2) / K).toFixed(2), '#E10014', (.011 + i * .0036).toFixed(4)); haze += s(floor, (60 - i * 4.2).toFixed(1), '#E10014', (.010 + i * .003).toFixed(4)); }
+    var red = s(bar, 5.2, '#7A000B', 1) + s(bar, 4.2, '#F0091F', 1) + s(bar, 2.4, '#FF4A58', 1) + s(bar, 1, '#FFD9D6', 1);
+    var white = s(let_, 5.2, '#8A000C', 1) + s(let_, 4.2, '#FF3044', 1) + s(let_, 2.9, '#FFB3B3', 1) + s(let_, 1.7, '#FFFFFF', 1);
+    var mir = s(bar + let_, 9, '#E10014', .22) + s(bar, 4, '#F0091F', .9) + s(let_, 4, '#FF6A74', .8);
+    return '<defs><radialGradient id="nrg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E10014" stop-opacity=".32"/><stop offset="1" stop-color="#E10014" stop-opacity="0"/></radialGradient><linearGradient id="nrf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0B0B0C" stop-opacity=".35"/><stop offset=".9" stop-color="#0B0B0C"/></linearGradient><clipPath id="nrc"><rect x="-40" y="399" width="980" height="110"/></clipPath></defs>' +
+      '<g class="nr-g"><ellipse cx="712" cy="222" rx="330" ry="250" fill="url(#nrg)"/>' + at(halo) + haze + '</g>' +
+      '<g clip-path="url(#nrc)"><g transform="translate(0 597) scale(1 -.5)" opacity=".62">' + at(mir) + '</g><rect x="-40" y="399" width="980" height="110" fill="url(#nrf)"/></g>' +
+      '<g class="nr-t">' + s(floor, 3.4, '#E10014', .9) + s(floor, 1.2, '#FFB3B3', .9) + at(red + white + s(let_, 2.6, '#fff', 1, ' class="nr-r" pathLength="1"')) + '</g>';
+  })();
+  // three neon cards the owner picked: neon-chiroq (bulbs), neon-nay (tubes laid across), neon-oq (white glass, for the dark red card) (owner, 2026-12-24)
+  (function () {
+    var K = 2.46, X = 588, Y = 72, bar = 'M0 0H12V120H0Z', let_ = 'M21 0H58A34 34 0 0 1 77.02 62.18L104 120H76L53.47 68H21V46H58A12 12 0 0 0 58 22H21Z';
+    function s(d, w, c, o) { return '<path d="' + d + '" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="' + c + '" stroke-width="' + w + '"' + (o ? ' opacity="' + o + '"' : '') + '/>'; }
+    function at(h) { return '<g transform="translate(' + X + ' ' + Y + ') scale(' + K + ')">' + h + '</g>'; }
+    function halo(p, c) { var h = '', i; for (i = 0; i < 13; i++) h += s(bar + let_, ((112 - i * 8.2) / K).toFixed(2), c, ((.011 + i * .0036) * p).toFixed(4)); return h; }
+    function wash(id, o, c) { return '<radialGradient id="' + id + '"><stop offset="0" stop-color="' + c + '" stop-opacity="' + o + '"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient><ellipse cx="712" cy="222" rx="340" ry="260" fill="url(#' + id + ')"/>'; }
+    function put(name, glow, tube) { LINE[name] = '<g class="nr-g">' + glow + '</g><g class="nr-t">' + tube + '</g>'; }
+    // inside the logo's R? bowl and arms first, then the leg
+    function inside(x, y) { if (x < 21) return false; if (y <= 68) { if (x <= 58) return y <= 22 || y >= 46 || Math.hypot(x - 58, y - 34) >= 12 && x > 58; var r = Math.hypot(x - 58, y - 34); if (r <= 34 && r >= 12) return true; } var t = (y - 62.18) / 57.82; return y > 60 && x <= 77.02 + 26.98 * t && x >= 53.47 + 22.53 * (y - 68) / 52; }
+    var dots = '', spots = '', rows = '', x, y;
+    for (y = 3; y < 120; y += 6) for (x = 6; x < 105; x += 6) { var px = x === 6 ? 6 : x + .5; if (x !== 6 && !inside(px, y)) continue; var u = (px * K + X).toFixed(1), v = (y * K + Y).toFixed(1);
+      spots += '<circle cx="' + u + '" cy="' + v + '" r="13" fill="#E10014" opacity=".16"/>';
+      dots += '<g class="nr-l" style="--i:' + ((x + y) / 14).toFixed(2) + '"><circle cx="' + u + '" cy="' + v + '" r="5.6" fill="' + (x === 6 ? '#F0091F' : '#FF3044') + '"/><circle cx="' + u + '" cy="' + v + '" r="3.4" fill="' + (x === 6 ? '#FF7A82' : '#fff') + '"/></g>'; }
+    for (y = 5; y < 120; y += 10) { var r = 'M-3 ' + y + 'H110'; rows += '<g class="nr-l" style="--i:' + (y / 16).toFixed(2) + '">' + s(r, 5, '#8A000C') + s(r, 4, '#F0091F') + s(r, 2.5, '#FF7A82') + s(r, 1.3, '#fff') + '</g>'; }
+    put('neon-chiroq', wash('nw1', .34, '#E10014') + spots, dots);
+    put('neon-nay', wash('nw2', .34, '#E10014') + at(halo(.9, '#E10014')), '<clipPath id="nwc"><path d="' + bar + let_ + '"/></clipPath>' + at('<g clip-path="url(#nwc)">' + rows + '</g>'));
+    put('neon-oq', wash('nw3', .75, '#FF2A3C') + at(halo(1.5, '#FF6A74')), at(s(bar + let_, 5, '#FF5A66') + s(bar + let_, 3.6, '#FFC4C2') + s(bar + let_, 2.2, '#fff')));
+  })();
   var DEF = '<defs><linearGradient id="vg" x1="0" x2="1"><stop offset="0" stop-color="#8A000C" stop-opacity="0"/><stop offset=".3" stop-color="#C40011"/><stop offset=".7" stop-color="#F5182B"/><stop offset="1" stop-color="#FF4A56"/></linearGradient><linearGradient id="vb" gradientUnits="userSpaceOnUse" x1="0" x2="900"><stop offset="0" stop-color="#8A000C" stop-opacity="0"/><stop offset=".14" stop-color="#A80010"/><stop offset=".34" stop-color="#D00013"/><stop offset=".72" stop-color="#F5182B"/><stop offset="1" stop-color="#FF4A56"/></linearGradient></defs>';
   // Ronna's own marks (belgi.js), by name: r, tugun, cheksiz, lenta, nol, galaktika, sayyora, tuynuk, robot, chip, neyron
   Object.keys(window.RonnaBelgi || {}).forEach(function (k) { var b = RonnaBelgi[k]; if (LINE[k]) return;
