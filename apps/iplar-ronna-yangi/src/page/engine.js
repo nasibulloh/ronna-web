@@ -332,7 +332,7 @@ function words(f, now) { let zk = 0; if (!t0) t0 = now; const intro = RM ? 1 : c
 
 
 /* the four streams carry the four kinds of work */
-const LB = ['Web-platformalar', 'Mobil ilovalar', 'Avtomatlashtirish', "Sun'iy intellekt"].map(t => { const e = document.createElement('div'); e.className = 'lane'; e.textContent = t; stage.appendChild(e); return e; });
+const LB = ["Sun'iy intellekt", 'ERP va CRM', 'Web va mobil', 'Kiberxavfsizlik'].map(t => { const e = document.createElement('div'); e.className = 'lane'; e.textContent = t; stage.appendChild(e); return e; });
 let W_ = 1, H_ = 1, top = 0, len = 1, far = 1;
 function measure() { top = story.getBoundingClientRect().top + scrollY; len = Math.max(1, story.offsetHeight - innerHeight); }
 function size() { const r = stage.getBoundingClientRect(); W_ = r.width; H_ = r.height; const asp = W_ / H_, pr = DPR * q01; camera.aspect = asp; camera.fov = asp < 1.6 ? Math.min(64, 2 * Math.atan(Math.tan(22.5 * Math.PI / 180) * 1.6 / asp) * 180 / Math.PI) : 45; far = asp < 1 ? Math.max(1, .75 / asp) : 1; renderer.setPixelRatio(pr); renderer.setSize(W_, H_, false); composer.setPixelRatio(pr); composer.setSize(W_, H_); measure(); zones(); }
