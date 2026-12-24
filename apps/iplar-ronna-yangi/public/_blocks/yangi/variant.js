@@ -36,8 +36,9 @@
   // a still screen with a long scroll: f(p) with p = 0..N-1, smoothed; act(i) when the middle service changes
   function pin(R, N, step, f, act) {
     var tr = R.querySelector('.vr-tr'), p = -1, q = 0, raf = 0, cur = -1, kor = false; tr.style.height = 'calc(' + Math.round((N - 1) * step * 100 + 30) + 'vh + 100svh)';
-    function maq() { return cl(-tr.getBoundingClientRect().top / (innerHeight * step), 0, N - 1); }
-    function kadr() { raf = 0; q = maq(); p = p < 0 || Math.abs(q - p) > 3 ? q : p + (q - p) * .16; if (Math.abs(q - p) < .0008) p = q; f(p); var i = Math.round(p); if (i !== cur) { cur = i; act(i, kor); dot(i); } if (kor && p !== q) raf = requestAnimationFrame(kadr); }
+    // Safari can report the page without its opening for one frame while a new screen loads: a sudden shift of the whole stage is believed only when it lasts
+    var joy = null, shub = 0; function maq() { var t = tr.getBoundingClientRect().top, y = t + scrollY; if (joy !== null && Math.abs(y - joy) > innerHeight && shub < 8) { shub++; return q; } shub = 0; joy = y; return cl(-t / (innerHeight * step), 0, N - 1); }
+    function kadr() { raf = 0; q = maq(); p = p < 0 || Math.abs(q - p) > 3 ? q : p + (q - p) * .16; if (Math.abs(q - p) < .0008) p = q; f(p); var i = Math.round(p); if (i !== cur) { cur = i; act(i, kor); dot(i); } if (shub || kor && p !== q) raf = requestAnimationFrame(kadr); }
     function on() { if (!raf) raf = requestAnimationFrame(kadr); }
     function dot(i) { [].forEach.call(R.querySelectorAll('.vr-d [data-go]'), function (b, k) { b.setAttribute('aria-current', k === i); if (k === i) { var n = b.parentNode; if (n.scrollWidth > n.clientWidth) n.scrollTo({ left: b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); } }); }
     var go = function (i, tez) { scrollTo({ top: tr.getBoundingClientRect().top + scrollY + innerHeight * step * i + 2, behavior: tez ? 'instant' : 'smooth' }); };
