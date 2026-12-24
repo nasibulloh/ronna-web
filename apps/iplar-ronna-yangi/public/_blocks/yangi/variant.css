@@ -81,28 +81,28 @@
 @media (min-width:901px){.vr-kino .tx-kt{left:auto;right:var(--yo);bottom:calc(74px + 2vh);gap:8px;padding:10px 24px 10px 10px}.vr-kino .tx-kt i{width:5.2vw;height:4vw}.vr-kino .tx-kt p{white-space:nowrap;margin-left:12px;font-size:14px}.vr-kino .tx-kt p b{font-size:18px}}
 @media (max-width:900px){.vr-kino .yr-ek .ek{transform:scale(1.42);transform-origin:62% 0}.vr-kino .vr-pin>.vr-i>.vr-r[data-t=ek]{bottom:60px}.vr-kino .tx-kt{display:none}
 .vr-kino .vr-pin>.vr-i>.vr-r[data-t=tur]:has(.tu-uiux){bottom:34svh;height:auto}.vr-kino .vr-pin>.vr-i:has(>[data-t=tur] .tu-uiux){background:#0a0a0c}}
-/* "Loyihani boshlash" (owner, 2026-12-24): a soft sunlight crosses the red button now and then, and its glow breathes. Under the words, so they stay sharp */
-html[data-xiz] a.rn-btn--primary[href="#aloqa"]{position:relative;isolation:isolate}
-html[data-xiz] a.rn-btn--primary[href="#aloqa"]::before,html[data-xiz] a.rn-btn--primary[href="#aloqa"]::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
-html[data-xiz] a.rn-btn--primary[href="#aloqa"]::before{box-shadow:0 0 26px 1px rgba(255,30,44,.75);opacity:.25;animation:tg-nafas 5s ease-in-out infinite}
-html[data-xiz] a.rn-btn--primary[href="#aloqa"]::after{background:radial-gradient(ellipse 50% 95% at 50% 50%,rgba(255,190,160,.5),rgba(255,110,85,.3) 45%,transparent 72%) no-repeat 170% 0/62% 100%;animation:tg-nur 5s cubic-bezier(.45,.05,.4,1) infinite}
-@keyframes tg-nafas{0%,45%,100%{opacity:.25}22%{opacity:.95}}
-@keyframes tg-nur{0%{background-position:-170% 0}42%,100%{background-position:270% 0}}
-@media (prefers-reduced-motion:reduce){html[data-xiz] a.rn-btn--primary[href="#aloqa"]::before{animation:none}html[data-xiz] a.rn-btn--primary[href="#aloqa"]::after{display:none}}
 /* the services as signs of dust: one stage, the words on the left, the sign on the right */
 .vr-tm{background:radial-gradient(60vw 60vw at 74% 46%,#120709,#060607 62%)!important}.tm-cv{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .vr-kino .vr-tm>.vr-i{background:none;--tx:#fff;--tx2:rgba(255,255,255,.76);--ch:rgba(255,255,255,.12);--bg:#060607}.vr-tm>.vr-i>.vr-r{display:none!important}.vr-kino .vr-tm .vr-b{background:#E10014;color:#fff}.vr-tm>.vr-i[data-ton=qizil] h3::after{filter:none}
 html[data-theme=light] .vr-tm{background:radial-gradient(60vw 60vw at 74% 46%,#fff,#F2F1EE 62%)!important}html[data-theme=light] .vr-kino .vr-tm>.vr-i{--tx:#0b0b0c;--tx2:rgba(11,11,12,.74);--ch:rgba(11,11,12,.08);--bg:#F2F1EE}
 /* the sign can be turned by hand */
-.vr-tm{touch-action:pan-y;cursor:grab}.vr-tm.ush,.vr-tm.ush *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}.vr-tm .vr-m{cursor:auto}
+.vr-tm{touch-action:pan-y;cursor:pointer}.vr-tm.ush,.vr-tm.ush *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}.vr-tm .vr-m{cursor:auto}
 /* under the dust name: one plain line */
 .tm-tv{position:absolute;left:70%;bottom:86px;translate:-50% 0;width:min(46vw,680px);margin:0;text-align:center;font-size:clamp(17px,1.15vw,21px);line-height:1.4;color:var(--tx2);text-wrap:balance;pointer-events:none}
-.tm-tv{visibility:hidden;filter:blur(6px);transition:filter .5s,visibility .5s,clip-path .7s;clip-path:inset(0 50% 0 50%)}.tm-tv.kel{visibility:inherit;filter:none;clip-path:inset(0)}
+.tm-tv{visibility:hidden}.tm-tv.kel{visibility:inherit}
 .tm-tv b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (max-width:900px){.tm-tv{left:50%;bottom:72px;width:calc(100% - 40px);font-size:15.5px;line-height:1.35}}
-/* "Batafsil": fine dust drifts through the red, the letters stay sharp */
-.vr-kino .vr-tm .vr-b{position:relative;isolation:isolate;overflow:hidden;box-shadow:0 0 0 0 rgba(255,40,50,.5);animation:tm-nafas 4.3s ease-in-out infinite}
-.vr-kino .vr-tm .vr-b::before,.vr-kino .vr-tm .vr-b::after{content:"";position:absolute;inset:0;z-index:-1;-webkit-mask-image:radial-gradient(ellipse 42% 62% at 50% 50%,transparent 70%,#000);mask-image:radial-gradient(ellipse 42% 62% at 50% 50%,transparent 70%,#000);background:radial-gradient(circle at 12px 9px,rgba(255,214,170,.95) .8px,transparent 1.6px),radial-gradient(circle at 41px 31px,rgba(255,255,255,.8) .7px,transparent 1.5px),radial-gradient(circle at 70px 16px,rgba(255,190,140,.8) 1px,transparent 1.8px),radial-gradient(circle at 88px 41px,rgba(255,255,255,.65) .6px,transparent 1.4px);background-size:96px 50px;animation:tm-oq 5s linear infinite}
-.vr-kino .vr-tm .vr-b::after{background-size:64px 37px;opacity:.55;animation-duration:3.2s;animation-name:tm-oq2}
-@media (hover:hover){.vr-kino .vr-tm .vr-b:hover::before{animation-duration:1.6s}.vr-kino .vr-tm .vr-b:hover::after{animation-duration:1.1s}}
-@keyframes tm-oq{to{background-position:96px 0}}@keyframes tm-oq2{to{background-position:64px 0}}@keyframes tm-nafas{50%{box-shadow:0 0 26px 2px rgba(255,40,50,.5)}}
+/* living small texts (owner, 2026-12-24: the plain lines were dull). A line is written by a red-hot edge, then now and then a light passes over it. The letters stay real text */
+.vr-tm .vr-g,.tm-tv.kel{color:var(--nt);-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;background-size:300% 100%}
+.vr-tm .vr-g{background-image:linear-gradient(100deg,var(--nt) 41%,var(--no) 47%,var(--nq) 50%,var(--no) 53%,var(--nt) 59%);background-position:100% 0;animation:nt-nur 5.2s 1.2s ease-in-out infinite}
+.tm-tv.kel{background-image:linear-gradient(100deg,transparent 43%,var(--no) 48%,var(--nq) 50%,var(--no) 52%,transparent 57%),linear-gradient(100deg,var(--nt) 43%,var(--no) 47%,var(--nq) 51%,transparent 56%);background-position:100% 0,0 0;animation:nt-yoz .95s cubic-bezier(.3,.1,.4,1) backwards,nt-nur2 2.6s 1.3s ease-in-out}
+@keyframes nt-yoz{from{background-position:100% 0,100% 0}}@keyframes nt-nur2{0%{background-position:100% 0,0 0}60%,100%{background-position:0 0,0 0}}
+/* the names below: each has its own small star; light walks over them from the first to the last; the chosen one burns red */
+.vr-kino .vr-d.vr-nom{background:linear-gradient(0deg,#060607 35%,transparent);padding-top:18px}html[data-theme=light] .vr-kino .vr-d.vr-nom{background:linear-gradient(0deg,#F2F1EE 35%,transparent)}
+.vr-kino .vr-d.vr-nom span{font-weight:600;font-size:clamp(13px,.95vw,16.5px);-webkit-text-fill-color:transparent;-webkit-background-clip:text;background:linear-gradient(100deg,var(--nn,#A3A09C) 40%,var(--no) 47%,var(--nq) 50%,var(--no) 53%,var(--nn,#A3A09C) 60%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:nt-qat 7.2s calc(var(--i,0)*.42s) linear infinite}html[data-theme=light] .vr-kino .vr-d.vr-nom{--nn:#5E5E63}
+.vr-kino .vr-d.vr-nom button::after{left:50%;right:auto;translate:-50% 0;width:4px;height:4px!important;border-radius:9px;background:#8d8a86;transition:width .55s cubic-bezier(.2,.8,.2,1),background-color .3s,box-shadow .4s}
+.vr-kino .vr-d.vr-nom button:hover::after{background:#FF4A36;box-shadow:0 0 12px 2px rgba(255,60,50,.8)}
+.vr-kino .vr-d.vr-nom [aria-current=true]::after{width:calc(100% - 12px);height:3px!important;background:linear-gradient(90deg,transparent,#fff,transparent) -60% 0/40% 100% no-repeat #FF1E30;box-shadow:0 0 16px 1px rgba(255,30,44,.85);animation:nt-uch 2.4s ease-in-out infinite}@keyframes nt-uch{to{background-position:160% 0}}
+.vr-kino .vr-d.vr-nom [aria-current=true] span{--nn:var(--no);filter:drop-shadow(0 0 9px rgba(255,50,50,.6))}.vr-kino .vr-d.vr-nom button:hover span{--nn:var(--no)}
+@media (prefers-reduced-motion:reduce){.vr-tm .vr-g,.tm-tv.kel,.vr-kino .vr-d.vr-nom :is(span,button::after){animation:none!important}}
+@media (max-width:900px){.vr-kino .vr-d.vr-nom{padding:10px 20px 8px}.tm-tv{bottom:62px}}

@@ -45,7 +45,7 @@
       '<nav class="tu-nav" aria-label="Qadamlar"></nav><ol class="tu-qad"></ol></div>' + (d.oqim ? '<div class="tu-yo"></div>' : '') + '</section>' +
       '<section class="tu-kir"></section><section class="tu-key"></section><section class="tu-ar" id="ariza" aria-labelledby="tu-ah"></section></main>' +
       '<footer class="tu-f"><nav aria-label="Boshqa xizmatlar"><h2>Boshqa xizmatlar</h2>' + map(T.tartib.filter(function (x) { return x !== id; }), tl) + '</nav><div class="tu-fb"><a class="tu-lg" href="' + uy + '" aria-label="Ronna bosh sahifasi">' + LOGO + '</a><small>Ekranlardagi ism, summa va ko\'rsatkichlar namuna. Tizim buyurtmachi ishiga moslab quriladi.' + (d.manba ? ' ' + d.manba : '') + '</small></div></footer>';
-    document.body.appendChild(el); document.title = 'Ronna: ' + d.nom;
+    document.body.appendChild(el); document.title = 'Ronna';
     var q = function (s) { return el.querySelector(s); }, sec = q('.tu-h'), sah = q('.tu-sah'), host = q('.tu-rasm'), tabs = [].slice.call(el.querySelectorAll('.tu-tab [data-m]')), pz = q('.tu-pz');
 
     var st = { t: [] }, api = asbob(host, st);

@@ -13,7 +13,7 @@
   function uyda(x) { if (!x.bosh) return x; var y = Object.assign({}, x); y.ich = x.bosh.map(function (b) { var k = x.ich[b[0]].slice(); if (b[1]) k[2] = b[1]; k.asl = b[0]; return k; }); return y; }
   // words of one service; its kinds change the picture beside them
   function matn(x, i, max) {
-    return '<p class="vr-n">' + String(i + 1).padStart(2, '0') + '</p><h3>' + esc(x.nom) + '</h3><p class="vr-g">' + esc(x.gap) + '</p><div class="vr-c" role="group" aria-label="' + esc(x.nom) + ' turlari">' + x.ich.slice(0, max || 6).map(function (k, j) { return '<button type="button" data-k="' + j + '" aria-pressed="' + !j + '">' + esc(k[0]) + '</button>'; }).join('') + '</div><a class="vr-b" href="' + kim(x) + '">Batafsil ' + Y.ok + '</a>';
+    return '<h3>' + esc(x.nom) + '</h3><p class="vr-g">' + esc(x.gap) + '</p><div class="vr-c" role="group" aria-label="' + esc(x.nom) + ' turlari">' + x.ich.slice(0, max || 6).map(function (k, j) { return '<button type="button" data-k="' + j + '" aria-pressed="' + !j + '">' + esc(k[0]) + '</button>'; }).join('') + '</div><a class="vr-b" href="' + kim(x) + '">Batafsil ' + Y.ok + '</a>';
   }
   // a living picture: loaded when near, plays when wanted, thrown away when far
   function Jon(host, x, o) {
@@ -48,7 +48,7 @@
     koz([tr], function (e, v) { kor = v; if (v) on(); act(cur < 0 ? 0 : cur, v); }, '30% 0px'); addEventListener('scroll', on, { passive: true }); addEventListener('resize', function () { p = -1; on(); });
     R.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) go(+b.getAttribute('data-go')); }); on(); return go;
   }
-  function nuqta(X) { return '<nav class="vr-d" aria-label="Xizmatni tanlang">' + X.map(function (x, i) { return '<button type="button" data-go="' + i + '"><span>' + esc(x.nom) + '</span></button>'; }).join('') + '</nav>'; }
+  function nuqta(X) { return '<nav class="vr-d" aria-label="Xizmatni tanlang">' + X.map(function (x, i) { return '<button type="button" data-go="' + i + '" style="--i:' + i + '"><span>' + esc(x.nom) + '</span></button>'; }).join('') + '</nav>'; }
   // pictures near the middle live, only the middle one plays
   function yaqin(L, i, kor, d) { L.forEach(function (J, k) { var u = Math.abs(k - i); if (window.RonnaChang && J.m) { var h3 = J.m.querySelector('h3'); if (kor && k === i) RonnaChang.yig(h3, 1); else RonnaChang.yash(h3, h3.classList.contains('chg') ? 500 : 0); }   // the name gathers from dust each time
      if (kor && u <= d) J.bor(); else if (!kor || u > d + 1) J.yoq(); if (kor && k === i) { J.play(); if (J.t) J.t.yur(); } else { J.pause(); if (J.t) J.t.tox(); } }); }
@@ -67,11 +67,12 @@
     function och() { if (SH || !window.RonnaTimsol) return; SH = RonnaTimsol(P, X.map(function (x) { return x.id; }), NOM); SH.p(pz); SH.kor(kz); }
     var hf = Promise.race([document.fonts && document.fonts.load ? document.fonts.load('700 120px Manrope', "Ag'") : 0, new Promise(function (r) { setTimeout(r, 2500); })]).catch(function () { }); addEventListener('ronna:timsol', function () { hf.then(och); }); hf.then(och);   // the names are cut from our own letters, so these must be here first
     // the name stands in the dust; under it one plain line tells what it is; the button follows
-    function yoz(J, n) { var k = J.x.ich[n - 1], t = k ? k[1].split('. ')[0].replace(/\.$/, '') + '.' : ''; J.tv.classList.remove('kel'); clearTimeout(J.tt); J.tt = setTimeout(function () { J.tv.innerHTML = '<b>' + esc(NOM[L.indexOf(J)][n]) + '. </b>' + esc(t); J.tv.classList.toggle('kel', !!t); }, 420); }
+    function yoz(J, n) { var k = J.x.ich[n - 1], t = k ? k[1].split('. ')[0].split(': ').pop().replace(/\.$/, '') + '.' : ''; t = t.charAt(0).toUpperCase() + t.slice(1); J.tv.classList.remove('kel'); clearTimeout(J.tt); J.tt = setTimeout(function () { J.tv.innerHTML = '<b>' + esc(NOM[L.indexOf(J)][n]) + '. </b>' + esc(t); J.tv.classList.toggle('kel', !!t); }, 420); }
     function tur(J, i, n) { J.n = n; J.b.href = kim(J.x, n ? n - 1 : 0); if (SH) SH.tanla(i, n); yoz(J, n); }
     function yur() { clearTimeout(tm); tm = setTimeout(function () { var J = L[cur]; if (!document.hidden && kz && J && !(SH && SH.band())) tur(J, cur, J.n >= J.N ? (J.x.id === 'uy' ? 1 : 0) : J.n + 1); yur(); }, L[cur] && !L[cur].n && X[cur].id !== 'ai' ? 3000 : MS); }   // round and round: a quick change, a short rest
     L.forEach(function (J) { J.n = 0; J.N = Math.min(6, J.x.ich.length); J.b = J.a.querySelector('.vr-b'); J.a.querySelector('.vr-c').remove(); J.tv = el('tm-tv', '', 'p'); J.a.appendChild(J.tv); });
     P.tur = function (n) { tur(L[cur], cur, n); yur(); };
+    P.addEventListener('timsol:bos', function () { if (kz && L[cur] && Math.abs(pz - cur) < .2) L[cur].b.click(); });   // a tap on the sign opens its service, a pull turns it
     return pin(R, X.length, .6, function (p) { var b = Math.floor(p + 1e-4); p = b + sm((p - b - .3) / .62); pz = p; if (SH) SH.p(p); matnlar(L, p); L.forEach(function (J, i) { var d = Math.abs(i - p); J.a.style.visibility = d < .5 ? 'visible' : 'hidden'; J.tv.style.opacity = d < .5 ? cl(1 - d * 5, 0, 1) : 0; }); }, function (i, k) { kz = k; if (SH) SH.kor(k); if (i !== cur) { cur = i; L.forEach(function (J, n) { if (n !== i) { if (J.n) { J.n = 0; J.b.href = kim(J.x); } clearTimeout(J.tt); J.tv.classList.remove('kel'); } }); } if (k) { if (X[i].id === 'uy' && !L[i].n) tur(L[i], i, 1); yur(); } else clearTimeout(tm); L.forEach(function (J, n) { var h = J.m.querySelector('h3'); if (!window.RonnaChang) return; if (k && n === i) RonnaChang.yig(h, 1); else RonnaChang.yash(h, h.classList.contains('chg') ? 500 : 0); }); });
   }
 

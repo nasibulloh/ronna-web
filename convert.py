@@ -20,6 +20,7 @@ def shared(P):
         for f in ('ui.js','ui.css','tur.js','tur.css','matn.js','uy.js'): cp(f'{S}/_blocks/tur/{f}',f'{P}/_blocks/tur/{f}')
     if 'iplar-ronna-yangi' in P:   # the new home: ten services, meaning, company, products, AI ideas (owner, 2026-12-24)
         for f in ('royxat.js','bosh.js','bosh.css','variant.js','variant.css','chang.js','qadam.js','oyoq.js','oyoq.css','rejim.js','rejim.css'): cp(f'{S}/_blocks/yangi/{f}',f'{P}/_blocks/yangi/{f}')
+        cp(f'{S}/signal-v3/iplar-yangi/icon.png',f'{P}/icon.png')
         cp(f'{S}/signal-v3/iplar-yangi/og.jpg',f'{P}/og.jpg')   # the picture shown when the address is shared
         shutil.copytree(f'{S}/_blocks/yangi/soha',f'{P}/_blocks/yangi/soha',dirs_exist_ok=True)
     if 'iplar-ronna' in P:   # the loan product is a tool for bank staff, customers have no part in it (owner, 2026-12-23)
@@ -129,32 +130,11 @@ for f in ('karta/karta.js','karta/karta.css','vizitka/qr.js','vizitka/vizitka.cs
 for f in ('j.css','j.js','gl.js'): cp(f'{S}/jonli-vizitka/{f}',f'{P}/{f}')
 open(f'{P}/index.html','w').write(open(f'{S}/jonli-vizitka/index.html').read().replace('../_blocks/','./_blocks/'))
 
-# ichki page: inner pages of the services (AI, security), a plain static page at /ronna-web/ichki/ (owner, 2026-12-23)
-P=f'{R}/eski/ichki'
-for d in ('ekran','koz','ichki'):
-    for f in os.listdir(f'{S}/_blocks/{d}'):
-        if re.fullmatch(r'(block\d?|malumot\d?)\.(js|css)',f): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
-    for k in ('rasm','hayot'):
-        if os.path.isdir(f'{S}/_blocks/{d}/{k}'): shutil.copytree(f'{S}/_blocks/{d}/{k}',f'{P}/_blocks/{d}/{k}',dirs_exist_ok=True,ignore=shutil.ignore_patterns('shahar-*'))
+# yangi-xizmat: one page per service, all in one folder (owner, 2026-12-24: the earlier drawn screens and their pages /tur/ and /ichki/ are gone, archive: ~/ronna/_arxiv/batafsil-ekranli-2026-12-24)
+P=f'{R}/eski/yangi-xizmat'; shutil.rmtree(P,ignore_errors=True)
+for d,F in (('tur',('ui.js','ui.css','tur.js','tur.css','matn.js','ariza.js')),('yangi',('sahifa.js','sahifa.css','rejim.js','rejim.css','oyoq.js','oyoq.css','chang.js','royxat.js','tavsif.js'))):
+    for f in F: cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
 cp(f'{S}/_ds/tokens.css',f'{P}/_ds/tokens.css')
-open(f'{P}/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'./\1/',open(f'{S}/ichki/index.html').read()))
-
-# tur: the service-type pages, plain static pages at /ronna-web/tur/<id>/ (owner, 2026-12-23)
-P=f'{R}/eski/tur'
-for d in ('ekran','koz','tur','yangi'):
-    os.makedirs(f'{P}/_blocks/{d}',exist_ok=True)
-    for f in os.listdir(f'{S}/_blocks/{d}'):
-        if re.fullmatch(r'[\w-]+\.(js|css)',f) and f!='tekshir.js': cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
-    for k in ('rasm','hayot','katta','afisha'):
-        if os.path.isdir(f'{S}/_blocks/{d}/{k}'): shutil.copytree(f'{S}/_blocks/{d}/{k}',f'{P}/_blocks/{d}/{k}',dirs_exist_ok=True,ignore=shutil.ignore_patterns('shahar-*','MANBA.txt'))
-cp(f'{S}/_ds/tokens.css',f'{P}/_ds/tokens.css')
-for i in os.listdir(f'{S}/tur'):
-    if os.path.isfile(f'{S}/tur/{i}/index.html'):
-        h=open(f'{S}/tur/{i}/index.html').read(); os.makedirs(f'{P}/{i}',exist_ok=True)
-        open(f'{P}/{i}/index.html','w').write(re.sub(r'\.\./\.\./(_blocks|_ds)/',r'../\1/',h))
-
-# yangi-xizmat: one page per service of the new home; every script and picture comes from ../tur/ (owner, 2026-12-24)
 for i in os.listdir(f'{S}/yangi-xizmat'):
     if os.path.isfile(f'{S}/yangi-xizmat/{i}/index.html'):
-        os.makedirs(f'{R}/eski/yangi-xizmat/{i}',exist_ok=True); open(f'{R}/eski/yangi-xizmat/{i}/index.html','w').write(re.sub(r'\.\./\.\./(_blocks|_ds)/',r'../../tur/\1/',open(f'{S}/yangi-xizmat/{i}/index.html').read()))
-
+        os.makedirs(f'{P}/{i}',exist_ok=True); open(f'{P}/{i}/index.html','w').write(re.sub(r'\.\./\.\./(_blocks|_ds)/',r'../\1/',open(f'{S}/yangi-xizmat/{i}/index.html').read()))

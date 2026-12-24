@@ -22,7 +22,7 @@ C.title = "Ronna: to'liq siklli IT kompaniya"; C.description = "Dasturiy ta'mino
     st.querySelector('.sub').textContent = c.s;
     var cta = st.querySelector('[data-copy-cta]'); if (cta) cta.innerHTML = btns;
   });
-  document.title = C.title;
+  document.title = 'Ronna';
   var md = document.querySelector('meta[name="description"]'); if (md) md.content = C.description;
   document.getElementById('story').setAttribute('aria-label', C.title);
   var links = document.querySelector('#nav .rn-nav__links');

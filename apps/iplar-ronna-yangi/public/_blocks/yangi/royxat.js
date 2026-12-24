@@ -16,7 +16,7 @@
       ["CRM", "Har bir mijoz va kelishuv qaysi bosqichda ekani ko'rinib turadi.", ['ek', 'n-crm']],
       ["ERP", "Savdo, xarid, ombor va moliya bitta bazada ishlaydi.", ['ek', 'tizim']],
       ["Ombor", "Qaysi quti qaysi javonda ekani va eng qisqa yo'l ko'rinadi.", ['ek', 'n-ombor']],
-      ["O'quv markazi tizimi", "Murojaat, guruh, to'lov va jonli dars bitta joyda.", ['ek', 'h-oquv']],
+      ["Ta'lim yo'nalishi", "Murojaat, guruh, to'lov va jonli dars bitta joyda.", ['ek', 'h-oquv']],
       ["Elektron hujjat", "Kelishish va imzolash qog'ozsiz o'tadi.", ['ek', 'n-edo']],
       ["HRM", "Ishga olish, davomat va oylik bitta joyda.", ['tur', 'erp', 0]]] },
     { id: 'uiux', y: 1, nom: 'UI/UX dizayn', gap: "Sayt va ilova ekranlari tushunarli bo'ladi, odam adashmaydi.", uy: ['uiux', 0], ich: [
@@ -116,8 +116,9 @@
   Y.manzil = function (id, k) { return (Y.ildiz || (LIVE ? (Y.tepa || '../') + 'yangi-xizmat/' : '/yangi-xizmat/')) + id + '/' + (k == null || k === '' ? '' : '#' + k); };
   // the home blocks ask RonnaTur for their list, sheets and addresses: here they get these services
   if (T.uyga) {
+    if (Y.vn && !/[?&]ekran/.test(location.search)) { var jim = function () { }; T.uyga = Y.rasm = function () { return { play: jim, pause: jim, destroy: jim }; }; }   // the services stand as dust signs: the earlier drawn screens are never loaded (owner, 2026-12-24)
     var uyga = T.uyga; Y.jonli = uyga;
-    T.uyga = function (L, id) { var x = Y.top(id); if (!x) return uyga(L, id); var r = uyga(L, x.uy[0], { m: x.uy[1], af: x.af, q: x.tel ? 1 : 0, ms: x.tel ? 9e5 : x.uy[0] === 'yordam' ? 4200 : 3600 }); L.lastChild.setAttribute('data-xiz', id); if (!x.tel) return r;
+    T.uyga = function (L, id) { var x = Y.top(id); if (!x) return uyga(L, id); var r = uyga(L, x.uy[0], { m: x.uy[1], af: x.af, q: x.tel ? 1 : 0, ms: x.tel ? 9e5 : x.uy[0] === 'yordam' ? 4200 : 3600 }); if (!L.lastChild || !x.tel || Y.vn) return r; L.lastChild.setAttribute('data-xiz', id);
       // site and phone together: the phone lies over the corner of the site
       var h = document.createElement('div'); h.className = 'yn-tel'; L.appendChild(h); var t = uyga(h, x.tel[0], { m: x.tel[1], ms: 4200, oq: 1 }); h.lastChild.setAttribute('data-xiz', id);
       return { play: function () { r.play(); t.play(); }, pause: function () { r.pause(); t.pause(); }, destroy: function () { r.destroy(); t.destroy(); h.remove(); } }; };
