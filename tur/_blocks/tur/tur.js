@@ -15,6 +15,21 @@
 (function () {
   'use strict';
   var T = window.RonnaTur = window.RonnaTur || {}; T.matn = T.matn || {}; T.chiz = T.chiz || {}; T.tartib = T.tartib || [];
+  // the contact field of both order forms (owner, 2026-12-24): the visitor picks how to be reached, the field follows. html(id) = markup, bog(form) = wires it and returns check() -> the bad input or null
+  var AL = { Telefon: ['+998 90 123 45 67', 'tel', 'tel', "Telefon raqamni to'liq yozing.", function (v) { return v.replace(/\D/g, '').length >= 9 && !/[^\d\s()+.-]/.test(v); }],
+    Telegram: ['@nomingiz', 'text', 'off', 'Telegram nomini yoki raqamini yozing.', function (v) { return /^(@?\w{4,}|(https?:\/\/)?t\.me\/\w{4,}|\+?[\d\s()-]{9,})$/.test(v); }],
+    Email: ['ism@kompaniya.uz', 'email', 'email', "Email manzilni to'liq yozing.", function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }],
+    Boshqa: ['Masalan: WhatsApp raqami', 'text', 'off', "Qayerga yozishimiz mumkinligini ko'rsating.", function (v) { return v.length > 2; }] };
+  T.aloqa = {
+    html: function (id) { return '<div class="tu-al"><label for="' + id + '">Aloqa uchun</label><div class="tu-sl"><select name="tur" aria-label="Aloqa turi">' + Object.keys(AL).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg><input id="' + id + '" name="aloqa" required aria-describedby="' + id + '-x"></div><em id="' + id + '-x" hidden></em></div>'; },
+    bog: function (f) {
+      var s = f.elements.tur, i = f.elements.aloqa, m = f.querySelector('.tu-al em');
+      function xato(b) { i.setAttribute('aria-invalid', b); m.hidden = !b; m.textContent = b ? AL[s.value][3] : ''; }
+      function mos() { var a = AL[s.value]; i.placeholder = a[0]; i.inputMode = a[1]; i.autocomplete = a[2]; xato(false); }
+      s.addEventListener('change', function () { i.value = ''; mos(); i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); }); mos();
+      return function () { var ok = AL[s.value][4](i.value.trim()); xato(!ok); return ok ? null : i; };
+    }
+  };
   var KIR = .7, QAD = .85, KEY = 7000;   // entering and one step in screens; banner change in ms
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, U = new URLSearchParams(location.search), TINCH = U.has('tinch'), IKKI = U.get('u') === '2', YANGI = U.get('u') === '3';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }, cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; }, map = function (a, f) { return (a || []).map(f).join(''); };
