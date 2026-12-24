@@ -1,4 +1,0 @@
-/* room for five sample buttons above the screen */
-.ik-s .ik-in{--b:min(100%,calc((100svh - 366px)*1.82))}.ik-vv{display:flex;flex-direction:column;align-items:center}.ik-va{flex-wrap:nowrap;max-width:calc(100vw - 236px - 6vw);overflow-x:auto;scrollbar-width:none;flex:none}.ik-va button{white-space:nowrap}
-@media (min-width:901px){.ik-kor.ik-va button{padding:0 clamp(10px,1.2vw,20px);font-size:clamp(14.5px,1.1vw,16px)}}.ik-y span{display:none}
-@media (max-width:900px){.ik-va{max-width:100%}.ik-s .ik-in{--b:100%}.ik-vv{align-items:stretch}.ik-kor.ik-va button{flex:none}}
