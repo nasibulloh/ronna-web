@@ -12,3 +12,6 @@
 /* buttons as in the UI kit: oval */
 .tu.yx .tu-b,.tu.yx .yx-b{height:50px;min-height:0;padding:0 24px;gap:10px;font-weight:600}.tu.yx .tu-top .tu-b{height:42px;padding:0 19px;font-size:15px}
 @media (min-width:901px){.yx-s{position:sticky;top:76px;height:calc(100svh - 94px);align-self:start}}
+
+/* kinds in groups (AI) */
+.tu.yx .yx-gr{margin:0;padding:24px 0 9px;font-size:15px;font-weight:600;color:var(--matn)}.tu.yx .yx-gr:first-child{padding-top:0}@media (max-width:900px){.tu.yx .yx-gr{padding:20px 0 6px}}

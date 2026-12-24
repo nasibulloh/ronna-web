@@ -67,3 +67,12 @@
 .vr-p[data-t=tuq]{overflow:hidden;background:#fff;box-shadow:0 40px 80px -36px rgba(0,0,0,.6)}.vr-kino .vr-p[data-t=tuq]{border-radius:20px}
 @media (max-width:900px){.vr-kino .vr-pin .vr-c button:nth-child(n+5){display:block}.vr-kino .vr-pin>.vr-i>.vr-r{bottom:70px;height:43svh}}
 .vr-d.vr-nom{background:var(--surface)}.vr-d.vr-nom button{color:var(--ink-muted)}.vr-d.vr-nom button::after{background:var(--line)}.vr-d.vr-nom [aria-current=true],.vr-d.vr-nom button:hover{color:var(--ink)}
+
+/* phone: the kinds of a service stay on one line that slides, the picture starts below the button, so nothing lies on anything (owner, 2026-12-24) */
+@media (max-width:900px){.vr-kino .vr-c{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:0 20px;position:relative}.vr-kino .vr-c::-webkit-scrollbar{display:none}.vr-kino .vr-c button{flex:none;min-height:40px;border-radius:99px;padding:8px 15px;white-space:nowrap}.vr-kino .vr-b{border-radius:99px;height:48px}.vr-kino .vr-pin>.vr-i>.vr-r:not([data-t=koz],[data-t=tur]){top:356px;bottom:76px;height:auto;margin-top:0}}
+/* home, wide screen: words on the left, the road on the right, one melts into the other */
+@media (min-width:901px){.vr-kino .kz[data-klip=yolkam] .kz-v{margin-left:32%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%);mask-image:linear-gradient(90deg,transparent,#000 7%)}.vr-kino .kz[data-klip=yolkam] .kz-hud{display:none}.vr-kino .vr-r[data-t=koz]:has([data-klip=yolkam])::after{background:linear-gradient(90deg,rgba(6,6,8,.9) 28%,transparent 40%)}.vr-kino .kz[data-klip=yolkam] :is(video,canvas){object-position:0 50%}}
+@media (max-width:900px){.vr-kino .kz[data-klip=yolkam] :is(video,canvas){object-position:0 50%}}
+@media (max-width:900px){.vr-kino .kz[data-klip=yolkam] :is(.kz-a,.kz-hud){display:none}}
+/* one shape for every button and choice: oval */
+.vr-b{height:50px;padding:0 24px;border-radius:99px;font-weight:600}.vr-c button{padding:9px 15px;border-radius:99px}

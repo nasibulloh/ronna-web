@@ -41,19 +41,19 @@
       ["Telegram, SMS va qo'ng'iroq", "Mijozga kerakli xabar o'z vaqtida boradi.", ['tur', 'ulash', 2]],
       ["API", "Sayt, kassa va ombor bitta umumiy yo'l orqali gaplashadi.", ['ek', 'backend']]] },
     { id: 'ai', y: 2, nom: "Sun'iy intellekt", gap: "Takroriy ishni AI bajaradi, qaror sizda qoladi.", uy: ['video', 0], ich: [
-      ["Tirbandlik", "Qaysi tomonda mashina to'planayotganini kameradan biladi.", ['koz', 'chorraha']],
-      ["Eng qulay yo'l", "Tirbandlikni aylanib o'tib, hamma manzilga eng qisqa yo'lni tuzadi.", ['ek', 'x-yol']],
-      ["Butun ofis", "Savdo, moliya, kadrlar va ombordagi takroriy ishni AI bajaradi.", ['ek', 'x-agent']],
-      ["Tizimlar", "AI dasturlaringizga ulanadi: qoldiqni ko'radi, to'lovni tekshiradi, mashina chaqiradi.", ['ek', 'x-mcp']],
-      ["Video nazorat", "Hamma kamerani bir vaqtda kuzatadi, xavfni o'zi topadi.", ['devor', 'ishchi', 'dokon', 'turargoh', 'ofis']],
-      ["Zavod kamerasi", "Xavfli joyga kirgan ishchini AI ko'radi va xabar beradi.", ['koz', 'ishchi']],
-      ["Do'kon kamerasi", "Xaridor qaysi javon oldida to'xtashi hisobga olinadi.", ['koz', 'dokon']],
-      ["Avtobus va transport", "Salonda nechta odam borligini sanaydi.", ['koz', 'avtobus']],
-      ["Chatbot", "Oddiy savolga AI javob beradi, qiyinini xodimga o'tkazadi.", ['ek', 'x-chat']],
-      ["Hujjat o'qish", "Skanerdagi summa va sanani topib, xatosini ko'rsatadi.", ['ek', 'x-hisob']],
-      ["Ovozli yordamchi", "Qo'ng'iroqni eshitadi, yozib boradi va javob beradi.", ['ek', 'x-ovoz']],
-      ["Tibbiyot", "Rentgen suratida shifokor qarashi kerak bo'lgan joyni belgilaydi.", ['ek', 'x-rentgen']],
-      ["Qishloq xo'jaligi", "Ekin holatini sun'iy yo'ldosh suratidan aniqlaydi.", ['ek', 'x-dala']]] },
+      ["AI tashkilot", "Butun kompaniya bitta ekranda: bo'limlardagi takroriy ishni AI xodimlar bajaradi, qarorni rahbar beradi.", ['ek', 'x-agent'], 'AI xodimlar'],
+      ["AI sotuvchi", "Mijozga javob beradi, narxni aytadi va buyurtmani yozadi.", ['ek', 'x-chat']],
+      ["AI operator", "Qo'ng'iroqqa javob beradi, qiyin savolni xodimga ulaydi.", ['ek', 'x-operator']],
+      ["AI hisobchi", "Hisob-fakturani o'qiydi, to'lovni solishtiradi, xatosini ko'rsatadi.", ['ek', 'x-hisob']],
+      ["AI kadrlar xodimi", "Rezyumelarni saralaydi va suhbat vaqtini belgilaydi.", ['ek', 'x-kadr']],
+      ["Jarayon boshidan oxirigacha", "Ariza keladi, AI shartnoma, hisob va yetkazishni tayyorlaydi. Odam faqat tasdiqlaydi.", ['ek', 'h-avto'], 'AI avtomatlashtirish'],
+      ["Dasturlarga ulanish", "1C, CRM, bank va Telegram bilan o'zi ishlaydi.", ['ek', 'x-ulan']],
+      ["Yo'l kamerasi", "Mashinani uzoqdan ko'radi: raqami, tezligi va yo'lagini aniqlaydi. Tirbandlikni topib, qulay yo'l tuzadi.", ['navbat', ['koz', 'yolkam'], ['koz', 'chorraha'], ['ek', 'x-yol']], 'AI video tizimlar'],
+      ["Video nazorat markazi", "Ko'p kamerani bitta ekranda kuzatadi, xavfni o'zi topadi.", ['devor', 'turargoh', 'ofis', 'oqim', 'meva']],
+      ["Zavod, do'kon va transport", "Xavfli joydagi ishchini, javon oldidagi xaridorni va salondagi yo'lovchini ko'radi.", ['devor', 'ishchi', 'dokon', 'avtobus']],
+      ["Tibbiyot", "Rentgen suratida shifokor qarashi kerak bo'lgan joyni belgilaydi.", ['ek', 'x-rentgen'], 'Boshqa sohalar'],
+      ["Qishloq xo'jaligi", "Ekin holatini sun'iy yo'ldosh suratidan aniqlaydi.", ['ek', 'x-dala']]],
+      bosh: [[7, ['koz', 'yolkam']], [0], [1], [2], [5], [8]] },
     { id: 'data', y: 2, nom: 'Data analitika', gap: "Tarqoq raqamlar bitta aniq javobga aylanadi.", uy: ['tahlil', 0], ich: [
       ["BI hisobotlar", "Savdo, xarajat va foyda rahbar uchun bitta sahifada.", ['ek', 'malumot']],
       ["Savol va javob", "Oddiy savol berasiz, raqam bilan javob olasiz.", ['ek', 'h-tahlil']],
@@ -83,21 +83,28 @@
       ["Kompaniya xaritasi", "Qaysi ish qo'lda, qaysi biri tizimda ekani ko'rinadi.", ['tur', 'konsalt', 0, 1]]] }
   ];
   // any view in a host: ['tur', drawing, product, step] | ['ek', scene] | ['koz', clip]; -> { play, pause, destroy }
-  var EKF = ['block', 'block2', 'block3', 'block4', 'malumot', 'block5', 'malumot2', 'malumot3', 'block6', 'block7', 'block8', 'block9', 'block10', 'block11', 'block12', 'block13'], ekk = null, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EKF = ['block', 'block2', 'block3', 'block4', 'malumot', 'block5', 'malumot2', 'malumot3', 'block6', 'block7', 'block8', 'block9', 'block10', 'block11', 'block12', 'block13', 'block14'], ekk = null, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var st = document.createElement('style'); st.textContent = '.yr{cursor:default}.yr.tu-uy:hover{box-shadow:none}.yr-ek{overflow:visible;border-radius:0;inset:var(--ryr,5%)}.yr-koz{border-radius:inherit}.yr-koz .kz{display:block;height:100%;border-radius:0}.yr-koz .kz-v{height:100%;aspect-ratio:auto}.yr-koz .kz-a{position:absolute;left:3.500%;right:auto;bottom:4%;max-width:min(76%,520px);padding:0;border:0;display:block;overflow:visible}.yr-koz .kz-k,.yr-koz .kz-l{display:none!important}.yr-koz .kz-s{min-height:0;padding:12px 16px;border-radius:12px;background:rgba(9,10,12,.82);color:#fff;font-size:clamp(14px,1.1vw,18px)}.yr-koz .kz-s.r{background:#E10014;color:#fff}' +
     '.yo{display:inline-block;flex:none;width:18px;height:18px;vertical-align:-4px}.yo svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:yo 1.5s infinite}@keyframes yo{0%,30%{transform:none;animation-timing-function:cubic-bezier(.5,0,.9,.5)}48%{transform:translateX(5px);animation-timing-function:ease-out}62%{transform:translateX(1px);animation-timing-function:ease-in}74%{transform:translateX(3.5px);animation-timing-function:ease-out}90%,100%{transform:none}}@media (prefers-reduced-motion:reduce){.yo svg{animation:none}}' +
+    '.yr-nv,.yr-nv>div{position:absolute;inset:0;border-radius:inherit}.yr-nv>div{opacity:0;transition:opacity .6s;background:#DEDBD4}.yr-nv>.on{opacity:1}.yr-dv.uch>div:first-child{grid-column:1/-1}.yr{--yl:#0B0B0C;--yd:#F2F1EE}' +
     '.yr-dv.tu-uy{position:absolute;inset:0;display:grid;background:none;overflow:visible;border-radius:0;box-shadow:none;grid-template:1fr 1fr auto/1fr 1fr;gap:10px}.yr-dv>div{position:relative;overflow:hidden;border-radius:14px;background:#111;box-shadow:0 0 0 0 #E10014;transition:box-shadow .3s}.yr-dv>div.on{box-shadow:0 0 0 3px #E10014}.yr-dv .kz,.yr-dv .kz-v{height:100%;width:100%;border-radius:0;aspect-ratio:auto}.yr-dv p{grid-column:1/-1;margin:0;display:flex;gap:14px;align-items:center;min-height:50px;padding:10px 18px;border-radius:14px;background:#0b0b0c;color:#fff;font-size:clamp(14px,1.1vw,17px);line-height:1.3}.yr-dv p b{flex:none}.yr-dv p.r{background:#E10014}@media (max-width:900px){.yr-dv{gap:6px}.yr-dv p{display:block;padding:10px 14px}.yr-dv p b{display:none}}'; document.head.appendChild(st);
   // the arrow in every button: it stays in place and taps forward (owner: no flying out and round)
   Y.ok = '<i class="yo" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></i>';
   // four cameras at once: every one is watched, the line below tells what was seen
   function devor(L, v) {
-    var h = document.createElement('div'), M = [], dead = false, want = false, n = -1, tm = 0; h.className = 'tu-uy yr yr-dv'; h.innerHTML = v.slice(1).map(function () { return '<div></div>'; }).join('') + '<p aria-live="off"></p>'; L.appendChild(h); var p = h.querySelector('p');
+    var h = document.createElement('div'), M = [], dead = false, want = false, n = -1, tm = 0; h.className = 'tu-uy yr yr-dv' + (v.length === 4 ? ' uch' : ''); h.innerHTML = v.slice(1).map(function () { return '<div></div>'; }).join('') + '<p aria-live="off"></p>'; L.appendChild(h); var p = h.querySelector('p');
     function xabar() { if (!M.length) return; n = (n + 1) % M.length; var k = v[n + 1], E = RonnaKoz.klip[k], l = M[n].kadr().L, s = l.some(function (x) { return x.s === 'r'; }) ? 'r' : l.some(function (x) { return x.s === 'y'; }) && E.soz.y ? 'y' : 'g'; p.className = s; p.innerHTML = '<b>' + E.kam + '</b>' + (E.soz[s] || E.soz.g); [].forEach.call(h.children, function (d, i) { d.classList.toggle('on', i === n); }); }
     T.bir('koz/block').then(function () { if (dead) return; M = v.slice(1).map(function (k, i) { return RonnaKoz.mount(h.children[i], { klip: k, mini: true, yoz: true, still: RM }); }); if (want) M.forEach(function (m) { m.play(); }); setTimeout(xabar, 500); });
     return { play: function () { want = true; M.forEach(function (m) { m.play(); }); if (!tm && !RM) tm = setInterval(xabar, 1500); }, pause: function () { want = false; clearInterval(tm); tm = 0; M.forEach(function (m) { m.pause(); }); }, destroy: function () { dead = true; clearInterval(tm); M.forEach(function (m) { m.destroy(); }); h.remove(); } };
   }
+  // several views one after another in one place
+  function navbat(L, v, o) {
+    var h = document.createElement('div'), J = null, n = -1, tm = 0, want = false; h.className = 'yr-nv'; L.appendChild(h);
+    function kel() { n = (n + 1) % (v.length - 1); var eski = J, e = document.createElement('div'); h.appendChild(e); var w = v[n + 1]; e.setAttribute('data-t', w[0]); J = Y.rasm(e, w, o); J.e = e; if (want) J.play(); requestAnimationFrame(function () { requestAnimationFrame(function () { e.className = 'on'; }); }); if (eski) setTimeout(function () { eski.destroy(); eski.e.remove(); }, 700); }
+    kel(); return { play: function () { want = true; J.play(); if (!tm && !RM) tm = setInterval(kel, 8400); }, pause: function () { want = false; clearInterval(tm); tm = 0; J.pause(); }, destroy: function () { want = false; clearInterval(tm); J.destroy(); h.remove(); } };
+  }
   Y.rasm = function (L, v, o) {
-    o = o || {}; if (v[0] === 'devor') return devor(L, v); if (v[0] === 'tur') return (Y.jonli || T.uyga)(L, v[1], { m: v[2], q: v[3], ms: o.tez ? 1300 : v[3] ? 5600 : 3600, oq: 1 });
+    o = o || {}; if (v[0] === 'navbat') return navbat(L, v, o); if (v[0] === 'devor') return devor(L, v); if (v[0] === 'tur') return (Y.jonli || T.uyga)(L, v[1], { m: v[2], q: v[3], ms: o.tez ? 1300 : v[3] ? 5600 : 3600, oq: 1 });
     var h = document.createElement('div'), M = null, dead = false, want = false, koz = v[0] === 'koz'; h.className = 'tu-uy yr jonli ' + (koz ? 'yr-koz' : 'yr-ek'); L.appendChild(h);
     (koz ? T.bir('koz/block') : ekk = ekk || EKF.reduce(function (p, f) { return p.then(function () { return T.bir('ekran/' + f); }); }, Promise.resolve())).then(function () {
       if (dead) return; M = koz ? RonnaKoz.mount(h, { klip: v[1], katta: innerWidth > 900 && !o.kichik, still: RM }) : RonnaEkran.mount(h, { scene: RonnaEkran.id(v[1]), still: RM, boshi: o.tez ? .3 : 0, tez: o.tez ? 1.9 : 1 }); if (want && M.play) M.play(); });

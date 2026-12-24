@@ -96,4 +96,10 @@ kbd.u-kb{flex:none;padding:6px 9px;border-radius:9px;background:var(--sirt);colo
 .a-l,.u-nur,.u-x,.u-n>:checked+span,.u-q :checked+span{--qi:#FF3D4D}.a-f form{--qi:#E10014}.u-qora .a-f form{--qi:#FF3D4D}.u-qora :is(.u-x,.u-n>:checked+span,.u-q :checked+span),.m-h .u-n>:checked+span{--qi:#E10014}.u-qora .p-k.m-h .u-n>:checked+span{--qi:#FF3D4D}
 .m-ch .x .u-f:before,.m-ch .a-a.x .u-s>button:before{transform:none}.a-f .a-oy textarea{min-height:136px}
 
-:where(.a-f,.u-ui) :where(*,*:before,*:after){box-sizing:border-box}:where(.a-f,.u-ui) :where(h2,h3,p,ul,small){margin:0;padding:0}.a-f em,.u-ui em{font-style:normal}
+/* phone: the contact choice stands above its field, so the whole number is in sight; lists open upward when there is no room below */
+.u-l.tepa{top:auto;bottom:calc(100% + 8px);transform-origin:20% 100%}.u-m,.u-s{scroll-margin:110px 0 24px}
+@media (max-width:560px){.a-a{grid-template-columns:minmax(0,1fr)}.a-a .u-s{position:relative}.a-a .u-s>button{border-radius:18px 18px 0 0;padding:0 18px;gap:14px;min-height:54px}.a-a .u-f{border-radius:0 0 18px 18px;padding:0 18px 6px;min-height:58px}.a-a .u-l{right:0}.a-a>.u-f:after{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:var(--tol2)}.a-a:focus-within>.u-f:after{background:var(--chz)}}
+/* the page's own focus ring never lands inside a field: the red line and the darker surface show the focus */
+.u-f :is(input,textarea):is(:focus,:focus-visible){outline:0!important;box-shadow:none!important}
+
+:where(.a-f),:where(.a-f,.u-ui) :where(*,*:before,*:after){box-sizing:border-box}:where(.a-f,.u-ui) :where(h2,h3,p,ul,small){margin:0;padding:0}.a-f em,.u-ui em{font-style:normal}

@@ -18,7 +18,7 @@
   U.select = function (s, keyin) {
     var b = s.querySelector('button'), l = s.querySelector('.u-l'), t = b.querySelector('.t'); keyin = keyin || b;
     function mos() { var c = l.querySelector(':checked'), g = c.nextElementSibling.firstChild.cloneNode(true); b.querySelector('em').textContent = c.value; b.setAttribute('aria-label', l.getAttribute('aria-label') + ': ' + c.value); t.replaceWith(g); t = g; }
-    function och(v) { l.hidden = !v; b.setAttribute('aria-expanded', v); if (v) l.querySelector(':checked').focus({ preventScroll: true }); }
+    function och(v) { l.hidden = !v; b.setAttribute('aria-expanded', v); if (!v) return; l.classList.remove('tepa'); var r = l.getBoundingClientRect(), k = b.getBoundingClientRect(), vh = window.visualViewport ? visualViewport.height : innerHeight, past = vh - k.bottom - 16, tep = k.top - 96; l.style.maxHeight = ''; if (r.height > past) { if (tep > past) l.classList.add('tepa'); l.style.maxHeight = Math.max(200, Math.min(348, Math.max(past, tep))) + 'px'; } l.querySelector(':checked').focus({ preventScroll: true }); }   // opens upward when there is no room below, never past the edge of the screen
     mos(); b.addEventListener('click', function () { och(l.hidden); }); l.addEventListener('change', mos);
     l.addEventListener('click', function (e) { if (e.target.name && e.detail) { och(false); keyin.focus({ preventScroll: true }); } });   // detail 0 = the arrow keys: the list stays open
     l.addEventListener('keydown', function (e) { if (/^(Enter| |Escape)$/.test(e.key)) { e.preventDefault(); och(false); (e.key === 'Escape' ? b : keyin).focus(); } });
