@@ -81,3 +81,11 @@
 @media (min-width:901px){.vr-kino .tx-kt{left:auto;right:var(--yo);bottom:calc(74px + 2vh);gap:8px;padding:10px 24px 10px 10px}.vr-kino .tx-kt i{width:5.2vw;height:4vw}.vr-kino .tx-kt p{white-space:nowrap;margin-left:12px;font-size:14px}.vr-kino .tx-kt p b{font-size:18px}}
 @media (max-width:900px){.vr-kino .yr-ek .ek{transform:scale(1.42);transform-origin:62% 0}.vr-kino .vr-pin>.vr-i>.vr-r[data-t=ek]{bottom:60px}.vr-kino .tx-kt{display:none}
 .vr-kino .vr-pin>.vr-i>.vr-r[data-t=tur]:has(.tu-uiux){bottom:34svh;height:auto}.vr-kino .vr-pin>.vr-i:has(>[data-t=tur] .tu-uiux){background:#0a0a0c}}
+/* "Loyihani boshlash" (owner, 2026-12-24): a soft sunlight crosses the red button now and then, and its glow breathes. Under the words, so they stay sharp */
+html[data-xiz] a.rn-btn--primary[href="#aloqa"]{position:relative;isolation:isolate}
+html[data-xiz] a.rn-btn--primary[href="#aloqa"]::before,html[data-xiz] a.rn-btn--primary[href="#aloqa"]::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
+html[data-xiz] a.rn-btn--primary[href="#aloqa"]::before{box-shadow:0 0 26px 1px rgba(255,30,44,.75);opacity:.25;animation:tg-nafas 5s ease-in-out infinite}
+html[data-xiz] a.rn-btn--primary[href="#aloqa"]::after{background:radial-gradient(ellipse 50% 95% at 50% 50%,rgba(255,190,160,.5),rgba(255,110,85,.3) 45%,transparent 72%) no-repeat 170% 0/62% 100%;animation:tg-nur 5s cubic-bezier(.45,.05,.4,1) infinite}
+@keyframes tg-nafas{0%,45%,100%{opacity:.25}22%{opacity:.95}}
+@keyframes tg-nur{0%{background-position:-170% 0}42%,100%{background-position:270% 0}}
+@media (prefers-reduced-motion:reduce){html[data-xiz] a.rn-btn--primary[href="#aloqa"]::before{animation:none}html[data-xiz] a.rn-btn--primary[href="#aloqa"]::after{display:none}}
