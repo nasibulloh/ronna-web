@@ -92,10 +92,17 @@ html[data-xiz] a.rn-btn--primary[href="#aloqa"]::after{background:radial-gradien
 /* the services as signs of dust: one stage, the words on the left, the sign on the right */
 .vr-tm{background:radial-gradient(60vw 60vw at 74% 46%,#120709,#060607 62%)!important}.tm-cv{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .vr-kino .vr-tm>.vr-i{background:none;--tx:#fff;--tx2:rgba(255,255,255,.76);--ch:rgba(255,255,255,.12);--bg:#060607}.vr-tm>.vr-i>.vr-r{display:none!important}.vr-kino .vr-tm .vr-b{background:#E10014;color:#fff}.vr-tm>.vr-i[data-ton=qizil] h3::after{filter:none}
-.vr-kino .vr-tm .vr-c button{background:rgba(255,255,255,.1);color:#fff;transition:background .3s,color .3s}.vr-kino .vr-tm .vr-c button[aria-pressed=true]{background:#fff;color:#0b0b0c}@media (hover:hover){.vr-kino .vr-tm .vr-c button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.2)}}
 html[data-theme=light] .vr-tm{background:radial-gradient(60vw 60vw at 74% 46%,#fff,#F2F1EE 62%)!important}html[data-theme=light] .vr-kino .vr-tm>.vr-i{--tx:#0b0b0c;--tx2:rgba(11,11,12,.74);--ch:rgba(11,11,12,.08);--bg:#F2F1EE}
-html[data-theme=light] .vr-kino .vr-tm .vr-c button{background:rgba(11,11,12,.08);color:#0b0b0c}html[data-theme=light] .vr-kino .vr-tm .vr-c button[aria-pressed=true]{background:#0b0b0c;color:#fff}
-/* phone: the row of kinds is as wide as the screen, so a finger can slide it */
-@media (max-width:900px){.vr-kino .vr-tm .vr-c{width:100vw;max-width:100vw;box-sizing:border-box}}
 /* the sign can be turned by hand */
 .vr-tm{touch-action:pan-y;cursor:grab}.vr-tm.ush,.vr-tm.ush *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}.vr-tm .vr-m{cursor:auto}
+/* under the dust name: one plain line */
+.tm-tv{position:absolute;left:70%;bottom:86px;translate:-50% 0;width:min(46vw,680px);margin:0;text-align:center;font-size:clamp(17px,1.15vw,21px);line-height:1.4;color:var(--tx2);text-wrap:balance;pointer-events:none}
+.tm-tv{visibility:hidden;filter:blur(6px);transition:filter .5s,visibility .5s,clip-path .7s;clip-path:inset(0 50% 0 50%)}.tm-tv.kel{visibility:inherit;filter:none;clip-path:inset(0)}
+.tm-tv b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:900px){.tm-tv{left:50%;bottom:72px;width:calc(100% - 40px);font-size:15.5px;line-height:1.35}}
+/* "Batafsil": fine dust drifts through the red, the letters stay sharp */
+.vr-kino .vr-tm .vr-b{position:relative;isolation:isolate;overflow:hidden;box-shadow:0 0 0 0 rgba(255,40,50,.5);animation:tm-nafas 4.3s ease-in-out infinite}
+.vr-kino .vr-tm .vr-b::before,.vr-kino .vr-tm .vr-b::after{content:"";position:absolute;inset:0;z-index:-1;-webkit-mask-image:radial-gradient(ellipse 42% 62% at 50% 50%,transparent 70%,#000);mask-image:radial-gradient(ellipse 42% 62% at 50% 50%,transparent 70%,#000);background:radial-gradient(circle at 12px 9px,rgba(255,214,170,.95) .8px,transparent 1.6px),radial-gradient(circle at 41px 31px,rgba(255,255,255,.8) .7px,transparent 1.5px),radial-gradient(circle at 70px 16px,rgba(255,190,140,.8) 1px,transparent 1.8px),radial-gradient(circle at 88px 41px,rgba(255,255,255,.65) .6px,transparent 1.4px);background-size:96px 50px;animation:tm-oq 5s linear infinite}
+.vr-kino .vr-tm .vr-b::after{background-size:64px 37px;opacity:.55;animation-duration:3.2s;animation-name:tm-oq2}
+@media (hover:hover){.vr-kino .vr-tm .vr-b:hover::before{animation-duration:1.6s}.vr-kino .vr-tm .vr-b:hover::after{animation-duration:1.1s}}
+@keyframes tm-oq{to{background-position:96px 0}}@keyframes tm-oq2{to{background-position:64px 0}}@keyframes tm-nafas{50%{box-shadow:0 0 26px 2px rgba(255,40,50,.5)}}
