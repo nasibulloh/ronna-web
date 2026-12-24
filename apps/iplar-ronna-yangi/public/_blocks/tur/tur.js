@@ -15,19 +15,22 @@
 (function () {
   'use strict';
   var T = window.RonnaTur = window.RonnaTur || {}; T.matn = T.matn || {}; T.chiz = T.chiz || {}; T.tartib = T.tartib || [];
-  // the contact field of both order forms (owner, 2026-12-24): the visitor picks how to be reached, the field follows. html(id) = markup, bog(form) = wires it and returns check() -> the bad input or null
-  var AL = { Telefon: ['+998 90 123 45 67', 'tel', 'tel', "Telefon raqamni to'liq yozing.", function (v) { return v.replace(/\D/g, '').length >= 9 && !/[^\d\s()+.-]/.test(v); }],
-    Telegram: ['@nomingiz', 'text', 'off', 'Telegram nomini yoki raqamini yozing.', function (v) { return /^(@?\w{4,}|(https?:\/\/)?t\.me\/\w{4,}|\+?[\d\s()-]{9,})$/.test(v); }],
-    Email: ['ism@kompaniya.uz', 'email', 'email', "Email manzilni to'liq yozing.", function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }],
-    Boshqa: ['Masalan: WhatsApp raqami', 'text', 'off', "Qayerga yozishimiz mumkinligini ko'rsating.", function (v) { return v.length > 2; }] };
+  // the contact choice of both order forms (owner, 2026-12-24): the visitor picks how to be reached by its icon, the field follows. tanlov() + maydon(id) = markup, bog(form) = wires them and returns check() -> the bad input or null
+  var raqam = function (v) { return v.replace(/\D/g, '').length >= 9 && !/[^\d\s()+.-]/.test(v); }, AL = {   // icon, label, sample, keyboard, autocomplete, error, check
+    Telefon: ['M21 16.6v2.8a1.9 1.9 0 0 1-2.1 1.9A18.6 18.6 0 0 1 2.7 5.1 1.9 1.9 0 0 1 4.6 3h2.8a1.9 1.9 0 0 1 1.9 1.6c.1.9.3 1.8.6 2.6a1.9 1.9 0 0 1-.4 2L8.300 10.400a15 15 0 0 0 5.300 5.300l1.200-1.200a1.900 1.900 0 0 1 2-.4c.8.3 1.700.5 2.600.6A1.900 1.900 0 0 1 21 16.600z', 'Telefon raqamingiz', '+998 90 123 45 67', 'tel', 'tel', "Telefon raqamni to'liq yozing.", raqam],
+    Telegram: ['M21 4L3 11.200l5.600 2.200L18 7l-7.200 7.600 6.400 4.900zM8.600 13.400V19l3-3', 'Telegram nomingiz', '@nomingiz', 'text', 'off', 'Telegram nomini yoki raqamini yozing.', function (v) { return /^(@?\w{4,}|(https?:\/\/)?t\.me\/\w{4,})$/.test(v) || raqam(v); }],
+    WhatsApp: ['M3.500 20.500l1.200-4.300A8.700 8.700 0 1 1 7.900 19.400zM9 8.200c-.6 2.900 3.400 7 6.600 6.800.9-.1 1.400-1 1.200-1.700l-2-1-.9 1c-1.300-.5-2.400-1.600-2.900-2.900l1-.9-.9-2c-.8-.2-1.900-.1-2.100.7z', 'WhatsApp raqamingiz', '+998 90 123 45 67', 'tel', 'tel', "WhatsApp raqamini to'liq yozing.", raqam],
+    Email: ['M4.500 5h15A1.500 1.500 0 0 1 21 6.500v11a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500v-11A1.500 1.500 0 0 1 4.500 5zM3.500 7l8.500 6 8.500-6', 'Email manzilingiz', 'ism@kompaniya.uz', 'email', 'email', "Email manzilni to'liq yozing.", function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }],
+    Boshqa: ['M5 12h.01M12 12h.01M19 12h.01', 'Aloqa manzilingiz', 'Masalan: Instagram nomi', 'text', 'off', "Qayerga yozishimiz mumkinligini ko'rsating.", function (v) { return v.length > 2; }] };
   T.aloqa = {
-    html: function (id) { return '<div class="tu-al"><label for="' + id + '">Aloqa uchun</label><div class="tu-sl"><select name="tur" aria-label="Aloqa turi">' + Object.keys(AL).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg><input id="' + id + '" name="aloqa" required aria-describedby="' + id + '-x"></div><em id="' + id + '-x" hidden></em></div>'; },
+    tanlov: function () { return '<fieldset class="tu-at"><legend>Qanday bog\'lanaylik?</legend>' + Object.keys(AL).map(function (k, n) { return '<label><input type="radio" name="tur" value="' + k + '"' + (n ? '' : ' checked') + '><span><svg viewBox="0 0 24 24" aria-hidden="true"' + (k === 'Boshqa' ? ' style="stroke-width:3"' : '') + '><path d="' + AL[k][0] + '"/></svg>' + k + '</span></label>'; }).join('') + '</fieldset>'; },
+    maydon: function (id) { return '<label class="tu-al"><b></b><input name="aloqa" required aria-describedby="' + id + '-x"><em id="' + id + '-x" hidden></em></label>'; },
     bog: function (f) {
-      var s = f.elements.tur, i = f.elements.aloqa, m = f.querySelector('.tu-al em');
-      function xato(b) { i.setAttribute('aria-invalid', b); m.hidden = !b; m.textContent = b ? AL[s.value][3] : ''; }
-      function mos() { var a = AL[s.value]; i.placeholder = a[0]; i.inputMode = a[1]; i.autocomplete = a[2]; xato(false); }
-      s.addEventListener('change', function () { i.value = ''; mos(); i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); }); mos();
-      return function () { var ok = AL[s.value][4](i.value.trim()); xato(!ok); return ok ? null : i; };
+      var i = f.elements.aloqa, m = i.nextElementSibling, b = i.previousElementSibling, tur = function () { return AL[f.elements.tur.value]; };
+      function xato(x) { i.setAttribute('aria-invalid', x); m.hidden = !x; m.textContent = x ? tur()[5] : ''; }
+      function mos() { var a = tur(); b.textContent = a[1]; i.placeholder = a[2]; i.inputMode = a[3]; i.autocomplete = a[4]; xato(false); }
+      f.addEventListener('change', function (e) { if (e.target.name !== 'tur') return; i.value = ''; mos(); i.dispatchEvent(new Event('input', { bubbles: true })); }); mos();
+      return function () { var ok = tur()[6](i.value.trim()); xato(!ok); return ok ? null : i; };
     }
   };
   var KIR = .7, QAD = .85, KEY = 7000;   // entering and one step in screens; banner change in ms
