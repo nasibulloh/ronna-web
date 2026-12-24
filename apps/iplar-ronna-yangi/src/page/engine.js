@@ -363,9 +363,9 @@ if (SOZ) {
         vec2 q = R(-.5)*p; q.y /= .72; float e = length(q), b = atan(q.y, q.x), ar = pow(max(0., .5 + .5*cos(2.*b - 6.2*log(e + .12) - t*.35)), 2.2), n = fb(q*5. + 3.);
         c = mix(OQ, mix(OL, QZ, .6), smoothstep(.25, 1.05, e))*ar*(.35 + 1.5*n)*exp(-e*1.05)*(1. - smoothstep(1., 1.42, e))*2.3*smoothstep(.1, .32, e); c += QZ*exp(-e*2.)*.16*(1. - smoothstep(1., 1.5, e)); c *= .15 + 1.5*chang(p); c += mix(OQ, OL, smoothstep(.0, .3, e))*exp(-e*8.5)*2.2;
       } else {   // sunrise behind a planet
-        vec2 S = vec2(cos(2.3), sin(2.3)); float R0 = .84, x = r - R0, w = dot(p/max(r, .001), S), nz = pow(max(0., .5 + .5*w), 5.), out1 = smoothstep(-.012, .012, x), naf = .5 + .5*sin(t*1.1);   // exactly the picked look; only the sun's light grows and fades
-        c = mix(QZ, OQ, nz)*g2(x, .02 + .03*nz)*(.55 + 3.*nz) + out1*mix(QZ, OL, nz)*exp(-x*(11. - 7.5*nz))*(.22 + 1.5*nz); c += (1. - out1)*mix(QZ, OL, nz)*exp(x*(13. - 6.*nz))*(.1 + 1.1*nz)*(.5 + fb(p*7.)); c *= D;
-        vec2 d = p - S*(R0 + .015); c += mix(OQ, OL, .2)*yulduz(R(-.75)*d, 2.5 - .8*naf)*(1.35 + .6*naf) + OL*exp(-length(d)*2.8)*(.28 + .16*naf)*out1;
+        vec2 S = vec2(cos(2.3), sin(2.3)); float R0 = .84, x = r - R0, w = dot(p/max(r, .001), S), nz = pow(max(0., .5 + .5*w), 5.), out1 = smoothstep(-.012, .012, x), k = smoothstep(-.75, .45, sin(t*.7)), kn = mix(.16, 1., k);   // the picked look; the sun sinks into the planet's shadow and rises again (about 9 s), its rays barely there
+        c = mix(QZ, OQ, nz)*g2(x, .02 + .03*nz)*(.55 + 3.*nz*kn) + out1*mix(QZ, OL, nz)*exp(-x*(11. - 7.5*nz))*(.22 + 1.5*nz*kn); c += (1. - out1)*mix(QZ, OL, nz)*exp(x*(13. - 6.*nz))*(.1 + 1.1*nz*kn)*(.5 + fb(p*7.)); c *= D;
+        vec2 d = p - S*(R0 + mix(-.24, .015, k)), e = R(-.75)*d; float ld = length(d), nur = exp(-abs(e.y)*46.)*exp(-abs(e.x)*3.4) + exp(-abs(e.x)*46.)*exp(-abs(e.y)*5.); c += (mix(OQ, OL, .2)*(exp(-ld*9.)*2.4 + nur*.42) + OL*exp(-ld*2.8)*.34*out1)*k*mix(out1, 1., smoothstep(.55, 1., k));
       }
       gl_FragColor = vec4(c*o*(1. - smoothstep(2.6, 3.4, r)), 1.); }` }));
   jism.position.set((168 - MW/2)*MARK_S, -(78 - 60)*MARK_S, 0); jism.scale.setScalar(7*42*MARK_S); jism.renderOrder = 3; jism.visible = false; scene.add(jism);
