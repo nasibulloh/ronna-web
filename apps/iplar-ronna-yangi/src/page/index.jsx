@@ -1,14 +1,15 @@
 import './style.css';
 import markup from './markup.html?raw';
 import s0 from './step0.js?raw';
-import s2 from './step2.js?raw';
+import s3 from './step3.js?raw';
 import Scene from '../Scene.jsx';
 import { start } from '../start.jsx';
 
 const steps = [
   { code: s0 },
   { src: './_blocks/yulduz/block.js' },
-  { code: s2 },
+  { src: './_blocks/yangi/qadam.js' },
+  { code: s3 },
   { src: './_blocks/catalog/catalog.js' },
   { src: './_blocks/ekran/block.js' },
   { src: './_blocks/tur/ui.js' },
@@ -17,6 +18,7 @@ const steps = [
   { src: './_blocks/tur/uy.js' },
   { src: './_blocks/yangi/royxat.js' },
   { src: './_blocks/yangi/chang.js' },
+  { src: './_blocks/yangi/rejim.js' },
   { src: './_blocks/yangi/variant.js' },
   { src: './_blocks/xona/block.js' },
   { src: './_blocks/yangi/bosh.js' },

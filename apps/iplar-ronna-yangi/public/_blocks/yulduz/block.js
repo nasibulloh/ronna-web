@@ -16,7 +16,7 @@
     gal: [[.5, .2], [.76, .22], [.79, .56], [.55, .63], [.55, .24], [.75, .38], [.6, .62], [.3, .74]], gala: [[.48, .2], [.76, .2], [.84, .57], [.46, .69], [.04, .2], [.5, .19], [.04, .64], [.5, .78]],
     sayyora: [[.14, .25], [.38, .2], [.8, .2], [.44, .5], [.05, .21], [.58, .2], [.74, .36], [.05, .72]], gargantua: [[.46, .19], [.78, .2], [.8, .62], [.48, .74], [.5, .2], [.8, .27], [.66, .74], [.3, .78]], galaktika: [[.48, .2], [.76, .23], [.8, .6], [.46, .74], [.55, .21], [.78, .33], [.64, .7], [.3, .76]], ufq: [[.46, .19], [.78, .2], [.8, .62], [.5, .72], [.46, .2], [.08, .66], [.32, .76], [.54, .72]] };
   var WIN = { gargantua: [.13, .23, .37], galaktika: [.13, .23, .37], ufq: [.15, .26, .44] };   // scenes that pass at another pace: end of the first, start and end of the second
-  var pos = null, gate = null, stage, cv, x, W = 1, H = 1, pr = 1, T = [], lab = [], spr, nowS = 0;
+  var pos = null, gate = null, stage, cv, x, W = 1, H = 1, pr = 1, T = [], lab = [], YL = [], spr, nowS = 0;
   function sprite() { var c = document.createElement('canvas'); c.width = c.height = 64; var g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.16, 'rgba(255,226,206,.9)'); r.addColorStop(.42, 'rgba(255,110,60,.34)'); r.addColorStop(1, 'rgba(255,30,20,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return c; }
   function size() { var r = stage.getBoundingClientRect(); W = r.width; H = r.height; pr = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(W * pr); cv.height = Math.round(H * pr); T.forEach(function (t) { t.g = null; }); }
   /* ---- a word <-> dust ---- */
@@ -66,8 +66,11 @@
     if (PH) { cx = W / 2; cy = H * .29; }
     lab.forEach(function (l) { var d = l.a, on = gate ? gate(l.i < 4 ? 0 : 1) : f >= d[0] && f < d[1]; l.o += ((on ? 1 : 0) - l.o) * (1 - Math.exp(-dt * (on ? 6 : 8))); if (!on && l.o < .02) { l.t = -1; l.wait = false; l.o = 0; l.el.style.opacity = 0; l.el.classList.remove('on'); if (l.ch) { l.ch = 0; CH('och', l.el); } return; }
       if (l.t < 0 && !l.wait) { l.t = -.001 - (d[0] < 0 ? 1.3 : .1) - (l.i % 4) * .42; l.t -= 0; l.wait = true; } if (l.wait) { l.t += dt; if (l.t >= 0) l.wait = false; else { l.t = Math.min(l.t, -1e-4); return; } } else l.t += dt;
+      if (l.t < .5 || l.w > W * .7) l.w = l.el.offsetWidth;   // measured when it is born, not at load: the style file may come late, then the word is as wide as the screen and all labels fall to the left edge (owner's Safari, 2026-12-24)
       var kx = PH ? 1.15 : 1, X = cx + d[3] * W * kx + Math.sin(nowS * .37 + l.i * 1.9) * 7, Y = cy + d[4] * H * (PH ? .78 : 1) + Math.cos(nowS * .31 + l.i * 2.3) * 7 + (d[0] < 0 ? -f * 140 : (.4 - f) * 160) * (.6 + (l.i % 3) * .25), tx = l.w + Math.max(34, W * .034); if (pos) { X = pos[l.i][0] * W + Math.sin(nowS * .37 + l.i * 1.9) * 7; Y = pos[l.i][1] * H + Math.cos(nowS * .31 + l.i * 2.3) * 7; } if (X + tx > W - 14) X = W - 14 - tx; X = Math.max(26, X); if (PH) { var P4 = (gate ? [[.08, .115], [.36, .175], [.52, .29], [.1, .335]] : [[.08, .17], [.34, .245], [.5, .41], [.14, .49]])[l.i % 4]; X = Math.min(W - 14 - tx, Math.max(26, P4[0] * W + Math.sin(nowS * .37 + l.i * 1.9) * 5)); Y = P4[1] * H + Math.cos(nowS * .31 + l.i * 2.3) * 5; }
       star(l, X, Y, l.o, sp); l.el.style.opacity = l.o.toFixed(3); l.el.style.transform = 'translate3d(' + (X + Math.max(24, W * .025)).toFixed(1) + 'px,' + Y.toFixed(1) + 'px,0) translateY(-50%) scale(' + (1 + sp * .1).toFixed(3) + ')'; if (l.t > .42) l.el.classList.add('on'); if (l.t > 1.5 && !l.ch) { l.ch = 1; CH('yon', l.el); } });
+    // the four stream words have their stars too (owner, 2026-12-24)
+    YL.forEach(function (l) { var o = +l.w.ln.style.opacity || 0; if (o < .02) { l.t = -.12 - l.i * .16; return; } l.t += dt; if (l.t < 0) return; var q = l.w.el.getBoundingClientRect(), s = stage.getBoundingClientRect(); star(l, q.left - s.left - Math.max(24, W * .025), q.top - s.top + q.height / 2, o, 0); });
     x.globalAlpha = 1;
   }
   function init() {
@@ -98,6 +101,6 @@
       for (var i = 0; i < S.length; i++) { var s = S[i], r = R0 * (.42 + .75 * s[1]), a = s[0] + ang * (1.9 - s[1]) * 2 + 1.7 * Math.log(.4 + s[1]), X = ox + Math.cos(a) * r, Y = oy + Math.sin(a) * r * .56, z = .7 + s[2] * 1.7; if (X < -5 || Y < -5 || X > w + 5 || Y > h + 5) continue; g.globalAlpha = (.25 + .6 * s[3]) * (.7 + .3 * Math.sin(t / 1000 * (1 + 2 * s[2]) + s[0] * 9)); g.fillStyle = s[3] > .72 ? '#FFF1E8' : s[3] > .35 ? '#FF7A55' : '#D31A20'; g.fillRect(X, Y, z, z); if (s[2] > .97) { g.globalAlpha *= .9; g.drawImage(spr, X - 9, Y - 9, 18, 18); } } g.globalAlpha = 1; if (RM) vis = false; }
     new IntersectionObserver(function (e) { var v = e[e.length - 1].isIntersecting; if (v && !vis) { vis = true; last = 0; requestAnimationFrame(tick); } else if (!v) vis = false; }).observe(sec); new ResizeObserver(sz).observe(sec); sz();
   }
-  window.RonnaYulduz = { frame: frame, forma: forma, qosh: function (el) { var t = word(el, 'w'); t.yur = true; T.push(t); } };   // qosh: a small moving label also gathers from dust
+  window.RonnaYulduz = { frame: frame, forma: forma, qosh: function (el) { var t = word(el, 'w'); t.yur = true; T.push(t); YL.push({ w: t, i: YL.length, k: [2, 3, 1, 0][YL.length % 4], t: -1, d: Array.from({ length: 64 }, function () { return [Math.random() * TAU, Math.random(), Math.random()]; }) }); } };   // qosh: a small moving label also gathers from dust
   init();
 })();
