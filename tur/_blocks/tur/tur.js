@@ -15,21 +15,27 @@
 (function () {
   'use strict';
   var T = window.RonnaTur = window.RonnaTur || {}; T.matn = T.matn || {}; T.chiz = T.chiz || {}; T.tartib = T.tartib || [];
-  // the contact choice of both order forms (owner, 2026-12-24): the visitor picks how to be reached by its icon, the field follows. tanlov() + maydon(id) = markup, bog(form) = wires them and returns check() -> the bad input or null
+  // the contact choice of both order forms (owner, 2026-12-24): the visitor picks how to be reached in a drop-down list with icons (a native select cannot show them; inside are plain radios), the field follows. maydon(id) = markup, bog(form) = wires them and returns check() -> the bad input or null
   var raqam = function (v) { return v.replace(/\D/g, '').length >= 9 && !/[^\d\s()+.-]/.test(v); }, AL = {   // icon, label, sample, keyboard, autocomplete, error, check
     Telefon: ['M21 16.6v2.8a1.9 1.9 0 0 1-2.1 1.9A18.6 18.6 0 0 1 2.7 5.1 1.9 1.9 0 0 1 4.6 3h2.8a1.9 1.9 0 0 1 1.9 1.6c.1.9.3 1.8.6 2.6a1.9 1.9 0 0 1-.4 2L8.300 10.400a15 15 0 0 0 5.300 5.300l1.200-1.200a1.900 1.900 0 0 1 2-.4c.8.3 1.700.5 2.600.6A1.900 1.900 0 0 1 21 16.600z', 'Telefon raqamingiz', '+998 90 123 45 67', 'tel', 'tel', "Telefon raqamni to'liq yozing.", raqam],
     Telegram: ['M21 4L3 11.200l5.600 2.200L18 7l-7.200 7.600 6.400 4.900zM8.600 13.400V19l3-3', 'Telegram nomingiz', '@nomingiz', 'text', 'off', 'Telegram nomini yoki raqamini yozing.', function (v) { return /^(@?\w{4,}|(https?:\/\/)?t\.me\/\w{4,})$/.test(v) || raqam(v); }],
     WhatsApp: ['M3.500 20.500l1.200-4.300A8.700 8.700 0 1 1 7.900 19.400zM9 8.200c-.6 2.900 3.400 7 6.600 6.800.9-.1 1.400-1 1.200-1.700l-2-1-.9 1c-1.300-.5-2.400-1.600-2.900-2.900l1-.9-.9-2c-.8-.2-1.900-.1-2.100.7z', 'WhatsApp raqamingiz', '+998 90 123 45 67', 'tel', 'tel', "WhatsApp raqamini to'liq yozing.", raqam],
     Email: ['M4.500 5h15A1.500 1.500 0 0 1 21 6.500v11a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500v-11A1.500 1.500 0 0 1 4.500 5zM3.500 7l8.500 6 8.500-6', 'Email manzilingiz', 'ism@kompaniya.uz', 'email', 'email', "Email manzilni to'liq yozing.", function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }],
     Boshqa: ['M5 12h.01M12 12h.01M19 12h.01', 'Aloqa manzilingiz', 'Masalan: Instagram nomi', 'text', 'off', "Qayerga yozishimiz mumkinligini ko'rsating.", function (v) { return v.length > 2; }] };
+  function belgi(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (k === 'Boshqa' ? ' style="stroke-width:3"' : '') + '><path d="' + AL[k][0] + '"/></svg>'; }
   T.aloqa = {
-    tanlov: function () { return '<fieldset class="tu-at"><legend>Qanday bog\'lanaylik?</legend>' + Object.keys(AL).map(function (k, n) { return '<label><input type="radio" name="tur" value="' + k + '"' + (n ? '' : ' checked') + '><span><svg viewBox="0 0 24 24" aria-hidden="true"' + (k === 'Boshqa' ? ' style="stroke-width:3"' : '') + '><path d="' + AL[k][0] + '"/></svg>' + k + '</span></label>'; }).join('') + '</fieldset>'; },
-    maydon: function (id) { return '<label class="tu-al"><b></b><input name="aloqa" required aria-describedby="' + id + '-x"><em id="' + id + '-x" hidden></em></label>'; },
+    maydon: function (id) { return '<div class="tu-al"><label for="' + id + '"></label><div class="tu-sl"><button type="button" class="tu-sb" aria-expanded="false" aria-controls="' + id + '-r"></button><input id="' + id + '" name="aloqa" required aria-describedby="' + id + '-x"><fieldset class="tu-at" id="' + id + '-r" aria-label="Aloqa turi" hidden>' + Object.keys(AL).map(function (k, n) { return '<label><input type="radio" name="tur" value="' + k + '"' + (n ? '' : ' checked') + '><span>' + belgi(k) + k + '</span></label>'; }).join('') + '</fieldset></div><em id="' + id + '-x" hidden></em></div>'; },
     bog: function (f) {
-      var i = f.elements.aloqa, m = i.nextElementSibling, b = i.previousElementSibling, tur = function () { return AL[f.elements.tur.value]; };
+      var i = f.elements.aloqa, q = f.querySelector('.tu-al'), m = q.querySelector('em'), b = q.querySelector('label'), t = q.querySelector('.tu-sb'), r = q.querySelector('.tu-at'), nom = function () { return r.querySelector(':checked').value; }, tur = function () { return AL[nom()]; };
       function xato(x) { i.setAttribute('aria-invalid', x); m.hidden = !x; m.textContent = x ? tur()[5] : ''; }
-      function mos() { var a = tur(); b.textContent = a[1]; i.placeholder = a[2]; i.inputMode = a[3]; i.autocomplete = a[4]; xato(false); }
-      f.addEventListener('change', function (e) { if (e.target.name !== 'tur') return; i.value = ''; mos(); i.dispatchEvent(new Event('input', { bubbles: true })); }); mos();
+      function mos() { var a = tur(); b.textContent = a[1]; i.placeholder = a[2]; i.inputMode = a[3]; i.autocomplete = a[4]; t.innerHTML = belgi(nom()) + '<span>' + nom() + '</span><svg class="tu-uc" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.500-4.500"/></svg>'; t.setAttribute('aria-label', 'Aloqa turi: ' + nom()); xato(false); }
+      function och(v) { r.hidden = !v; t.setAttribute('aria-expanded', v); if (v) r.querySelector(':checked').focus({ preventScroll: true }); }
+      t.addEventListener('click', function () { och(r.hidden); });
+      r.addEventListener('change', function () { i.value = ''; mos(); i.dispatchEvent(new Event('input', { bubbles: true })); });
+      r.addEventListener('click', function (e) { if (e.target.name === 'tur' && e.detail) { och(false); i.focus({ preventScroll: true }); } });   // detail 0 = the arrow keys: the list stays open
+      r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); och(false); i.focus(); } else if (e.key === 'Escape') { och(false); t.focus(); } });
+      document.addEventListener('pointerdown', function (e) { if (!r.hidden && !r.contains(e.target) && !t.contains(e.target)) och(false); });
+      r.addEventListener('focusout', function (e) { if (e.relatedTarget && !q.contains(e.relatedTarget)) och(false); }); mos();
       return function () { var ok = tur()[6](i.value.trim()); xato(!ok); return ok ? null : i; };
     }
   };
