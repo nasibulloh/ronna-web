@@ -23,7 +23,7 @@
   function grains(t) {   // points inside the letters, in stage pixels
     var el = t.el, r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(), cs = getComputedStyle(el), k = 1, w = Math.ceil(r.width), h = Math.ceil(r.height); if (w < 4 || h < 4) return null;
     var c = document.createElement('canvas'); c.width = w; c.height = h; var g = c.getContext('2d', { willReadFrequently: true }); g.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; if ('letterSpacing' in g) g.letterSpacing = cs.letterSpacing; g.textBaseline = 'alphabetic'; var m = g.measureText(el.textContent), a = m.fontBoundingBoxAscent || h * .8, d = m.fontBoundingBoxDescent || h * .2; g.fillText(el.textContent, 0, (h - a - d) / 2 + a);
-    var D = g.getImageData(0, 0, w, h).data, st = Math.max(2, Math.sqrt(w * h / 9000)), P = []; for (var y = 0; y < h; y += st) for (var q = 0; q < w; q += st) { var i = Math.min(w - 1, (q + Math.random() * st) | 0), j = Math.min(h - 1, (y + Math.random() * st) | 0); if (D[(j * w + i) * 4 + 3] > 110) P.push([i, j, Math.random(), Math.random(), Math.random()]); }
+    var D = g.getImageData(0, 0, w, h).data, st = Math.max(t.yur ? 1.15 : 2, Math.sqrt(w * h / 9000)), P = []; for (var y = 0; y < h; y += st) for (var q = 0; q < w; q += st) { var i = Math.min(w - 1, (q + Math.random() * st) | 0), j = Math.min(h - 1, (y + Math.random() * st) | 0); if (D[(j * w + i) * 4 + 3] > 110) P.push([i, j, Math.random(), Math.random(), Math.random()]); }
     t.ox = r.left - s.left; t.oy = r.top - s.top; t.w = w; return P;
   }
   function word(el, cls, rot) { var s = document.createElement('span'); s.className = 'yz-t yz-off yz-' + cls; s.textContent = el.textContent; el.textContent = ''; el.appendChild(s); return { el: s, ln: el, cls: cls, rot: rot, st: 'hid', t: 0, i: 0, g: null }; }
@@ -37,11 +37,12 @@
     var D = t.st === 'in' ? 2.1 : 1.35, u = t.t / D, red = t.cls === 'r';
     if (t.st === 'in' && u > .72) t.el.classList.remove('yz-off');
     if (u >= 1) { if (t.st === 'in') to(t, 'show'); else { t.i = (t.i + 1) % ROT.length; t.el.textContent = ROT[t.i]; to(t, 'in'); } return; }
-    x.globalCompositeOperation = 'lighter'; var G = t.g; if (!G) return;
-    for (var n = 0; n < G.length; n++) { var p = G[n], a, e, X, Y, al, r = .75 + p[2] * 1.15;
-      if (t.st === 'in') { a = cl(u * 1.55 - p[0] / t.w * .32 - p[3] * .23); e = eo(a); var sw = (1 - e) * (2.6 + p[4] * 2), rad = (1 - e) * (70 + 210 * p[2]); X = p[0] + Math.cos(p[3] * TAU + sw) * rad + (1 - e) * 60; Y = p[1] + Math.sin(p[3] * TAU + sw) * rad * .55; al = Math.min(1, a * 2.4) * (u > .8 ? 1 - (u - .8) / .2 : 1); }
+    x.globalCompositeOperation = 'lighter'; var G = t.g, kk = t.yur ? .5 : 1; if (!G) return;
+    if (t.yur) { var q1 = t.el.getBoundingClientRect(), q0 = stage.getBoundingClientRect(); t.ox = q1.left - q0.left; t.oy = q1.top - q0.top; }   // the word drifts with its stream: the dust follows it
+    for (var n = 0; n < G.length; n++) { var p = G[n], a, e, X, Y, al, r = (.75 + p[2] * 1.15) * (t.yur ? .85 : 1);
+      if (t.st === 'in') { a = cl(u * 1.55 - p[0] / t.w * .32 - p[3] * .23); e = eo(a); var sw = (1 - e) * (2.6 + p[4] * 2), rad = (1 - e) * (70 + 210 * p[2]) * kk; X = p[0] + Math.cos(p[3] * TAU + sw) * rad + (1 - e) * 60 * kk; Y = p[1] + Math.sin(p[3] * TAU + sw) * rad * .55; al = Math.min(1, a * 2.4) * (u > .8 ? 1 - (u - .8) / .2 : 1); }
       else { a = cl(u * 1.5 - (1 - p[0] / t.w) * .3 - p[3] * .2); e = a * a; X = p[0] + e * (90 + 260 * p[2]); Y = p[1] + e * (p[4] - .5) * 150 - Math.sin(a * 3) * 14 * p[3]; al = 1 - a; r *= 1 + a; }
-      x.fillStyle = red ? (p[4] > .8 ? '#FFD9C4' : p[4] > .4 ? '#FF4A36' : '#E10014') : (p[4] > .82 ? '#FF8A64' : '#FFF6EE'); x.globalAlpha = al * .95; x.fillRect(t.ox + X - r / 2, t.oy + Y - r / 2, r, r); if (p[2] > .985) x.drawImage(spr, t.ox + X - 9, t.oy + Y - 9, 18, 18); }
+      x.fillStyle = red ? (p[4] > .8 ? '#FFD9C4' : p[4] > .4 ? '#FF4A36' : '#E10014') : (p[4] > .82 ? '#FF8A64' : '#FFF6EE'); x.globalAlpha = al * .95; x.fillRect(t.ox + X - r / 2, t.oy + Y - r / 2, r, r); if (p[2] > .985) x.drawImage(spr, t.ox + X - 9 * kk, t.oy + Y - 9 * kk, 18 * kk, 18 * kk); }
     x.globalAlpha = 1;
   }
   /* ---- a label is born as a star ---- */
@@ -60,7 +61,7 @@
   }
   function frame(f, now, dt, cx, cy, sp) {
     if (!stage) return; nowS = now / 1000; x.setTransform(pr, 0, 0, pr, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H); var PH = W < 701 || W < H;
-    T.forEach(function (t) { var o = +t.ln.style.opacity || 0; stepWord(t, dt, o > (t.st === 'hid' ? .72 : .12)); });
+    T.forEach(function (t) { var o = +t.ln.style.opacity || 0; stepWord(t, dt, o > (t.st === 'hid' ? (t.yur ? .3 : .72) : t.yur ? .01 : .12)); });
     if (PH) { cx = W / 2; cy = H * .29; }
     lab.forEach(function (l) { var d = l.a, on = gate ? gate(l.i < 4 ? 0 : 1) : f >= d[0] && f < d[1]; l.o += ((on ? 1 : 0) - l.o) * (1 - Math.exp(-dt * (on ? 6 : 8))); if (!on && l.o < .02) { l.t = -1; l.wait = false; l.o = 0; l.el.style.opacity = 0; l.el.classList.remove('on'); return; }
       if (l.t < 0 && !l.wait) { l.t = -.001 - (d[0] < 0 ? 1.3 : .1) - (l.i % 4) * .42; l.t -= 0; l.wait = true; } if (l.wait) { l.t += dt; if (l.t >= 0) l.wait = false; else { l.t = Math.min(l.t, -1e-4); return; } } else l.t += dt;
@@ -96,6 +97,6 @@
       for (var i = 0; i < S.length; i++) { var s = S[i], r = R0 * (.42 + .75 * s[1]), a = s[0] + ang * (1.9 - s[1]) * 2 + 1.7 * Math.log(.4 + s[1]), X = ox + Math.cos(a) * r, Y = oy + Math.sin(a) * r * .56, z = .7 + s[2] * 1.7; if (X < -5 || Y < -5 || X > w + 5 || Y > h + 5) continue; g.globalAlpha = (.25 + .6 * s[3]) * (.7 + .3 * Math.sin(t / 1000 * (1 + 2 * s[2]) + s[0] * 9)); g.fillStyle = s[3] > .72 ? '#FFF1E8' : s[3] > .35 ? '#FF7A55' : '#D31A20'; g.fillRect(X, Y, z, z); if (s[2] > .97) { g.globalAlpha *= .9; g.drawImage(spr, X - 9, Y - 9, 18, 18); } } g.globalAlpha = 1; if (RM) vis = false; }
     new IntersectionObserver(function (e) { var v = e[e.length - 1].isIntersecting; if (v && !vis) { vis = true; last = 0; requestAnimationFrame(tick); } else if (!v) vis = false; }).observe(sec); new ResizeObserver(sz).observe(sec); sz();
   }
-  window.RonnaYulduz = { frame: frame, forma: forma };
+  window.RonnaYulduz = { frame: frame, forma: forma, qosh: function (el) { var t = word(el, 'w'); t.yur = true; T.push(t); } };   // qosh: a small moving label also gathers from dust
   init();
 })();
