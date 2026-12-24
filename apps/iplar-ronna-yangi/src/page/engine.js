@@ -213,7 +213,7 @@ void main(){
   float nearF = smoothstep(0.5, 3.2, vDepth);
   float a = vA*fog*nearF*uIntensity*mix(1.0, 1.6, vRed);
   a *= mix(1.0, texture2D(uMask, clamp(vMask, 0.0, 1.0)).a, vK3);
-  a *= 1. - vK3*step(.5, uKind)*step(.262, vMask.x)*step(vMask.x, .442); a *= mix(1., uQol, smoothstep(.55, 1., vK3));
+  a *= 1. - vK3*step(.5, uKind)*step(.262, vMask.x)*step(vMask.x, .442); a *= mix(1., mix(uQol, (.3 + .42*pow(.5 + .5*sin(vMask.y*5. - uTime*1.9), 6.)), step(.5, vRed)), smoothstep(.55, 1., vK3));   // the red stem keeps its full threads: bright, with light running up it
   vec2 zd = (vClip - uZone.xy)/uZone.zw; zd *= zd; a *= mix(1.0, .06 + .94*smoothstep(.7, 1.5, sqrt(sqrt(zd.x*zd.x + zd.y*zd.y))), uZk);
   gl_FragColor = vec4(c*a, 1.0);
 }`;
@@ -259,7 +259,7 @@ const ribbonMat = new THREE.ShaderMaterial({
   vertexShader: ribbonVS, fragmentShader: ribbonFS,
   uniforms: {
     uTime:{value:0}, uP:{value:0}, uMouse:{value:new THREE.Vector3(99,99,0)}, uMouseAmt:{value:0},
-    uKind:{value:0}, uQol:{value:SOZ ? .12 : 1}, uLogo:{value:logoTex}, uMask:{value:MARK.tex}, uBox:{value:MARK.box}, uLogoRows:{value:N_RIBBONS}, uAtlas:{value:atlas},
+    uKind:{value:0}, uQol:{value:SOZ ? .2 : 1}, uLogo:{value:logoTex}, uMask:{value:MARK.tex}, uBox:{value:MARK.box}, uLogoRows:{value:N_RIBBONS}, uAtlas:{value:atlas},
     uIntensity:{value:0}, uZone:{value:new THREE.Vector4(0,0,1,1)}, uZk:{value:0}, uWhite:{value:new THREE.Color(0xF2F1EE)}, uGrey:{value:new THREE.Color(0x8a8986)}, uRed:{value:new THREE.Color(0xE10014)},
   },
   transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide,
@@ -314,7 +314,7 @@ composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, verte
    Its "o" is a body from space: 0 moon rim (own grains), 1 eclipse, 2 black hole, 3 ringed planet, 4 sun, 5 galaxy, 6 sunrise behind a planet */
 const BELGI = window.RonnaBelgi = window.RonnaBelgi || { o: 0, sh: 0 }; let dona = null, jism = null;
 if (SOZ) {
-  const N = MOBILE ? 30000 : 64000, P = new Float32Array(N*3), Sd = new Float32Array(N*4), F = new Float32Array(N*2), gs = () => (rnd() + rnd() + rnd() - 1.5)*.82; let n = 0;
+  const N = MOBILE ? 52000 : 120000, P = new Float32Array(N*3), Sd = new Float32Array(N*4), F = new Float32Array(N*2), gs = () => (rnd() + rnd() + rnd() - 1.5)*.82; let n = 0;
   while (n < N) { const x = rnd()*MW, y = rnd()*120, al = markMask.al(x, y); if (rnd() > al) continue; const far1 = rnd() < .07 ? 5.5 : .55, red = x < 13 ? 1 : 0, X = x + gs()*far1*(red ? .6 : 1), Y = y + gs()*far1;
     P.set([(X - MW/2)*MARK_S, -(Y - 60)*MARK_S, (rnd() - .5)*.12], n*3); Sd.set([rnd(), rnd(), rnd(), rnd()], n*4); F.set([red, x > 122 && x < 214 ? 1 : 0], n*2); n++; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('s', new THREE.BufferAttribute(Sd, 4)); g.setAttribute('f', new THREE.BufferAttribute(F, 2));
@@ -327,8 +327,8 @@ if (SOZ) {
       vec4 mv = viewMatrix*vec4(p, 1.); gl_Position = projectionMatrix*mv; float big = pow(s.w, 9.);
       gl_PointSize = (1.05 + .75*s.z + 2.3*big)*uPx;
       float tw = .62 + .38*sin(uTime*(1.2 + 3.*s.x) + s.y*60.), oq = .72 + .28*sin(position.x*1.15 - uTime*1.1 + sin(position.y*2.4 + uTime*.6)*1.2);   // light runs through the grains, like the stream
-      vC = f.x > .5 ? mix(vec3(1., .02, .045), vec3(1., .34, .26), step(.86, s.z)) : s.x > .84 ? vec3(1., .2, .16) : s.x > .45 ? vec3(1., .93, .89) : vec3(.72, .62, .6);
-      vA = (.16 + .84*s.w*s.w*s.w + 2.6*big)*tw*oq*smoothstep(0., .35, q)*(1. - f.y*step(.5, uKind))*(f.x > .5 ? 1.5 : 1.); }`,
+      vC = f.x > .5 ? mix(vec3(1., .0, .03), vec3(1., .2, .14), step(.9, s.z)) : s.x > .84 ? vec3(1., .2, .16) : s.x > .45 ? vec3(1., .93, .89) : vec3(.72, .62, .6);
+      vA = (.16 + .84*s.w*s.w*s.w + 2.6*big)*tw*oq*smoothstep(0., .35, q)*(1. - f.y*step(.5, uKind))*(f.x > .5 ? 1.1 + 1.3*pow(.5 + .5*sin(position.y*2.1 - uTime*1.9), 6.) : 1.); }`,
     fragmentShader: `uniform float uI; varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - .5); gl_FragColor = vec4(vC*vA*uI*smoothstep(.5, .12, d), 1.); }` })); dona.frustumCulled = false; dona.renderOrder = 2; scene.add(dona);
   jism = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 }, o: { value: 0 }, kind: { value: 0 }, px: { value: .02 } }, vertexShader: 'varying vec2 v; void main(){ v = (uv - .5)*7.; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }',
     fragmentShader: `varying vec2 v; uniform float t, o, kind, px;
@@ -363,9 +363,15 @@ if (SOZ) {
         vec2 q = R(-.5)*p; q.y /= .72; float e = length(q), b = atan(q.y, q.x), ar = pow(max(0., .5 + .5*cos(2.*b - 6.2*log(e + .12) - t*.35)), 2.2), n = fb(q*5. + 3.);
         c = mix(OQ, mix(OL, QZ, .6), smoothstep(.25, 1.05, e))*ar*(.35 + 1.5*n)*exp(-e*1.05)*(1. - smoothstep(1., 1.42, e))*2.3*smoothstep(.1, .32, e); c += QZ*exp(-e*2.)*.16*(1. - smoothstep(1., 1.5, e)); c *= .15 + 1.5*chang(p); c += mix(OQ, OL, smoothstep(.0, .3, e))*exp(-e*8.5)*2.2;
       } else {   // sunrise behind a planet
-        vec2 S = vec2(cos(2.3), sin(2.3)); float R0 = .84, x = r - R0, w = dot(p/max(r, .001), S), nz = pow(max(0., .5 + .5*w), 5.), out1 = smoothstep(-.012, .012, x);
-        c = mix(QZ, OQ, nz)*g2(x, .016 + .03*nz)*(.5 + 3.*nz) + out1*mix(QZ, OL, nz)*exp(-x*(11. - 7.5*nz))*(.22 + 1.5*nz); c += (1. - out1)*mix(QZ, OL, nz)*exp(x*(13. - 6.*nz))*(.1 + 1.1*nz)*(.5 + fb(p*7.)); c *= D;
-        vec2 d = p - S*(R0 + .015); float b = atan(d.y, d.x); c += mix(OQ, OL, .2)*yulduz(R(-.75)*d, 2.1)*(1.7 + .25*sin(t*1.3)) + OL*exp(-length(d)*2.8)*(.25 + .5*pow(ns(vec2(b*7., t*.15)), 2.))*out1;
+        float sa = 2.25 + .5*sin(t*.32), chiq = .62 + .38*sin(t*.55 + .6); vec2 S = vec2(cos(sa), sin(sa));   // the sun walks along the rim, comes out and sinks again
+         float R0 = .84, x = r - R0, w = dot(p/max(r, .001), S), nz = pow(max(0., .5 + .5*w), 5.), out1 = smoothstep(-.012, .012, x);
+        c = mix(QZ, OQ, nz)*g2(x, .028 + .03*nz)*(.62 + 3.*nz) + out1*mix(QZ, OL, nz)*exp(-x*(11. - 7.5*nz))*(.22 + 1.5*nz); c += (1. - out1)*mix(QZ, OL, nz)*exp(x*(13. - 6.*nz))*(.1 + 1.1*nz)*(.5 + fb(p*7.)); c *= D;
+        vec2 d = p - S*(R0 - .03 + .07*chiq); float dl = length(d); vec2 dn = d/max(dl, .001);
+        float n1 = ns(dn*5. + vec2(t*.45, -t*.3)), n2 = ns(dn*13. + vec2(-t*.7, t*.55)), uz = .35 + 1.5*n1*n1*(.6 + .8*chiq);   // every ray has its own, changing length
+        float nur = pow(n2, 2.2)*exp(-dl/uz*1.5)*smoothstep(.02, .16, dl)*2.4;
+        c += mix(OQ, OL, smoothstep(.1, 1., dl))*nur*(.35 + .65*out1)*(.5 + .7*chang(p));
+        c += mix(OQ, OL, .2)*yulduz(R(-.75 + t*.09)*d, 2.9 - 1.1*chiq)*(.9 + 1.*chiq) + mix(OQ, OL, .5)*yulduz(R(.1 - t*.13)*d, 5. - 1.6*chiq)*.45*chiq + OL*exp(-dl*3.)*(.2 + .3*chiq);
+        float hal = length(d) - (.5 + .9*fract(t*.16)); c += OL*exp(-hal*hal*900.)*(1. - fract(t*.16))*.16*out1;
       }
       gl_FragColor = vec4(c*o*(1. - smoothstep(2.6, 3.4, r)), 1.); }` }));
   jism.position.set((168 - MW/2)*MARK_S, -(78 - 60)*MARK_S, 0); jism.scale.setScalar(7*42*MARK_S); jism.renderOrder = 3; jism.visible = false; scene.add(jism);
@@ -409,7 +415,7 @@ function frame(now) {
   const tg = pin !== null ? +pin : cl((scrollY - top) / len); at = RM || pin !== null ? tg : at + (tg - at) * (1 - Math.exp(-dt * 6)); if (Math.abs(tg - at) < 1e-5) at = tg;
   const f = at, p = story2(f), U = ribbonMat.uniforms, R = sm(.72, .84, p); inten += (.34 - inten) * (1 - Math.exp(-dt * 2.4));
   U.uTime.value = time; U.uP.value = p; let yarq = Math.exp(-Math.pow((f - .85) / .046, 2)); if (NUR && f > .85) yarq = Math.max(yarq, .66 + (RM ? 0 : .07 * Math.sin(now / 1150))); U.uIntensity.value = inten * (1 + (SOZ ? (far > 1 ? 4.6 : 2.7) : 1.0) * R + 2.2 * yarq); if (!RM) dustT += dt * (1 + band(p, .12, .24, .36, .46) * 16); dustMat.uniforms.uTime.value = dustT; singMat.uniforms.uTime.value = time; singMat.uniforms.uO.value = band(p, .14, .26, .4, .5) * 1.4; barMat.uniforms.o.value = sm(.825, .862, p) * (.55 + .8 * yarq); barMat.uniforms.t.value = time;
-  if (dona) { const J = jism.material.uniforms, d = dona.material.uniforms, on = sm(.745, .85, p); U.uKind.value = d.uKind.value = J.kind.value = BELGI.o; d.uP.value = p; d.uTime.value = J.t.value = time; d.uPx.value = DPR * q01 * cl(W_ / 1500 * .5 + .55) * (W_ > 1700 ? W_ / 1700 : 1); d.uI.value = (MOBILE ? .5 : .56) * (1 + .3 * yarq); dona.visible = p > .66; jism.visible = BELGI.o > 0 && on > .002; J.o.value = on * (.8 + .3 * yarq); }
+  if (dona) { const J = jism.material.uniforms, d = dona.material.uniforms, on = sm(.745, .85, p); U.uKind.value = d.uKind.value = J.kind.value = BELGI.o; d.uP.value = p; d.uTime.value = J.t.value = time; d.uPx.value = DPR * q01 * cl(W_ / 1500 * .5 + .55) * (W_ > 1700 ? W_ / 1700 : 1); d.uI.value = (MOBILE ? .36 : .42) * (1 + .3 * yarq); dona.visible = p > .66; jism.visible = BELGI.o > 0 && on > .002; J.o.value = on * (.8 + .3 * yarq); }
   bloom.strength = .56 + .5 * yarq + band(p, .2, .28, .38, .46) * .2 - R * (SOZ ? .34 : .22);
   const c = camAt(p), k = (1 + (far - 1) * (p > .12 && p < .46 ? 0 : 1)) * (SOZ && far > 1 ? 1 + .42 * sm(.62, .78, p) : 1); mS.lerp(mN, 1 - Math.exp(-dt * 4)); const par = RM ? 0 : 1 - band(p, .15, .25, .42, .5);
   camera.position.set(c[4] + (c[1] - c[4]) * k + mS.x * .45 * par, c[5] + (c[2] - c[5]) * k + mS.y * .3 * par, c[6] + (c[3] - c[6]) * k); const r = c[7] + Math.sin(time * .15) * .02; camera.up.set(Math.sin(r), Math.cos(r), 0); camera.lookAt(v.set(c[4], c[5], c[6])); camera.updateProjectionMatrix();

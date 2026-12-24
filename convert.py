@@ -19,7 +19,7 @@ def shared(P):
     if 'iplar-ronna' in P:   # service types: only the frame, the texts and the loader; drawings come from ../tur/_blocks/ when needed
         for f in ('ui.js','ui.css','tur.js','tur.css','matn.js','uy.js'): cp(f'{S}/_blocks/tur/{f}',f'{P}/_blocks/tur/{f}')
     if 'iplar-ronna-yangi' in P:   # the new home: ten services, meaning, company, products, AI ideas (owner, 2026-12-24)
-        for f in ('royxat.js','bosh.js','bosh.css','variant.js','variant.css','chang.js','qadam.js','tanlov.js','rejim.js','rejim.css'): cp(f'{S}/_blocks/yangi/{f}',f'{P}/_blocks/yangi/{f}')
+        for f in ('royxat.js','bosh.js','bosh.css','variant.js','variant.css','chang.js','qadam.js','rejim.js','rejim.css'): cp(f'{S}/_blocks/yangi/{f}',f'{P}/_blocks/yangi/{f}')
         shutil.copytree(f'{S}/_blocks/yangi/soha',f'{P}/_blocks/yangi/soha',dirs_exist_ok=True)
     if 'iplar-ronna' in P:   # the loan product is a tool for bank staff, customers have no part in it (owner, 2026-12-23)
         p=f'{P}/_blocks/catalog/catalog.js'; s=open(p).read()

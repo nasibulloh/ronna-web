@@ -35,8 +35,8 @@
   }, { passive: false });
   ['touchend', 'touchcancel'].forEach(function (n) { addEventListener(n, function (e) { barmoq = e.touches.length > 0; qol = performance.now(); joyla(); }, { passive: true }); });
   /* coming back up from the services the page may stop between two scenes: it settles on the nearer one in the direction of travel */
-  var oy = scrollY, yo = 1; function joyla() { clearTimeout(tinch); tinch = setTimeout(function () { if (raf || barmoq || performance.now() - qol > 3000 || !ichida()) return; var C = chek(), y = scrollY; if (C.some(function (c) { return Math.abs(c - y) < 13; })) return; qadam(yo); }, 170); }
-  addEventListener('scroll', function () { var y = scrollY; if (y !== oy) yo = y > oy ? 1 : -1; oy = y; if (!raf && y < S.offsetTop + S.offsetHeight) joyla(); }, { passive: true });
+  var oy = scrollY, yo = 1, ox = 0; function olch() { ox = S.getBoundingClientRect().bottom + scrollY; } olch(); addEventListener('resize', olch); addEventListener('load', olch); function joyla() { clearTimeout(tinch); tinch = setTimeout(function () { if (raf || barmoq || performance.now() - qol > 3000 || !ichida()) return; var C = chek(), y = scrollY; if (C.some(function (c) { return Math.abs(c - y) < 13; })) return; qadam(yo); }, 170); }
+  addEventListener('scroll', function () { var y = scrollY; if (y !== oy) yo = y > oy ? 1 : -1; oy = y; if (!raf && y < ox) joyla(); }, { passive: true });
   addEventListener('keydown', function (e) {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !ichida() || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
     var d = e.key === 'ArrowDown' || e.key === 'PageDown' ? 1 : e.key === 'ArrowUp' || e.key === 'PageUp' ? -1 : e.key === ' ' && !/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName) ? (e.shiftKey ? -1 : 1) : 0; if (!d) return; if (raf) { e.preventDefault(); return; } if (qadam(d)) e.preventDefault();
