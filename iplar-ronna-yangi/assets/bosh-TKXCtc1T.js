@@ -68,10 +68,10 @@ C.title = "Ronna: to'liq siklli IT kompaniya"; C.description = "Dasturiy ta'mino
   if (links) links.innerHTML = C.nav.map(function (n) { return '<a href="' + n[1] + '">' + E(n[0]) + '</a>'; }).join('');
   var nb = document.querySelector('#nav .ntools .rn-btn'); if (nb) { nb.href = C.cta.main[1]; nb.innerHTML = E(C.cta.main[0]) + AR; }
 })();
-`},{src:`./_blocks/yulduz/block.js`},{code:`(() => {
+`},{src:`./_blocks/yulduz/block.js`},{src:`./_blocks/yangi/qadam.js`},{code:`(() => {
   const nav = document.getElementById('nav'), story = document.getElementById('story'), solid = () => nav.classList.toggle('solid', story.getBoundingClientRect().bottom < 20);
   addEventListener('scroll', solid, { passive: true }); document.addEventListener('ronna:theme', solid);
-  const go = () => { RonnaBody.mount(document.getElementById('body'), { forma: 'yulduz', categories: 'deck', blockOpts: { list: RonnaXona.list(), step: 42 }, sticky: false }); RonnaYangi.qur(); if (window.RonnaChang) RonnaChang.qur(document.getElementById('body')); solid(); };
+  const go = () => { RonnaBody.mount(document.getElementById('body'), { forma: 'yulduz', categories: 'deck', blockOpts: { list: RonnaXona.list(), step: 42 }, sticky: false }); RonnaYangi.qur(); if (window.RonnaChang) { RonnaChang.qur(document.getElementById('body')); RonnaChang.hamma(); } solid(); };
   if (window.RonnaBody) go(); else document.addEventListener('DOMContentLoaded', go);
 })();
-`},{src:`./_blocks/catalog/catalog.js`},{src:`./_blocks/ekran/block.js`},{src:`./_blocks/tur/ui.js`},{src:`./_blocks/tur/tur.js`},{src:`./_blocks/tur/matn.js`},{src:`./_blocks/tur/uy.js`},{src:`./_blocks/yangi/royxat.js`},{src:`./_blocks/yangi/chang.js`},{src:`./_blocks/yangi/variant.js`},{src:`./_blocks/xona/block.js`},{src:`./_blocks/yangi/bosh.js`},{src:`./_ds/bundle.js`},{src:`./_blocks/body/body.js`},{load:()=>d(()=>import(`./engine-DS5qRPkr.js`),[])}];n(i.jsx(function(){return i.jsx(e,{markup:r,steps:f})},{}));
+`},{src:`./_blocks/catalog/catalog.js`},{src:`./_blocks/ekran/block.js`},{src:`./_blocks/tur/ui.js`},{src:`./_blocks/tur/tur.js`},{src:`./_blocks/tur/matn.js`},{src:`./_blocks/tur/uy.js`},{src:`./_blocks/yangi/royxat.js`},{src:`./_blocks/yangi/chang.js`},{src:`./_blocks/yangi/rejim.js`},{src:`./_blocks/yangi/variant.js`},{src:`./_blocks/xona/block.js`},{src:`./_blocks/yangi/bosh.js`},{src:`./_ds/bundle.js`},{src:`./_blocks/body/body.js`},{load:()=>d(()=>import(`./engine-CCt3l9y0.js`),[])}];n(i.jsx(function(){return i.jsx(e,{markup:r,steps:f})},{}));
