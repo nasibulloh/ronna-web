@@ -22,7 +22,6 @@ Yuklanmoqda… <span id="bootn" hidden>0</span></pre><span class="bar"><i id="bo
     
 
     <!-- one text stage per animation stage; enters, holds and leaves with the same frame progress -->
-    <a class="skip" href="#xizmatlar">O'tkazib yuborish <span aria-hidden="true">↓</span></a>
     <div class="stg s1" data-w="-1,-1,0.17,0.23" data-fx="flow" data-copy="0">
       <h1></h1>
       <div class="ln row"><p class="sub"></p><div class="cta" data-copy-cta></div></div>

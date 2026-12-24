@@ -82,7 +82,7 @@
   }
   /* ---- the order form ---- */
   function forma(sec) {
-    if (!sec || sec.classList.contains('yz-f')) return; sec.classList.add('yz-f'); sec.setAttribute('data-theme', 'dark'); var c = document.createElement('canvas'), g = c.getContext('2d'), form = sec.querySelector('.rb-form'), left = sec.querySelector('.rb-contact__l'); c.setAttribute('aria-hidden', 'true'); sec.prepend(c);
+    if (!sec || sec.classList.contains('yz-f') || !sec.querySelector('.rb-form')) return; sec.classList.add('yz-f'); sec.setAttribute('data-theme', 'dark'); var c = document.createElement('canvas'), g = c.getContext('2d'), form = sec.querySelector('.rb-form'), left = sec.querySelector('.rb-contact__l'); c.setAttribute('aria-hidden', 'true'); sec.prepend(c);
     var st = document.createElement('div'); st.className = 'yz-st'; st.setAttribute('aria-hidden', 'true');
     st.innerHTML = '<svg viewBox="-8 -6 120 132"><line class="rd" x1="6" y1="0" x2="6" y2="120"/><path d="M24 10H58A24 24 0 0 1 58 58H24"/><path d="M60 62L92 118"/><circle cx="6" cy="0" r="3.500"/><circle cx="6" cy="120" r="3.500"/><circle cx="58" cy="10" r="3.500"/><circle cx="82" cy="34" r="3.500"/><circle cx="58" cy="58" r="3.500"/><circle cx="92" cy="118" r="3.500"/></svg><p>Maydonlar to\'ldirilgani sari Ronna yulduz turkumi yonadi.</p>'; left.appendChild(st);
     var ln = st.querySelectorAll('line,path'), ci = st.querySelectorAll('circle'), F = [].slice.call(form.querySelectorAll('label.rn-field'));

@@ -9,3 +9,6 @@
 @media (max-width:900px){.yx-b{order:5;margin:14px 20px 0}.yx-b.yoq{display:none}}
 @media (max-width:900px){.yx-h{display:flex;flex-direction:column;gap:0;padding:58px 0 24px;min-height:0}.yx-m{display:contents}.yx-y,.yx .yx-h h1,.yx-g{margin-left:20px!important;margin-right:20px!important}.yx-y{margin-top:22px!important;font-size:15px}.tu.yx h1{font-size:36px;margin-top:6px}.yx-g{margin-top:8px!important}.yx-s{order:3;position:sticky;top:66px;z-index:3;margin:18px 12px 0;height:min(47svh,420px);flex:none;box-shadow:0 0 0 12px var(--fon)}.yx-r{order:4;margin:12px 20px 0;padding:0}.yx-r button{padding:11px 0;min-height:46px}.yx-r button:first-child{border-top:0}.yx-ek{padding:14px}.tu-key a{padding:52px 20px}}
 @media (prefers-reduced-motion:reduce){.yx-s.kir .tu-uy{animation:none}}
+/* 2026-12-24: one button shape, and the picture stays in sight while a long list is read */
+.tu.yx .tu-b,.tu.yx .yx-b{height:46px;min-height:0;padding:0 18px;border-radius:12px;gap:9px}.tu.yx .tu-top .tu-b{height:40px;padding:0 14px;border-radius:10px}
+@media (min-width:901px){.yx-s{position:sticky;top:76px;height:calc(100svh - 94px);align-self:start}}

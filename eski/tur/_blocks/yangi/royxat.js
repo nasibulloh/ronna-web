@@ -41,11 +41,15 @@
       ["Telegram, SMS va qo'ng'iroq", "Mijozga kerakli xabar o'z vaqtida boradi.", ['tur', 'ulash', 2]],
       ["API", "Sayt, kassa va ombor bitta umumiy yo'l orqali gaplashadi.", ['ek', 'backend']]] },
     { id: 'ai', y: 2, nom: "Sun'iy intellekt", gap: "Takroriy ishni AI bajaradi, qaror sizda qoladi.", uy: ['video', 0], ich: [
+      ["Yo'l nazorati", "Haydovchi telefonda gaplashayotganini AI yo'l kamerasidan, tashqaridan ko'radi.", ['koz', 'suhbat']],
+      ["Tirbandlik", "Qaysi tomonda mashina to'planayotganini kameradan biladi.", ['koz', 'chorraha']],
+      ["Eng qulay yo'l", "Tirbandlikni aylanib o'tib, hamma manzilga eng qisqa yo'lni tuzadi.", ['ek', 'x-yol']],
+      ["Butun ofis", "Savdo, moliya, kadrlar va ombordagi takroriy ishni AI bajaradi.", ['ek', 'x-agent']],
+      ["Tizimlar", "AI dasturlaringizga ulanadi: qoldiqni ko'radi, to'lovni tekshiradi, mashina chaqiradi.", ['ek', 'x-mcp']],
+      ["Video nazorat", "Hamma kamerani bir vaqtda kuzatadi, xavfni o'zi topadi.", ['devor', 'ishchi', 'dokon', 'turargoh', 'ofis']],
       ["Zavod kamerasi", "Xavfli joyga kirgan ishchini AI ko'radi va xabar beradi.", ['koz', 'ishchi']],
       ["Do'kon kamerasi", "Xaridor qaysi javon oldida to'xtashi hisobga olinadi.", ['koz', 'dokon']],
-      ["Haydovchi nazorati", "Telefonga chalg'igan haydovchini ovoz bilan ogohlantiradi.", ['koz', 'haydovchi']],
       ["Avtobus va transport", "Salonda nechta odam borligini sanaydi.", ['koz', 'avtobus']],
-      ["AI agentlar", "Bir necha bosqichli ishni bajaradi, muhimini sizdan so'raydi.", ['ek', 'x-agent']],
       ["Chatbot", "Oddiy savolga AI javob beradi, qiyinini xodimga o'tkazadi.", ['ek', 'x-chat']],
       ["Hujjat o'qish", "Skanerdagi summa va sanani topib, xatosini ko'rsatadi.", ['ek', 'x-hisob']],
       ["Ovozli yordamchi", "Qo'ng'iroqni eshitadi, yozib boradi va javob beradi.", ['ek', 'x-ovoz']],
@@ -80,13 +84,24 @@
       ["Kompaniya xaritasi", "Qaysi ish qo'lda, qaysi biri tizimda ekani ko'rinadi.", ['tur', 'konsalt', 0, 1]]] }
   ];
   // any view in a host: ['tur', drawing, product, step] | ['ek', scene] | ['koz', clip]; -> { play, pause, destroy }
-  var EKF = ['block', 'block2', 'block3', 'block4', 'malumot', 'block5', 'malumot2', 'malumot3', 'block6', 'block7', 'block8', 'block9', 'block10', 'block11', 'block12'], ekk = null, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var st = document.createElement('style'); st.textContent = '.yr{cursor:default}.yr.tu-uy:hover{box-shadow:none}.yr-ek{overflow:visible;border-radius:0;inset:var(--ryr,5%)}.yr-koz{border-radius:inherit}.yr-koz .kz{display:block;height:100%;border-radius:0}.yr-koz .kz-v{height:100%;aspect-ratio:auto}.yr-koz .kz-a{position:absolute;left:3.500%;right:auto;bottom:4%;max-width:min(76%,520px);padding:0;border:0;display:block;overflow:visible}.yr-koz .kz-k,.yr-koz .kz-l{display:none!important}.yr-koz .kz-s{min-height:0;padding:12px 16px;border-radius:12px;background:rgba(9,10,12,.82);color:#fff;font-size:clamp(14px,1.1vw,18px)}.yr-koz .kz-s.r{background:#E10014;color:#fff}'; document.head.appendChild(st);
+  var EKF = ['block', 'block2', 'block3', 'block4', 'malumot', 'block5', 'malumot2', 'malumot3', 'block6', 'block7', 'block8', 'block9', 'block10', 'block11', 'block12', 'block13'], ekk = null, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var st = document.createElement('style'); st.textContent = '.yr{cursor:default}.yr.tu-uy:hover{box-shadow:none}.yr-ek{overflow:visible;border-radius:0;inset:var(--ryr,5%)}.yr-koz{border-radius:inherit}.yr-koz .kz{display:block;height:100%;border-radius:0}.yr-koz .kz-v{height:100%;aspect-ratio:auto}.yr-koz .kz-a{position:absolute;left:3.500%;right:auto;bottom:4%;max-width:min(76%,520px);padding:0;border:0;display:block;overflow:visible}.yr-koz .kz-k,.yr-koz .kz-l{display:none!important}.yr-koz .kz-s{min-height:0;padding:12px 16px;border-radius:12px;background:rgba(9,10,12,.82);color:#fff;font-size:clamp(14px,1.1vw,18px)}.yr-koz .kz-s.r{background:#E10014;color:#fff}' +
+    '.yo{position:relative;display:inline-block;flex:none;width:18px;height:18px;overflow:hidden;vertical-align:-4px}.yo svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:yo 2.2s cubic-bezier(.6,0,.2,1) infinite}.yo svg+svg{animation-name:yo2}@keyframes yo{0%,35%{transform:none}75%,100%{transform:translateX(115%)}}@keyframes yo2{0%,35%{transform:translateX(-115%)}75%,100%{transform:none}}@media (prefers-reduced-motion:reduce){.yo svg{animation:none}.yo svg+svg{display:none}}' +
+    '.yr-dv.tu-uy{position:absolute;inset:0;display:grid;background:none;overflow:visible;border-radius:0;box-shadow:none;grid-template:1fr 1fr auto/1fr 1fr;gap:10px}.yr-dv>div{position:relative;overflow:hidden;border-radius:14px;background:#111;box-shadow:0 0 0 0 #E10014;transition:box-shadow .3s}.yr-dv>div.on{box-shadow:0 0 0 3px #E10014}.yr-dv .kz,.yr-dv .kz-v{height:100%;width:100%;border-radius:0;aspect-ratio:auto}.yr-dv p{grid-column:1/-1;margin:0;display:flex;gap:14px;align-items:center;min-height:50px;padding:10px 18px;border-radius:14px;background:#0b0b0c;color:#fff;font-size:clamp(14px,1.1vw,17px);line-height:1.3}.yr-dv p b{flex:none}.yr-dv p.r{background:#E10014}@media (max-width:900px){.yr-dv{gap:6px}.yr-dv p{display:block;padding:10px 14px}.yr-dv p b{display:none}}'; document.head.appendChild(st);
+  // the arrow in every button: it keeps leaving and coming back
+  Y.ok = '<i class="yo" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></i>';
+  // four cameras at once: every one is watched, the line below tells what was seen
+  function devor(L, v) {
+    var h = document.createElement('div'), M = [], dead = false, want = false, n = -1, tm = 0; h.className = 'tu-uy yr yr-dv'; h.innerHTML = v.slice(1).map(function () { return '<div></div>'; }).join('') + '<p aria-live="off"></p>'; L.appendChild(h); var p = h.querySelector('p');
+    function xabar() { if (!M.length) return; n = (n + 1) % M.length; var k = v[n + 1], E = RonnaKoz.klip[k], l = M[n].kadr().L, s = l.some(function (x) { return x.s === 'r'; }) ? 'r' : l.some(function (x) { return x.s === 'y'; }) && E.soz.y ? 'y' : 'g'; p.className = s; p.innerHTML = '<b>' + E.kam + '</b>' + (E.soz[s] || E.soz.g); [].forEach.call(h.children, function (d, i) { d.classList.toggle('on', i === n); }); }
+    T.bir('koz/block').then(function () { if (dead) return; M = v.slice(1).map(function (k, i) { return RonnaKoz.mount(h.children[i], { klip: k, mini: true, yoz: true, still: RM }); }); if (want) M.forEach(function (m) { m.play(); }); setTimeout(xabar, 500); });
+    return { play: function () { want = true; M.forEach(function (m) { m.play(); }); if (!tm && !RM) tm = setInterval(xabar, 1500); }, pause: function () { want = false; clearInterval(tm); tm = 0; M.forEach(function (m) { m.pause(); }); }, destroy: function () { dead = true; clearInterval(tm); M.forEach(function (m) { m.destroy(); }); h.remove(); } };
+  }
   Y.rasm = function (L, v, o) {
-    o = o || {}; if (v[0] === 'tur') return (Y.jonli || T.uyga)(L, v[1], { m: v[2], q: v[3], ms: v[3] ? 5600 : 3600, oq: 1 });
+    o = o || {}; if (v[0] === 'devor') return devor(L, v); if (v[0] === 'tur') return (Y.jonli || T.uyga)(L, v[1], { m: v[2], q: v[3], ms: o.tez ? 1300 : v[3] ? 5600 : 3600, oq: 1 });
     var h = document.createElement('div'), M = null, dead = false, want = false, koz = v[0] === 'koz'; h.className = 'tu-uy yr jonli ' + (koz ? 'yr-koz' : 'yr-ek'); L.appendChild(h);
     (koz ? T.bir('koz/block') : ekk = ekk || EKF.reduce(function (p, f) { return p.then(function () { return T.bir('ekran/' + f); }); }, Promise.resolve())).then(function () {
-      if (dead) return; M = koz ? RonnaKoz.mount(h, { klip: v[1], katta: innerWidth > 900 && !o.kichik, still: RM }) : RonnaEkran.mount(h, { scene: RonnaEkran.id(v[1]), still: RM }); if (want && M.play) M.play(); });
+      if (dead) return; M = koz ? RonnaKoz.mount(h, { klip: v[1], katta: innerWidth > 900 && !o.kichik, still: RM }) : RonnaEkran.mount(h, { scene: RonnaEkran.id(v[1]), still: RM, boshi: o.tez ? .3 : 0, tez: o.tez ? 1.9 : 1 }); if (want && M.play) M.play(); });
     return { play: function () { want = true; if (M && M.play) M.play(); }, pause: function () { want = false; if (M && M.pause) M.pause(); }, destroy: function () { dead = true; if (M && M.destroy) M.destroy(); h.remove(); } };
   };
   Y.top = function (id) { return Y.X.filter(function (x) { return x.id === id; })[0]; };
