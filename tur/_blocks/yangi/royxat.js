@@ -95,6 +95,7 @@
   [['konsalt', 'oq', 4], ['devops', 'tun', 5], ['yordam', 'oq', 4], ['fraud', 'tun', 3]].forEach(function (d) { T.fayl[d[0]] = (T.fayl[d[0]] || []).concat(['tur/' + d[0]]); T.matn[d[0]] = { nom: d[0], fon: d[1], uy: 0, mahsulotlar: [{ id: d[0], nom: d[0], qadamlar: q(d[2]) }] }; });
 
   var LIVE = /\/ronna-web\//.test(location.pathname);
+  Y.vn = +document.documentElement.getAttribute('data-xiz') || 0;   // <html data-xiz="4">: which look the services have on this home (4 = Kino, as on site 6)
   Y.manzil = function (id, k) { return (Y.ildiz || (LIVE ? (Y.tepa || '../') + 'yangi-xizmat/' : '/yangi-xizmat/')) + id + '/' + (k == null || k === '' ? '' : '#' + k); };
   // the home blocks ask RonnaTur for their list, sheets and addresses: here they get these services
   if (T.uyga) {
