@@ -35,7 +35,7 @@
     sur(0); new IntersectionObserver(function (e) { e[0].isIntersecting ? yur() : tox(); }, { threshold: .35 }).observe(ai);
     var H = [['#xizmatlar', 'Xizmatlar'], ['#ai', 'AI imkoniyatlari'], ['#kompaniya', 'Kompaniya'], ['#mahsulotlar', 'Mahsulotlar'], ['#aloqa', 'Aloqa']].map(function (a) { return '<a href="' + a[0] + '">' + a[1] + '</a>'; }).join('');
     [].forEach.call(document.querySelectorAll('#nav .rn-nav__links,#hdr .rn-nav__links,#hdr nav:not(.rn-nav),#xo-mn'), function (n) { n.innerHTML = H; });
-    var n = 0; (function pas() { [].forEach.call(document.querySelectorAll('.rb-foot p, footer p'), function (q) { if (/^Ronna: dasturiy/.test(q.textContent)) q.textContent = q.textContent.replace(/^Ronna:.*?kompaniya\./, "Ronna: to'liq siklli IT kompaniya."); }); var f = document.querySelector('.rb-foot__nav'); if (f) f.innerHTML = H + map(Y.X, function (x) { return '<a href="' + Y.manzil(x.id) + '">' + x.nom + '</a>'; });
+    var n = 0; (function pas() { [].forEach.call(document.querySelectorAll('.rb-foot p, footer p'), function (q) { if (/^Ronna: dasturiy/.test(q.textContent)) q.textContent = q.textContent.replace(/^Ronna:.*?kompaniya\./, "Ronna: to'liq siklli IT kompaniya."); }); var ey = document.querySelector('footer.rb-foot'); if (ey && Y.oyoq && document.documentElement.hasAttribute('data-xiz')) Y.oyoq(ey); var f = document.querySelector('.rb-foot__nav'); if (f) f.innerHTML = H + map(Y.X, function (x) { return '<a href="' + Y.manzil(x.id) + '">' + x.nom + '</a>'; });
       Y.oklar(document); if (++n < 12) setTimeout(pas, 250); })();
     // back from a service page (#x-<id>): straight to its sheet
     var m = /^#x-(\w+)$/.exec(location.hash), i = m ? Y.X.indexOf(Y.top(m[1])) : -1, u = 0;
