@@ -66,3 +66,4 @@
 .vr-b{min-height:46px;margin-top:22px;padding:0 18px;border-radius:12px;font-size:16px}.vr-c{gap:6px;margin-top:20px}.vr-c button{padding:8px 13px;border-radius:9px;font-size:15px}
 .vr-p[data-t=tuq]{overflow:hidden;background:#fff;box-shadow:0 40px 80px -36px rgba(0,0,0,.6)}.vr-kino .vr-p[data-t=tuq]{border-radius:20px}
 @media (max-width:900px){.vr-kino .vr-pin .vr-c button:nth-child(n+5){display:block}.vr-kino .vr-pin>.vr-i>.vr-r{bottom:70px;height:43svh}}
+.vr-d.vr-nom{background:var(--surface)}.vr-d.vr-nom button{color:var(--ink-muted)}.vr-d.vr-nom button::after{background:var(--line)}.vr-d.vr-nom [aria-current=true],.vr-d.vr-nom button:hover{color:var(--ink)}
