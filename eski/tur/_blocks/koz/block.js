@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var BASE = new URL('rasm/', document.currentScript.src).href, RM = matchMedia('(prefers-reduced-motion: reduce)').matches, W = 960, H = 540, FPS = 12;
-  var C = { g: '#F2F1EE', r: '#FF3B4E', y: '#FFC247', w: '#E9EDF2' }, RGB = { g: [.95, .95, .93], r: [1, .23, .3], y: [1, .76, .28], w: [.91, .93, .95] };
+  var C = { g: '#2BE08A', r: '#FF3B4E', y: '#FFC247', w: '#E9EDF2' }, RGB = { g: [.17, .88, .54], r: [1, .23, .3], y: [1, .76, .28], w: [.91, .93, .95] };
   var BONE = [[5, 7], [7, 9], [6, 8], [8, 10], [5, 6], [5, 11], [6, 12], [11, 12], [11, 13], [13, 15], [12, 14], [14, 16]];
   function mid(b) { return (b[0] + b[2]) / 2; }
   function speed(t, i) { var a = Math.max(0, i - 6), b = Math.min(t.b.length - 1, i + 6), A = t.b[a], B = t.b[b], h = (B[3] - B[1]) || 1; return Math.hypot(mid(B) - mid(A), B[3] - A[3]) / h / Math.max(1, b - a) * FPS; }

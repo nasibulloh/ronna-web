@@ -333,6 +333,9 @@ function words(f, now) { let zk = 0; if (!t0) t0 = now; const intro = RM ? 1 : c
 
 /* the four streams carry the four kinds of work */
 const LB = ["Sun'iy intellekt", 'ERP va CRM', 'Web va mobil', 'Kiberxavfsizlik'].map(t => { const e = document.createElement('div'); e.className = 'lane'; e.textContent = t; stage.appendChild(e); return e; });
+/* ?yozuv=1|2|3: other looks of the four words, to compare (owner, 2026-12-24); without it nothing changes */
+const YZ = +(/[?&]yozuv=([0-3])/.exec(location.search) || [0, 0])[1];
+if (YZ) { stage.setAttribute('data-yozuv', YZ); LB.forEach((e, i) => { e.style.setProperty('--i', i); e.innerHTML = (YZ === 2 ? '<i>0' + (i + 1) + '</i>' : window.RonnaUI ? RonnaUI.svg(['ai', 'erp', 'web', 'himoya'][i]) : '') + '<b></b>'; e.lastChild.textContent = ["Sun'iy intellekt", 'ERP va CRM', 'Web va mobil', 'Kiberxavfsizlik'][i]; }); }
 let W_ = 1, H_ = 1, top = 0, len = 1, far = 1;
 function measure() { top = story.getBoundingClientRect().top + scrollY; len = Math.max(1, story.offsetHeight - innerHeight); }
 function size() { const r = stage.getBoundingClientRect(); W_ = r.width; H_ = r.height; const asp = W_ / H_, pr = DPR * q01; camera.aspect = asp; camera.fov = asp < 1.6 ? Math.min(64, 2 * Math.atan(Math.tan(22.5 * Math.PI / 180) * 1.6 / asp) * 180 / Math.PI) : 45; far = asp < 1 ? Math.max(1, .75 / asp) : 1; renderer.setPixelRatio(pr); renderer.setSize(W_, H_, false); composer.setPixelRatio(pr); composer.setSize(W_, H_); measure(); zones(); }
@@ -349,7 +352,7 @@ function frame(now) {
   camera.position.set(c[4] + (c[1] - c[4]) * k + mS.x * .45 * par, c[5] + (c[2] - c[5]) * k + mS.y * .3 * par, c[6] + (c[3] - c[6]) * k); const r = c[7] + Math.sin(time * .15) * .02; camera.up.set(Math.sin(r), Math.cos(r), 0); camera.lookAt(v.set(c[4], c[5], c[6])); camera.updateProjectionMatrix();
   const [px, py] = panAt(f); camera.projectionMatrix.elements[8] -= 2 * px; camera.projectionMatrix.elements[9] -= 2 * py; camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert(); camera.updateMatrixWorld(); sing.lookAt(camera.position);
   ray.setFromCamera(mS, camera); if (ray.ray.intersectPlane(plane, hit)) U.uMouse.value.copy(hit); U.uMouseAmt.value += ((mA && !MOBILE ? 1 : 0) - U.uMouseAmt.value) * (1 - Math.exp(-dt * 3));
-  LB.forEach((e, i) => { const o = band(p, .52 + i * .012, .56 + i * .012, .635, .665); e.style.opacity = o.toFixed(3); if (o > .003) { const x = MOBILE ? -4.5 : -3.4 + i * 1.5; v.set(x, (1.5 - i) * 1.45 + .33 + Math.sin(x * .2 + i * 1.3 + time * .45) * .2 + .48, -2).project(camera); e.style.transform = `translate(${Math.max(14, (v.x * .5 + .5) * W_).toFixed(1)}px,${((-v.y * .5 + .5) * H_ + (1 - o) * 14).toFixed(1)}px) translateY(-60%)`; } });
+  LB.forEach((e, i) => { const o = band(p, .52 + i * .012, .56 + i * .012, .635, .665); e.style.opacity = o.toFixed(3); if (YZ === 3) { e.style.setProperty('--o', o.toFixed(3)); return; } if (o > .003) { const x = MOBILE ? -4.5 : -3.4 + i * 1.5; v.set(x, (1.5 - i) * 1.45 + .33 + Math.sin(x * .2 + i * 1.3 + time * .45) * .2 + .48, -2).project(camera); e.style.transform = `translate(${Math.max(14, (v.x * .5 + .5) * W_).toFixed(1)}px,${((-v.y * .5 + .5) * H_ + (1 - o) * 14).toFixed(1)}px) translateY(-60%)`; } });
   composer.render(dt); words(f, now); if (window.RonnaYulduz) RonnaYulduz.frame(f, now, dt, W_ / 2, H_ / 2, 0); if (n++ === 1) bootDone();
   if (n > 60 && pin === null) { slow += ((raw > .024 ? 1 : 0) - slow) * .03; if (slow > .6 && n % 60 === 0 && q01 > .55) { q01 -= .15; size(); slow = 0; } }
 }

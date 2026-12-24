@@ -33,3 +33,6 @@ html[data-xiz] .yn figcaption a{min-height:48px;padding:0 22px;border-color:tran
 html[data-xiz] .nav::before{content:none}
 
 html[data-xiz] .nav .rn-nav{background:var(--surface-raised)}
+
+/* what AI found is green, red is only for danger (owner, 2026-12-24) */
+.yn-m:not(.xv){border-color:#2BE08A}.yn-m:not(.xv) i{background:#2BE08A;color:#08090B}

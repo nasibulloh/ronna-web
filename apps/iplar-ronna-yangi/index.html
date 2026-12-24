@@ -36,6 +36,11 @@ window.__rbRetry = function (el) {
 };
 </script>
 <script vite-ignore src="./_blocks/shared/theme.js"></script>
+<script>
+/* ?yozuv=0..3: a switch to compare the looks of the four words; opens right at them */
+(function () { var y = /[?&]yozuv=([0-3])/.exec(location.search); if (!y) return; addEventListener('DOMContentLoaded', function () { var b = document.createElement('nav'); b.className = 'yoz-b'; b.setAttribute('aria-label', "Yozuv ko'rinishi"); b.innerHTML = ['Hozirgi', '1', '2', '3'].map(function (t, i) { return '<a href="?yozuv=' + i + '"' + (i === +y[1] ? ' aria-current="true"' : '') + '>' + t + '</a>'; }).join(''); document.body.appendChild(b);
+  var n = 0; (function bor() { var s = document.getElementById('story'), l = document.querySelector('.lane'), q = document.getElementById('boot'); if (!l || q && getComputedStyle(q).visibility !== 'hidden' && getComputedStyle(q).display !== 'none' && +getComputedStyle(q).opacity > .1) return ++n < 120 && setTimeout(bor, 100); if (scrollY < 40) scrollTo({ top: (s.offsetHeight - innerHeight) * .6, behavior: 'instant' }); })(); }); })();
+</script>
 <script vite-ignore src="./_blocks/shared/copy.js"></script>
 </head>
 <body class="rn">
