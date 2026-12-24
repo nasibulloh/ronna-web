@@ -22,7 +22,6 @@ def shared(P):
         for f in ('royxat.js','bosh.js','bosh.css','variant.js','variant.css','chang.js','qadam.js','oyoq.js','oyoq.css','rejim.js','rejim.css'): cp(f'{S}/_blocks/yangi/{f}',f'{P}/_blocks/yangi/{f}')
         cp(f'{S}/signal-v3/iplar-yangi/icon.png',f'{P}/icon.png')
         cp(f'{S}/signal-v3/iplar-yangi/og.jpg',f'{P}/og.jpg')   # the picture shown when the address is shared
-        shutil.copytree(f'{S}/_blocks/yangi/soha',f'{P}/_blocks/yangi/soha',dirs_exist_ok=True)
     if 'iplar-ronna' in P:   # the loan product is a tool for bank staff, customers have no part in it (owner, 2026-12-23)
         p=f'{P}/_blocks/catalog/catalog.js'; s=open(p).read()
         for a,b in (("\"Mijozga eslatma\"",'"Bank xodimlari uchun nazorat paneli"'),("Mijoz to'lov kunidan oldin eslatma oladi.","Hal bo'lmagan holatlar operatorga o'zi topshiriladi.")): assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)

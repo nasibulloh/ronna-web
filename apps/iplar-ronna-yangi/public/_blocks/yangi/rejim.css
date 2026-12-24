@@ -7,11 +7,7 @@ html[data-theme=light] .vr-kino .vr-r:is([data-t=koz],[data-t=tur])~.vr-m{--tx:#
 html[data-theme=light] .vr-kino .vr-r:is([data-t=koz],[data-t=tur])::after{background:linear-gradient(90deg,rgba(242,241,238,.97) 14%,rgba(242,241,238,.8) 32%,transparent 58%)}
 @media (min-width:901px){html[data-theme=light] .vr-kino .vr-r[data-t=koz]:has([data-klip=yolkam])::after{background:linear-gradient(90deg,#EFEDE8 28%,transparent 40%)}}
 @media (max-width:900px){html[data-theme=light] .vr-kino .vr-r:is([data-t=koz],[data-t=tur])::after{background:linear-gradient(0deg,rgba(242,241,238,.97) 40%,rgba(242,241,238,.7) 50%,transparent 64%)}}
-html[data-theme=light] .yn-r{background:#E4E1DB}html[data-theme=light] .yn-m{box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 0 200vmax rgba(8,8,10,.1)}
-html[data-theme=light] .yn-kom{background:#E9E7E2;color:#0B0B0C}html[data-theme=light] .yn-kom img{content:url(soha/bloklar-oq.webp)}html[data-theme=light] .yn-kom p{color:#2b2b2f}html[data-theme=light] .yn-kom h2 b{color:#E10014}
-html[data-theme=light] .yn-kom::before{background:linear-gradient(90deg,rgba(242,241,238,.92) 12%,rgba(242,241,238,.5) 48%,transparent 72%),linear-gradient(0deg,rgba(242,241,238,.85),transparent 42%)}
-@media (max-width:900px){html[data-theme=light] .yn-kom::before{background:linear-gradient(180deg,rgba(242,241,238,.85),transparent 48%,rgba(242,241,238,.95) 80%)}}
-html[data-theme=light] .yn-mah::before{background:linear-gradient(0deg,rgba(150,0,14,.72),transparent 48%)}html[data-theme=light] .yn-mah img{filter:brightness(1.25) saturate(1.05)}
+
 html[data-theme=light] .a-f{background:#F2F1EE;color:#0B0B0C}html[data-theme=light] .a-f>canvas{filter:invert(1) hue-rotate(180deg);opacity:.42}html[data-theme=light] .a-f h2 span{color:#E10014}html[data-theme=light] .a-l>p{color:#3f3e42}html[data-theme=light] .a-l{--qi:#E10014}html[data-theme=light] .a-l li{--sirt:#F2F1EE}
 html[data-theme=light] .a-f form{box-shadow:0 40px 100px -40px rgba(60,20,20,.35),0 0 90px -20px rgba(225,0,20,.22)}
 /* ---- service pages ---- */
@@ -24,7 +20,6 @@ html[data-rj][data-theme=light] .tu-f{background:#F2F1EE;color:#0B0B0C;--xira:#5
 html[data-rj][data-theme=light] .tu-kir{--matn:#0B0B0C;--xira:#5E5E63;--fon:#F2F1EE;--chiziq:#DAD8D2;color:var(--matn)}
 html[data-rj][data-theme=dark] .tu-kir{--matn:#F2F1EE;--xira:#A9A7A3;--fon:#0B0B0C;--chiziq:#2A2A2E;color:var(--matn)}
 html[data-rj][data-theme=dark] .tu-ar{background:#111113;color:#F2F1EE;--xira:#A9A7A3;--chiziq:#2A2A2E}
-
 
 /* ---- one red button for the whole site, as "Batafsil" (owner, 2026-12-24): fine dust drifts through the red, the letters stay sharp, the glow breathes, a press sinks a little ---- */
 :is(.vr-kino .vr-tm .vr-b,html[data-xiz] .rn-btn--primary,.tu-b:not(.tu-b2),:is(.a-f,.tu-ar) .u-t[type=submit]){position:relative;isolation:isolate;overflow:hidden;box-shadow:0 0 0 0 rgba(255,40,50,.5);animation:tm-nafas 4.3s ease-in-out infinite;transition:background-color .2s,scale .16s!important}
@@ -50,8 +45,20 @@ html[data-theme=dark] :is(.a-f,.tu-ar) form{background:radial-gradient(110% 70% 
 :is(.a-f,.tu-ar) form .u-l{background:var(--sirt);box-shadow:inset 0 0 0 1px var(--hx),0 30px 70px -14px rgba(0,0,0,.6)}
 @media (max-width:900px){.tu-ar form{padding:20px 16px;border-radius:28px;max-width:none}}
 
-/* ---- living texts: now and then a warm-red light passes over a plain line; the letters stay real and sharp ---- */
-:root,#story{--nt:#BDBAB6;--no:#FFF6EE;--nq:#FF4A36}html[data-theme=light]{--nt:#4d4c50;--no:#0B0B0C;--nq:#E10014}
-@keyframes nt-nur{0%{background-position:100% 0}38%,100%{background-position:0 0}}@keyframes nt-qat{0%{background-position:100% 0}17%,100%{background-position:0 0}}
-:is(.stg .sub,.vr-h p,.yn-ai figcaption p,.yn-kom p,.a-l>p,.tu-amt p){-webkit-text-fill-color:transparent;background:linear-gradient(100deg,currentColor 42%,var(--no) 47%,var(--nq) 50%,var(--no) 53%,currentColor 58%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:nt-nur 6s 1s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){:is(.stg .sub,.vr-h p,.yn-ai figcaption p,.yn-kom p,.a-l>p,.tu-amt p){animation:none}}
+/* ---- living texts (owner, 2026-12-25): every plain line is made of the same silver stars as the big Ronna (tiles from chang.js, two layers: a still one and one that drifts, so the letters sparkle); a spark of the sun walks from word to word with a short red tail (s-z) ---- */
+:root,#story{--xon:var(--dx);--ron:var(--dr);--no:#F4EFEB;--n1:#FFE3C4;--n2:#FF3A36;--n3:#A80A1E;--don:var(--dqy),var(--dq);--s1:#FFF3E0;--s2:#FF6A48;--s3:#FF2B36;--sn:rgba(255,196,130,.95);--sq:rgba(255,40,40,.75)}
+html[data-theme=light]{--xon:var(--dox);--ron:var(--dor);--no:#0B0B0C;--n1:#7A1A20;--n2:#E10014;--n3:#5A0410;--don:var(--doy),var(--do);--s1:#FF6A1E;--s2:#F0201E;--s3:#C40012;--sn:rgba(255,130,40,.55);--sq:rgba(225,0,20,.3)}
+@keyframes nt-qat{0%{background-position:100% 0}22%,100%{background-position:0 0}}
+@keyframes yulduz{to{background-position:128px -256px,0 0}}
+@keyframes s-z{0%,26%,to{-webkit-text-fill-color:var(--sb,transparent);text-shadow:0 0 0 transparent}5%{-webkit-text-fill-color:var(--s1);text-shadow:0 0 18px var(--sn),0 0 4px var(--sn)}11%{-webkit-text-fill-color:var(--s2);text-shadow:0 0 16px var(--sq)}18%{-webkit-text-fill-color:var(--s3);text-shadow:0 0 10px var(--sq)}}
+s-z{animation:s-z 5s calc(.4s + var(--i)*.13s) linear infinite}:is(a,button):hover s-z{animation:none}
+:is(.stg .sub,.vr-tm .vr-g,.tm-s,.vr-h p,.a-l>p,.tu-amt p,.yx-g,.yx-p,.yx-u li,.tu-key a>span:not(.chg-q)){color:var(--no)!important;font-weight:500;letter-spacing:-.018em}
+:is(.stg .sub,.vr-tm .vr-g,.tm-s,.vr-h p,.a-l>p,.tu-amt p,.yx-g,.yx-p,.yx-u li,.tu-key a>span:not(.chg-q)):has(s-z){-webkit-text-fill-color:transparent;background:var(--don);background-size:128px 128px;-webkit-background-clip:text;background-clip:text;animation:yulduz 14s steps(170) infinite}
+.tm-s{display:inline-block}
+/* the quiet texts too: menu, lists, path, contacts, footer. The same stars, dimmer and still; a chosen or touched one lights up plain. The kinds on a phone are buttons: plain */
+:root,#story{--qat:var(--xon)}.a-l a,.oy h3{--qat:var(--don)}.yx-gr{--qat:var(--ron)}
+.yx-y,.yx-gr,.oy-q a,.oy-p p,.oy-p a:not(.oy-l),.rn-nav__links a,.tu-top summary,.a-l a,.tu-key small,.oy h3{-webkit-text-fill-color:transparent;background:var(--qat);background-size:128px 128px;-webkit-background-clip:text;background-clip:text}
+@media (min-width:901px){.yx-r button{-webkit-text-fill-color:transparent;background:var(--qat);background-size:128px 128px;-webkit-background-clip:text;background-clip:text}}
+.yx .yx-r button[aria-pressed=true],.rn-nav__links a[aria-current],.yx-y span::before{-webkit-text-fill-color:currentColor}.yx-y span::before{opacity:1;color:var(--xira)}
+@media (hover:hover){:is(.yx-y a,.yx-r button,.oy-q a,.oy-p a:not(.oy-l),.rn-nav__links a,.tu-top summary,.a-l a):hover{-webkit-text-fill-color:currentColor;--sb:currentColor}}
+@media (prefers-reduced-motion:reduce){.yx-y,.yx-gr,.oy-q a,.oy-p p,.oy-p a:not(.oy-l),.rn-nav__links a,.tu-top summary,.a-l a,.tu-key small,.oy h3,.yx .yx-r button{-webkit-text-fill-color:currentColor;background-image:none}}

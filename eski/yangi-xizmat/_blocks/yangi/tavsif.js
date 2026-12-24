@@ -14,8 +14,7 @@
       [["Savdo, xarid, ombor va moliya bitta bazada yuritiladi", "Bir bo'limdagi yozuv boshqasida ham ko'rinadi", "Hisobot o'zi yig'iladi"], ["Bo'limlar raqami bir xil chiqadi", "Rahbar korxonani bitta ekranda ko'radi"]],
       [["Kirim va chiqim shtrix-kod bilan yoziladi", "Har bir qutining joyi ko'rinadi", "Tovar kamaysa, oldindan xabar beradi"], ["Qoldiq hisobdagi bilan mos keladi", "Kerakli tovar tez topiladi"]],
       [["Murojaat, guruh va dars jadvali yuritiladi", "Davomat va to'lov belgilanadi", "Dars onlayn ham o'tadi"], ["Qarzdorlik o'z vaqtida ko'rinadi", "Ota-ona natijadan xabardor bo'ladi"]],
-      [["Hujjat tayyor shakldan tuziladi", "Kelishish navbati bilan o'tadi", "Elektron imzo qo'yiladi"], ["Hujjat kimda turgani ko'rinadi", "Qog'oz tashish va qidirish kamayadi"]],
-      [["Ishga olish va xodim hujjatlari yuritiladi", "Davomat va ta'til belgilanadi", "Oylik o'zi hisoblanadi"], ["Oylik hisobida xato kamayadi", "Xodim ma'lumoti bitta joyda turadi"]]],
+      [["Hujjat tayyor shakldan tuziladi", "Kelishish navbati bilan o'tadi", "Elektron imzo qo'yiladi"], ["Hujjat kimda turgani ko'rinadi", "Qog'oz tashish va qidirish kamayadi"]]],
     uiux: [
       [["Odam ilovadan nima izlashini o'rganamiz", "Har bir ekranni chizamiz", "Bosib ko'riladigan namuna tayyorlaymiz"], ["Ilovani o'rgatish shart bo'lmaydi", "Dasturchi nimani yig'ishini aniq biladi"]],
       [["Sahifalar tartibini tuzamiz", "Kompyuter va telefon ko'rinishini chizamiz", "Bosib ko'riladigan namuna tayyorlaymiz"], ["Mijoz kerakli narsani tez topadi", "O'zgarish dastur yozilishidan oldin kiritiladi"]],
@@ -41,7 +40,7 @@
       [["Rezyumelarni talabga solishtiradi", "Mos nomzodlarni ajratadi", "Suhbat vaqtini kelishadi"], ["Yuzlab rezyumeni birma-bir o'qimaysiz", "Yakuniy tanlov odamda qoladi"]],
       [["Arizani qabul qiladi", "Shartnoma va hisobni tayyorlaydi", "Tasdiq uchun xodimga beradi"], ["Ish bo'limlar orasida to'xtab qolmaydi", "Odam faqat tekshirib tasdiqlaydi"]],
       [["1C, CRM, bank va Telegramga ulanadi", "Kerakli ma'lumotni o'zi oladi", "Natijani o'sha dasturga yozadi"], ["Yangi dasturga ko'chish shart emas", "Xodim oynadan oynaga o'tmaydi"]],
-      [["Mashina raqami va tezligini aniqlaydi", "Yo'lak va oqimni kuzatadi", "Tirbandlikni topadi"], ["Yo'ldagi holat darhol ko'rinadi", "Qulay yo'lni tuzish osonlashadi"]],
+      [["Kameradagi jonli videoni uzluksiz tahlil qiladi", "Odam, mashina va buyumni taniydi, sanaydi", "Kerakli holatni topsa, darhol xabar beradi"], ["Ekranga kun bo'yi qarab o'tirish shart emas", "Muhim holat o'z vaqtida ko'rinadi"]],
       [["Hamma kamerani birga kuzatadi", "Xavfli holatni ajratadi", "Navbatchiga xabar beradi"], ["Navbatchi hamma ekranga qarab o'tirmaydi", "Kerakli lavha tez topiladi"]],
       [["Zavodda xavfli joyga kirgan odamni ko'radi", "Do'konda xaridor qayerda to'xtashini aniqlaydi", "Transportda yo'lovchini sanaydi"], ["Xavf haqida o'z vaqtida bilasiz", "Joy va navbatni to'g'ri taqsimlaysiz"]],
       [["Rentgen suratini ko'rib chiqadi", "Shubhali joyni belgilaydi", "Shoshilinch suratni oldinga qo'yadi"], ["Shifokor qayerga qarashni darhol ko'radi", "Yakuniy xulosa shifokorda qoladi"]],
