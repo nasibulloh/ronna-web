@@ -21,3 +21,20 @@
 .oy-p p{line-height:1.5}.yx .oy .tu-b{min-height:52px;padding:0 26px;font-size:17px}
 @media (min-width:561px){.yx .oy{--yon:max(24px,4vw)}}
 @media (max-width:900px){.oy :is(.oy-b,.oy-i) li a{min-height:44px}}
+
+/* the footer as a sunrise (owner, 2026-12-24: it was dull): the line stands in the sky over a red horizon, dust runs behind it, the links lie on the dark ground below */
+.oy.oy{--yer:#070506;--osm:#0A0608;padding-top:0;border-top:0;background:var(--yer);overflow:hidden}html[data-theme=light] .oy.oy{--yer:#fff;--osm:#F2EEEA}
+.oy .oy-t{position:relative;isolation:isolate;flex-direction:column;justify-content:center;gap:34px;text-align:center;min-height:clamp(480px,74svh,760px);margin:0 calc(var(--yon)*-1);padding:70px var(--yon) 190px;background:linear-gradient(180deg,var(--osm),transparent)}
+.oy .oy-t h2{font-size:clamp(44px,7.6vw,138px);line-height:1;letter-spacing:-.055em;text-wrap:balance}.oy .oy-t h2 span:not(.chg-q){color:#FF2B3D}html[data-theme=light] .oy .oy-t h2 span:not(.chg-q){color:#E10014}
+.oy .oy-t .yx-oq{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;opacity:.8}
+.oy .oy-t::before,.oy .oy-t::after{content:"";position:absolute;left:0;right:0;bottom:0;pointer-events:none;z-index:-1}
+.oy .oy-t::before{height:100%;background:radial-gradient(56% 62% at 50% 100%,rgba(255,70,40,.5),rgba(225,0,20,.3) 42%,transparent);animation:yx-nafas 7s ease-in-out infinite}html[data-theme=light] .oy .oy-t::before{opacity:.5}
+.oy .oy-t::after{height:170px;background:radial-gradient(96% 150px at 50% 100%,var(--yer) 98.4%,#FFD9BE 99.2%,#FF3A36 100%,rgba(255,40,40,.5) 101.5%,rgba(225,0,20,.16) 106%,transparent 113%)}
+@keyframes yx-nafas{50%{opacity:.6}}
+.oy .oy-q{margin-top:0;border-top:0;padding-top:14px}
+.oy h3{color:var(--ink);font-size:17px;letter-spacing:-.02em}.oy .oy-q li a{color:var(--ink-muted);transition:color .25s,translate .3s cubic-bezier(.2,.8,.2,1)}
+.oy .oy-q nav li a{position:relative}.oy .oy-q nav li a::before{content:"";position:absolute;left:-14px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#FF2B3D;box-shadow:0 0 12px 3px rgba(255,40,50,.75);scale:0;transition:scale .3s}
+@media (hover:hover){.oy .oy-q li a:hover{color:var(--ink)}.oy .oy-q nav li a:hover{translate:14px 0}.oy .oy-q nav li a:hover::before{scale:1}.oy .oy-q li a:hover svg.oi{filter:drop-shadow(0 0 7px rgba(255,50,50,.9))}}
+.oy svg.oi .q{animation:oy-yon 5.6s ease-in-out infinite}.oy li:nth-child(2) .q{animation-delay:.5s}.oy li:nth-child(3) .q{animation-delay:1s}.oy li:nth-child(4) .q{animation-delay:1.5s}.oy li:nth-child(5) .q{animation-delay:2s}@keyframes oy-yon{0%,24%,100%{opacity:.75;filter:none}10%{opacity:1;filter:drop-shadow(0 0 5px #FF3A3E) drop-shadow(0 0 2px #FF3A3E)}}
+@media (max-width:560px){.oy .oy-t{min-height:430px;padding:56px 20px 130px;gap:26px}.oy .oy-t::after{height:110px;background:radial-gradient(130% 90px at 50% 100%,var(--yer) 98%,#FFD9BE 99%,#FF3A36 100%,rgba(255,40,40,.5) 102%,rgba(225,0,20,.16) 108%,transparent 118%)}.oy .oy-t .rn-btn,.oy .oy-t .tu-b{width:auto}}
+@media (prefers-reduced-motion:reduce){.oy .oy-t::before,.oy svg.oi .q{animation:none}}
