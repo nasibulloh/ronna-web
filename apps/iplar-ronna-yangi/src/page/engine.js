@@ -423,4 +423,4 @@ function frame(now) {
 size(); addEventListener('resize', size); document.addEventListener('ronna:body-ready', measure); if (document.fonts) document.fonts.ready.then(zones); requestAnimationFrame(frame); setTimeout(bootDone, 6000);
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); vis = false; });
 window.__signal = () => ({ shakl: 'iplar', pos: +at.toFixed(3), quality: q01, gl: true });
-if (/[?&]timsol=?[1-9]?\b/.test(location.search)) import('./timsol.js');   // the signs of the services
+if (document.documentElement.dataset.xiz === '4') import('./timsol.js');   // the signs of the services
