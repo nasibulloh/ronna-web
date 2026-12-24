@@ -70,7 +70,7 @@ def page(app,name,src,title):
     open(f'{out}/style.css','w').write(css+'\n'.join(css_extra)); open(f'{out}/markup.html','w').write(markup.strip()+'\n')
     eng={'iplar-ronna':'signal-v3/iplar.js','iplar-ronna-yangi':'signal-v3/iplar.js','namuna':'signal-v3/iplar.js','galaktika':'galaxy-v3/live/journey.js','galaktika-a':'galaxy-v3/variants/morph.js','galaktika-b':'galaxy-v3/variants/b/journey.js','galaktika-signal':'signal-v3/engine.js','signal-sayyora':'signal-v3/engine.js','tuynuk':'signal-v3/engine.js','koinot':'galaxy-v3/variants/b/journey.js','signal':'signal-v3/engine.js','oqim':'signal-v3/engine.js','signal-girdob':'signal-v3/engine.js','signal-tolqin':'signal-v3/engine.js','signal-iplar':'signal-v3/iplar.js'}.get(re.sub('-2$','',name))
     if eng:
-        e=open(f'{S}/{eng}').read(); e,k=re.subn(r"import\('https://cdn\.jsdelivr\.net/npm/lenis@[^']+'\)","import('lenis')",e); assert k==(0 if 'signal-v3' in eng else 1); open(f'{out}/engine.js','w').write(e)
+        e=open(f'{S}/{eng}').read(); e,k=re.subn(r"import\('https://cdn\.jsdelivr\.net/npm/lenis@[^']+'\)","import('lenis')",e); assert k==(0 if 'signal-v3' in eng else 1); e=e.replace("'../_blocks/yangi/timsol.js'","'./timsol.js'"); cp(f'{S}/_blocks/yangi/timsol.js',f'{out}/timsol.js'); open(f'{out}/engine.js','w').write(e)
     imp=[f"import {'s%d'%i} from './{x['file']}?raw';" for i,x in enumerate(steps) if 'file' in x]
     arr=',\n  '.join(('{ code: s%d }'%i) if 'file' in x else ("{ src: '%s' }"%x['src']) if 'src' in x else "{ load: () => import('./engine.js') }" for i,x in enumerate(steps))
     comp=title.replace(' ','')
