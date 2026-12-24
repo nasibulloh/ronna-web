@@ -1,0 +1,35 @@
+/* Ronna block: yangi/sayt (owner, 2026-12-24): one of fifteen whole sites, each a mix of an opening, a look of the services, a look of the AI part, a colour and a company part, all from the earlier designs.
+   Before bosh.js: RonnaYangi.vn = look of services. After RonnaYangi.qur(): RonnaYangi.sayt({ n, ai, soni }). Look: sayt.css (sy-). */
+(function () {
+  'use strict';
+  var Y = window.RonnaYangi, RM = matchMedia('(prefers-reduced-motion: reduce)').matches, esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var K = [['ishchi', 'Zavod', "Xavfli joyga kirgan ishchini ko'rib, xabar beradi.", 1], ['dokon', "Do'kon", "Xaridor qaysi javon oldida to'xtashini ko'radi.", 2], ['haydovchi', 'Haydovchi', "Telefonga chalg'isa, ovoz bilan ogohlantiradi.", 3], ['avtobus', 'Transport', 'Salonda nechta odam borligini sanaydi.', 4], ['oqim', "Yo'l", "Yo'ldagi mashinalarni sanaydi, tirbandlikni ko'rsatadi.", ''], ['meva', 'Saralash', "Tasmadagi mahsulotni sanaydi va ajratadi.", ''], ['ofis', 'Ofis', "Qaysi joy band, qaysi biri bo'sh ekani ko'rinadi.", ''], ['turargoh', 'Avtoturargoh', "Bo'sh joyni topib, haydovchiga ko'rsatadi.", '']];
+  var ISH = [['x-agent', 'AI agent', "Bir necha bosqichli ishni o'zi bajaradi, muhimini sizdan so'raydi.", 5], ['x-chat', 'Chatbot', "Mijoz savoliga javob beradi, qiyinini xodimga o'tkazadi.", 6], ['x-hisob', "Hujjat o'qish", "Skanerdagi summa va sanani topib, xatosini ko'rsatadi.", 7], ['x-ovoz', 'Ovozli yordamchi', "Qo'ng'iroqni eshitadi, yozib boradi va javob beradi.", 8], ['x-rentgen', 'Tibbiyot', "Suratda shifokor qarashi kerak bo'lgan joyni belgilaydi.", 9], ['x-dala', "Qishloq xo'jaligi", "Ekin holatini sun'iy yo'ldosh suratidan aniqlaydi.", 10]];
+  var MAN = '<p class="sy-man">Videolar: Intel IoT DevKit (CC BY 4.0, qirqilgan) va Mixkit. AI belgilari namuna.</p>', H = '<h2>AI bilan nimalar qilish mumkin</h2>';
+  function bat(k) { return Y.manzil('ai', k); }
+  function io(E, f, m, t) { var o = new IntersectionObserver(function (es) { es.forEach(function (e) { f(e.target, e.isIntersecting); }); }, { rootMargin: m || '0px', threshold: t || 0 }); [].forEach.call(E, function (e) { o.observe(e); }); }
+  function tab(D) { return '<div class="sy-t" role="group" aria-label="AI misollari">' + D.map(function (k, i) { return '<button type="button" data-i="' + i + '">' + esc(k[1]) + '</button>'; }).join('') + '</div>'; }
+  // one picture, names change it; by itself until somebody presses
+  function bitta(s, D, tur, ms) {
+    var q = function (c) { return s.querySelector(c); }, host = q('.sy-r'), B = s.querySelectorAll('.sy-t button'), T = q('.sy-t'), J = null, i = -1, on = false, near = false, t = 0, tan = RM;
+    function qoy() { if (J) J.destroy(); host.classList.remove('kir'); void host.offsetWidth; host.classList.add('kir'); J = Y.rasm(host, [tur, D[i][0]]); if (on) J.play(); }
+    function sur(n) { i = n; [].forEach.call(B, function (b, k) { b.setAttribute('aria-pressed', k === n); }); q('.sy-n').textContent = D[n][1]; q('.sy-g').textContent = D[n][2]; q('.sy-b').href = bat(D[n][3]); if (near) qoy(); if (T.scrollWidth > T.clientWidth + 4) T.scrollTo({ left: B[n].offsetLeft - (T.clientWidth - B[n].offsetWidth) / 2, behavior: RM ? 'auto' : 'smooth' }); }
+    function tox() { clearInterval(t); t = 0; }
+    [].forEach.call(B, function (b, n) { b.addEventListener('click', function () { tan = true; tox(); if (n !== i) sur(n); }); }); s.addEventListener('focusin', function () { tan = true; tox(); }); sur(0);
+    io([s], function (e, v) { near = v; if (v && !J) qoy(); else if (!v && J) { J.destroy(); J = null; } }, '50% 0px'); io([s], function (e, v) { on = v; if (J) J[v ? 'play' : 'pause'](); tox(); if (v && !tan) t = setInterval(function () { sur((i + 1) % D.length); }, ms); }, '0px', .3);
+  }
+  var A = {
+    kino: function (s) { s.innerHTML = '<div class="sy-r"></div><div class="sy-m">' + H + '<div><p class="sy-n"></p><p class="sy-g" aria-live="off"></p><a class="sy-b">Batafsil <span aria-hidden="true">→</span></a></div>' + tab(K) + '</div>' + MAN; bitta(s, K, 'koz', 7000); },
+    ish: function (s) { s.innerHTML = H + '<div class="sy-2">' + tab(ISH) + '<div><div class="sy-r"></div><div class="sy-o"><p class="sy-n"></p><p class="sy-g" aria-live="off"></p><a class="sy-b">Batafsil <span aria-hidden="true">→</span></a></div></div></div>'; bitta(s, ISH, 'ek', 8000); },
+    devor: function (s) { s.innerHTML = H + '<div class="sy-d">' + K.map(function (k) { return '<a href="' + bat(k[3]) + '"><div class="sy-r"></div><b>' + esc(k[1]) + '</b><span>' + esc(k[2]) + '</span></a>'; }).join('') + '</div>' + MAN; jon(s, s.querySelectorAll('.sy-r'), '-8% 0px'); },
+    lenta: function (s) { s.innerHTML = '<div class="sy-h">' + H + '<div><button type="button" data-y="-1" aria-label="Oldingisi">←</button><button type="button" data-y="1" aria-label="Keyingisi">→</button></div></div><div class="sy-l" tabindex="0" role="region" aria-label="AI misollari">' + K.map(function (k) { return '<a href="' + bat(k[3]) + '"><div class="sy-r"></div><b>' + esc(k[1]) + '</b><span>' + esc(k[2]) + '</span></a>'; }).join('') + '</div>' + MAN; var l = s.querySelector('.sy-l'); jon(s, s.querySelectorAll('.sy-r'), '-20% -30%'); s.addEventListener('click', function (e) { var b = e.target.closest('[data-y]'); if (b) l.scrollBy({ left: b.getAttribute('data-y') * (l.children[1].offsetLeft - l.children[0].offsetLeft), behavior: RM ? 'auto' : 'smooth' }); }); }
+  };
+  // many films: a poster picture until seen, playing only on the screen
+  function jon(s, R, m) { var L = [].map.call(R, function () { return null; }), ix = function (e) { return [].indexOf.call(R, e); }; io(R, function (e, v) { var i = ix(e); if (v && !L[i]) L[i] = Y.rasm(e, ['koz', K[i][0]], { kichik: true }); else if (!v && L[i]) { L[i].destroy(); L[i] = null; } }, '30% 40%'); io(R, function (e, v) { var i = ix(e); setTimeout(function () { if (L[i]) L[i][v ? 'play' : 'pause'](); }, 0); }, m, .15); }
+  Y.sayt = function (o) {
+    var ai = document.getElementById('ai'); if (A[o.ai]) { var s = document.createElement('section'); s.className = 'sy sy-' + o.ai; s.setAttribute('aria-label', 'AI imkoniyatlari'); ai.parentNode.insertBefore(s, ai); ai.remove(); s.id = 'ai'; A[o.ai](s); }
+    ai = document.getElementById('ai'); if (!ai.querySelector('.sy-man')) ai.insertAdjacentHTML('beforeend', MAN);
+    var b = document.createElement('nav'), L = function (n) { return '../' + n + '/'; }; b.className = 'vr-bar'; b.setAttribute('aria-label', 'Saytlar'); b.innerHTML = '<a href="' + L(o.n === 1 ? o.soni : o.n - 1) + '" aria-label="Oldingi sayt">←</a><b>' + o.n + '-sayt</b><a href="' + L(o.n === o.soni ? 1 : o.n + 1) + '" aria-label="Keyingi sayt">→</a><a class="vr-hm" href="../">Hammasi</a>'; document.body.appendChild(b);
+    var f = function () { b.classList.toggle('yash', scrollY < innerHeight * .4); }; addEventListener('scroll', f, { passive: true }); f();   // on a phone the first screen keeps its buttons free
+  };
+})();

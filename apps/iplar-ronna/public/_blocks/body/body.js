@@ -134,7 +134,7 @@
   // the slogan lives in shared/copy.js (RonnaCopy.slogan); RonnaBody.slogan = '…' still overrides it on one page
   var sloganSet = false, slogan = (window.RonnaCopy && RonnaCopy.slogan) || 'Biznes uchun IT yechimlar.';
   // order form choices: label in plain words, value = shared CTA tag
-  var TAGS = [['Mobil ilova', 'Mobil ilova'], ['Sayt yoki veb-platforma', 'Veb-platforma'], ['Avtomatlashtirish', 'Avtomatlashtirish'],
+  var TAGS = [['Mobil ilova', 'Mobil ilova'], ['Sayt yoki web-platforma', 'Web-platforma'], ['Avtomatlashtirish', 'Avtomatlashtirish'],
     ['ERP yoki CRM', 'CRM'], ["Sun'iy intellekt", 'AI'], ['Audit va texnik xizmat', 'Tekshiruv va yaxshilash'], ['Maslahat kerak', '']];
   var SECTIONS = [
     { id: 'xizmatlar', label: 'Xizmatlar' }, { id: 'portfolio', label: 'Portfolio' },

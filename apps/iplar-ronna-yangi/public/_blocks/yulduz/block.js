@@ -5,9 +5,10 @@
 (function () {
   'use strict';
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2, cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; }, eo = function (x) { return 1 - Math.pow(1 - cl(x), 3); };
-  var ROT = ['IT yechimlar.', 'mobil ilovalar.', 'veb-platformalar.', 'ERP va CRM.', "sun'iy intellekt."];
+  var ROT = ['IT yechimlar.', 'mobil ilovalar.', 'web-platformalar.', 'ERP va CRM.', "sun'iy intellekt."];
+  var BOSH = 'Biznes uchun'; if (window.RonnaYangi && RonnaYangi.vn) { BOSH = "Iloji yo'q,"; ROT = ['deyishdimi?']; }   // the fifteen sites open with the new question
   // [scene start, scene end, word, x, y from the centre of the scene (share of the screen), side of the text, kind of star]
-  var LB = [[-1, .17, 'Mobil ilovalar', -.13, -.27, 'r', 0], [-1, .17, 'Veb-platformalar', .13, -.165, 'r', 1], [-1, .17, 'ERP va CRM', .15, .17, 'r', 3], [-1, .17, "Sun'iy intellekt", -.1, .29, 'r', 2],
+  var LB = [[-1, .17, 'Mobil ilovalar', -.13, -.27, 'r', 0], [-1, .17, 'Web-platformalar', .13, -.165, 'r', 1], [-1, .17, 'ERP va CRM', .15, .17, 'r', 3], [-1, .17, "Sun'iy intellekt", -.1, .29, 'r', 2],
     [.29, .5, 'Jarayonlar', -.2, -.24, 'r', 2], [.29, .5, 'Moliya', .12, -.27, 'r', 0], [.29, .5, "Ma'lumotlar", .27, -.1, 'r', 1], [.29, .5, 'Mijozlar', -.24, .23, 'r', 3]];
   // where the labels stand, as a share of the screen: four for the first scene, four for the second. kvazar keeps them around its centre
   var POS = { oqim: [[.3, .2], [.47, .37], [.68, .22], [.6, .52], [.08, .26], [.3, .42], [.55, .24], [.18, .64]], girdob: [[.18, .24], [.66, .22], [.72, .47], [.46, .56], [.1, .28], [.56, .2], [.5, .45], [.16, .66]],
@@ -71,13 +72,13 @@
     stage = document.getElementById('stage') || document.querySelector('#story .stage'); if (!stage) return; var GAL = !document.getElementById('stage'), de = document.documentElement; pos = GAL ? (de.dataset.variant === 'a' ? POS.gala : POS.gal) : POS[de.dataset.shakl] || null; cv = document.createElement('canvas'); cv.id = 'yz-cv'; cv.setAttribute('aria-hidden', 'true'); stage.appendChild(cv); x = cv.getContext('2d'); spr = sprite();
     stage.querySelectorAll('.stg').forEach(function (st, i) { var h = st.querySelector('h1,h2'); if (!h) return; h.setAttribute('aria-label', h.textContent); h.querySelectorAll('.ln').forEach(function (ln, j, all) { var em = ln.querySelector('em'); T.push(word(em || ln, em ? 'r' : ln.classList.contains('dim') ? 'd' : 'w', i === 0 && j === all.length - 1)); T[T.length - 1].ln = ln; }); });
     if (GAL) {   // Galaktika: its own engine moves the headlines; here only the first line changes word by word and the stars are born
-      var p0 = document.getElementById('p0'), h1 = p0.querySelector('h1'), p1 = document.getElementById('p1'), hl = p1 && p1.querySelector('.hl'), em; h1.setAttribute('aria-label', h1.textContent); h1.innerHTML = '<span style="display:block">Biznes uchun</span><em style="display:block;white-space:nowrap">' + ROT[0] + '</em>'; em = h1.querySelector('em'); T.push(word(em, 'r', true)); T[0].ln = p0;
+      var p0 = document.getElementById('p0'), h1 = p0.querySelector('h1'), p1 = document.getElementById('p1'), hl = p1 && p1.querySelector('.hl'), em; h1.setAttribute('aria-label', h1.textContent); h1.innerHTML = '<span style="display:block">' + BOSH + '</span><em style="display:block;white-space:nowrap">' + ROT[0] + '</em>'; em = h1.querySelector('em'); T.push(word(em, 'r', true)); T[0].ln = p0;
       var num = function (e) { return e.style.opacity === '' ? 1 : +e.style.opacity; }; gate = function (k) { return k ? !!hl && p1.style.opacity !== '' && num(p1) * num(hl) > .4 : num(p0) > .5; };
       var lt = 0, vis = true; new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; }).observe(stage); requestAnimationFrame(function go(n) { requestAnimationFrame(go); var d = lt ? Math.min(.05, (n - lt) / 1000) : .016; lt = n; if (vis && !document.hidden) frame(0, n, d, W / 2, H / 2, 0); });
     }
     var win = !GAL && WIN[de.dataset.shakl]; if (win) LB = LB.map(function (d) { d = d.slice(); if (d[0] < 0) d[1] = win[0]; else { d[0] = win[1]; d[1] = win[2]; } return d; });
     LB.forEach(function (d, i) { var e = document.createElement('div'); e.className = 'yz-l'; e.innerHTML = d[2].split('').map(function (c, n) { return '<span style="--i:' + n + '">' + (c === ' ' ? '&nbsp;' : c) + '</span>'; }).join(''); stage.appendChild(e); lab.push({ a: d, i: i, k: d[6], el: e, o: 0, t: -1, w: e.offsetWidth, d: Array.from({ length: 64 }, function () { return [Math.random() * TAU, Math.random(), Math.random()]; }) }); });
-    size(); addEventListener('resize', size); if (document.fonts) document.fonts.ready.then(function () { lab.forEach(function (l) { l.w = l.el.offsetWidth; }); });
+    size(); addEventListener('resize', size); if (window.ResizeObserver) new ResizeObserver(function () { var r = stage.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) size(); }).observe(stage); if (document.fonts) document.fonts.ready.then(function () { lab.forEach(function (l) { l.w = l.el.offsetWidth; }); });
   }
   /* ---- the order form ---- */
   function forma(sec) {

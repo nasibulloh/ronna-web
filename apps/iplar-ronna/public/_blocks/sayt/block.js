@@ -9,7 +9,7 @@
   }
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var DIRS = [
-    { id: 'd1', short: 'Mahsulotlar', title: 'Dasturiy mahsulotlar', lead: "Mijozlaringiz ishlatadigan ilova, sayt va platformalar: dizayndan ishga tushirishgacha.", scene: 'b_mobil', sub: [['mobil', 'Mobil ilovalar'], ['veb', 'Veb-platformalar'], ['backend', 'Backend va API'], ['dizayn', 'UI/UX dizayn'], ['startap', 'Startap uchun MVP']] },
+    { id: 'd1', short: 'Mahsulotlar', title: 'Dasturiy mahsulotlar', lead: "Mijozlaringiz ishlatadigan ilova, sayt va platformalar: dizayndan ishga tushirishgacha.", scene: 'b_mobil', sub: [['mobil', 'Mobil ilovalar'], ['veb', 'Web-platformalar'], ['backend', 'Backend va API'], ['dizayn', 'UI/UX dizayn'], ['startap', 'Startap uchun MVP']] },
     { id: 'd2', short: 'Biznes tizimlari', title: 'Biznes tizimlari', lead: "Savdo, ombor, moliya va xodimlar hisobi yagona tizimda. Mavjud dasturlaringiz ham ulanadi.", scene: 'b_avto', sub: [['tizim', 'ERP va CRM'], ['avto', 'Jarayonlarni avtomatlashtirish'], ['backend', 'Integratsiyalar']] },
     { id: 'd3', short: "AI va ma'lumotlar", title: "Sun'iy intellekt va ma'lumotlar", lead: "Mijozga javob, hujjat o'qish va hisobot tayyorlash ishini tizim o'z zimmasiga oladi.", scene: 'b_ai', sub: [['ai', 'AI yordamchilar'], ['malumot', 'Hisobot va tahlil (BI)']] },
     { id: 'd4', short: 'Infratuzilma', title: 'Infratuzilma va xavfsizlik', lead: "Tizimingiz to'xtovsiz ishlaydi, yangilanadi va himoyalangan bo'ladi.", scene: 'b_infra', sub: [['infra', 'DevOps va bulut'], ['xavfsizlik', 'Axborot xavfsizligi']] },

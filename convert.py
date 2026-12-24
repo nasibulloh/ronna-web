@@ -21,7 +21,7 @@ def shared(P):
     if 'iplar-ronna' in P:   # service types: only the frame, the texts and the loader; drawings come from ../tur/_blocks/ when needed
         for f in ('tur.js','tur.css','matn.js','uy.js'): cp(f'{S}/_blocks/tur/{f}',f'{P}/_blocks/tur/{f}')
     if 'iplar-ronna-yangi' in P:   # the new home: ten services, meaning, company, products, AI ideas (owner, 2026-12-24)
-        for f in ('royxat.js','bosh.js','bosh.css'): cp(f'{S}/_blocks/yangi/{f}',f'{P}/_blocks/yangi/{f}')
+        for f in ('royxat.js','bosh.js','bosh.css','variant.js','variant.css'): cp(f'{S}/_blocks/yangi/{f}',f'{P}/_blocks/yangi/{f}')
         shutil.copytree(f'{S}/_blocks/yangi/soha',f'{P}/_blocks/yangi/soha',dirs_exist_ok=True)
     if 'iplar-ronna' in P:   # the loan product is a tool for bank staff, customers have no part in it (owner, 2026-12-23)
         p=f'{P}/_blocks/catalog/catalog.js'; s=open(p).read()
@@ -166,6 +166,18 @@ for i in os.listdir(f'{S}/tur'):
 for i in os.listdir(f'{S}/yangi-xizmat'):
     if os.path.isfile(f'{S}/yangi-xizmat/{i}/index.html'):
         os.makedirs(f'{R}/eski/yangi-xizmat/{i}',exist_ok=True); open(f'{R}/eski/yangi-xizmat/{i}/index.html','w').write(re.sub(r'\.\./\.\./(_blocks|_ds)/',r'../../tur/\1/',open(f'{S}/yangi-xizmat/{i}/index.html').read()))
+# saytlar: fifteen whole sites mixed from the earlier designs; shared blocks sit once in tur/_blocks (owner, 2026-12-24)
+os.system(f'python3 {S}/saytlar/gen.py')
+for d in ('body','shared','catalog','scenes','deck','ring','path','portfolio','search','almashuv','koinot','yulduz','sayt','xona','pics'):
+    for f in os.listdir(f'{S}/_blocks/{d}'):
+        if re.fullmatch(r'[\w-]+\.(js|css)',f) and not f.startswith('_'): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
+cp(f'{A}/iplar-ronna-yangi/public/_blocks/catalog/catalog.js',f'{P}/_blocks/catalog/catalog.js')   # the bank-staff wording
+for f in ('bundle.css','bundle.js'): cp(f'{S}/_ds/{f}',f'{P}/_ds/{f}')
+shutil.copytree(f'{S}/_blocks/yangi/soha',f'{P}/_blocks/yangi/soha',dirs_exist_ok=True)
+shutil.copytree(f'{S}/saytlar',f'{R}/eski/saytlar',dirs_exist_ok=True,ignore=shutil.ignore_patterns('gen.py','.DS_Store'))
+for i in os.listdir(f'{R}/eski/saytlar'):
+    f=f'{R}/eski/saytlar/{i}/index.html'
+    if os.path.isfile(f): h=re.sub(r'\.\./\.\./(_blocks|_ds)/',r'../../tur/\1/',open(f).read()); open(f,'w').write(h)
 # xizmat: all twelve services in the sheet look of the inner pages; parts come from tanlov/ and ichki/ (owner, 2026-12-23)
 for f in ('x.css','x.js'): cp(f'{S}/xizmat/{f}',f'{R}/eski/xizmat/{f}')
 h=re.sub(r'\.\./_blocks/(koz|ichki)/',r'../ichki/_blocks/\1/',open(f'{S}/xizmat/index.html').read())

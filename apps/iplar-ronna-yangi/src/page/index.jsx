@@ -15,6 +15,7 @@ const steps = [
   { src: './_blocks/tur/matn.js' },
   { src: './_blocks/tur/uy.js' },
   { src: './_blocks/yangi/royxat.js' },
+  { src: './_blocks/yangi/variant.js' },
   { src: './_blocks/xona/block.js' },
   { src: './_blocks/yangi/bosh.js' },
   { src: './_ds/bundle.js' },
