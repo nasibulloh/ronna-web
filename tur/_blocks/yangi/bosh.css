@@ -32,12 +32,4 @@ html[data-xiz] .yn figcaption a{min-height:48px;padding:0 22px;border-color:tran
 /* no dark smear under the top bar (owner, 2026-12-24): the bar has its own solid ground */
 html[data-xiz] .nav::before{content:none}
 
-/* grounds to compare: the opening with the glowing name stays black, everything after it is grey */
-html[data-fon=toq] #body{--surface:#2A2B2E;--surface-raised:#37383C;--surface-sunken:#212225;--ink-muted:#B9BABF;--line:#47484D;background:var(--surface)}
-html[data-fon=och] #body{--surface:#D6D7DA;--surface-raised:#EDEEF0;--surface-sunken:#C6C8CC;--ink:#0B0B0C;--ink-muted:#4A4B50;--line:#B4B6BB;background:var(--surface)}
-html[data-fon=toq] .a-f{background:#2A2B2E}html[data-fon=toq] .vr-kino .vr-i[data-ton=tun]{--bg:#2A2B2E;--bg2:#3C3D42}
-html[data-fon=och] .a-f{background:#D6D7DA;color:#0B0B0C}html[data-fon=och] .a-f h2 span{color:#E10014}html[data-fon=och] .a-l{--qi:#E10014}html[data-fon=och] .a-l>p{color:#3a3b40}html[data-fon=och] .a-l li{--sirt:#D6D7DA}html[data-fon=och] .a-f form{box-shadow:0 40px 90px -40px rgba(0,0,0,.45)}html[data-fon=och] .a-f>canvas{opacity:.5}html[data-fon=och] .vr-kino .vr-i[data-ton=tun]{--bg:#C3C5CA;--bg2:#E3E4E7}
-.fon-b{position:fixed;left:50%;bottom:16px;translate:-50%;z-index:90;display:flex;gap:3px;padding:5px;border-radius:99px;background:#fff;box-shadow:0 16px 40px -10px rgba(0,0,0,.5);white-space:nowrap}.fon-b a{padding:11px 15px;border-radius:99px;color:#0B0B0C;font:600 14px/1 var(--font-sans);text-decoration:none}.fon-b [aria-current]{background:#E10014;color:#fff}
 html[data-xiz] .nav .rn-nav{background:var(--surface-raised)}
-html[data-fon=och] .vr-kino .vr-i[data-ton=tun]{--tx:#0B0B0C;--tx2:#3f4146;--ch:rgba(11,11,12,.1)}html[data-fon=och] .vr-kino .vr-i[data-ton=tun] .vr-r:not([data-t=koz],[data-t=tur])~.vr-m .vr-c [aria-pressed=true]{color:#fff!important}
-.fon-b{bottom:76px}
