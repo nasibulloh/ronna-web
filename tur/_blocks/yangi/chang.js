@@ -22,7 +22,7 @@
   var TIK = [];
   function och(el) { if (!el) return; var q = el.querySelector(':scope>.chg-q'); if (q) q.remove(); el.classList.remove('chg-t'); TIK = TIK.filter(function (e) { return e !== el; }); }
   function yon(el) {
-    if (RM || !el) return; och(el); var H = harflar(el); if (!H.L.length || H.w < 4) return; var fs = 0; H.L.forEach(function (l) { fs = Math.max(fs, l.fs); });
+    if (RM || !el) return; och(el); var H = harflar(el); if (!H.L.length || H.w < 4) return; var fs = 0; H.L.forEach(function (l) { fs = Math.max(fs, l.fs); }); if (fs < 26 && !el.closest('.yz-t,.yz-l')) return;   // a small heading gathers from dust and then stands plain
     var pr = Math.min(devicePixelRatio || 1, 2), V = document.documentElement.clientWidth, b = Math.round(Math.min(56, fs * .75)), a1 = Math.max(0, Math.min(b, H.B.left)), a2 = Math.max(0, Math.min(b, V - H.B.right)), w = H.w + a1 + a2, h = H.h + 2 * b, q = document.createElement('span'); q.className = 'chg-q'; q.setAttribute('aria-hidden', 'true'); q.style.cssText = 'left:' + -a1 + 'px;top:' + -b + 'px;width:' + w + 'px;height:' + h + 'px';
     var mayda = fs < 34, oq = H.L.some(function (l) { return !rang(l.c)[3]; });   // dark letters in it: the ground is light, a red word glows less there
     for (var k = 0; k < 3; k++) {
@@ -67,26 +67,9 @@
   var sur = 0, kut = 0; function qayta(hamma) { clearTimeout(kut); kut = setTimeout(function () { TIK.slice().forEach(function (e) { if (!e.isConnected) och(e); else if (hamma === true || e.offsetWidth !== e._chW) yon(e); }); }, 160); }   // a new width or theme: the grains are cut again
   document.addEventListener('ronna:theme', function () { qayta(true); });
   addEventListener('resize', function () { qayta(true); G.slice().forEach(function (g) { if (Math.abs(g.el.offsetWidth - g.z.w) > 2) { g.el.classList.remove('chg-y'); toxta(g.el); } }); });
-  /* ---- every other text of the site, buttons and menus too (owner, 2026-12-24): the same dust, cut finer so that it reads. A grain mask over the letters and a glow in their own colour;
-     no canvas, so any number of them is cheap. A button keeps its ground: only its words are wrapped. The working product screens stay as real programs look. ---- */
-  var EKRAN = '.vr-m h3,.vr-r,.tu-rasm,.ek-stage,.ek-win,.ek-ph,.kz,.ta,.te,.vt-v,.chg,.yz-t,.yz-l,.chx,ch-x,svg,script,style,noscript,textarea,select,pre,canvas';
-  function mato() {
-    var pr = Math.min(devicePixelRatio || 1, 2), T = 160, c = document.createElement('canvas'); c.width = c.height = T * pr; var g = c.getContext('2d'); g.fillStyle = 'rgba(0,0,0,.7)'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000';
-    for (var i = 0; i < T * T * .5; i++) { var s = (.55 + Math.random() * .7) * pr; g.globalAlpha = .7 + Math.random() * .3; g.fillRect(Math.random() * c.width, Math.random() * c.height, s, s); }
-    var u = 'url(' + c.toDataURL() + ')', st = document.createElement('style'); st.textContent = '.chx,ch-x{-webkit-mask:' + u + ' 0 0/' + T + 'px;mask:' + u + ' 0 0/' + T + 'px;text-shadow:0 0 .14em color-mix(in srgb,currentColor 45%,transparent),0 0 .5em color-mix(in srgb,currentColor 50%,rgba(255,70,60,.5));padding:.45em;margin:-.45em}ch-x{pointer-events:none}'; document.head.appendChild(st);
-    var j = st.sheet.cssRules[0].style, n = 0; addEventListener('scroll', function () { sur = performance.now(); }, { passive: true }); setInterval(function () { if (document.hidden || performance.now() - sur < 260) return; if (TIK.some(function (e) { return e.offsetWidth !== e._chW; })) qayta(); n++; var v = (n * 47 % T) + 'px ' + (n * 83 % T) + 'px'; j.webkitMaskPosition = v; j.maskPosition = v; }, 520);   // the grains change places: the words shimmer
-  }
-  function bir(n) {
-    if (!/\S/.test(n.data)) return; var e = n.parentElement; if (!e || e.closest(EKRAN)) return;
-    var x = document.createElement('ch-x'); e.insertBefore(x, n); x.appendChild(n);
-  }
-  function hamma(root) { if (root.nodeType === 3) return bir(root); if (root.nodeType !== 1 || root.closest(EKRAN)) return; var W = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.nodeType === 1 ? n.matches(EKRAN) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP : NodeFilter.FILTER_ACCEPT; } }), n, L = []; while ((n = W.nextNode())) L.push(n); L.forEach(bir); }
-  function kuzat() {
-    if (RM || !window.CSS || !(CSS.supports('mask-size', '1px') || CSS.supports('-webkit-mask-size', '1px'))) return; mato(); hamma(document.body);
-    new MutationObserver(function (M) { M.forEach(function (m) {
-      var e = m.target; if (e.nodeType === 1 && e.classList.contains('chg-t') && !e.querySelector(':scope>.chg-q') && TIK.indexOf(e) >= 0) { yon(e); return; }   // a standing word got a new text
-      [].forEach.call(m.addedNodes, function (n) { if (n.isConnected && (n.nodeType === 1 || n.nodeType === 3)) hamma(n); }); }); }).observe(document.body, { childList: true, subtree: true });
-  }
-  window.RonnaChang = { hamma: kuzat, qur: qur, yig: yig, yash: yash, yon: yon, och: och };
-  if (!document.getElementById('story')) document.addEventListener('DOMContentLoaded', function () { qur(); kuzat(); });   // service pages; the home calls both itself
+  /* small texts and buttons stay plain: as dust they were blurred and hard to read (owner, 2026-12-24); that code is in ~/ronna/_arxiv/mayda-chang-va-tanlov-2026-12-24 */
+  if (!RM) { addEventListener('scroll', function () { sur = performance.now(); }, { passive: true }); setInterval(function () { if (!document.hidden && performance.now() - sur > 400 && TIK.some(function (e) { return e.offsetWidth !== e._chW; })) qayta(); }, 900);
+    new MutationObserver(function (M) { M.forEach(function (m) { var e = m.target; if (e.nodeType === 1 && e.classList.contains('chg-t') && !e.querySelector(':scope>.chg-q') && TIK.indexOf(e) >= 0) yon(e); }); }).observe(document.documentElement, { childList: true, subtree: true }); }   // a standing word got a new text
+  window.RonnaChang = { qur: qur, yig: yig, yash: yash, yon: yon, och: och };
+  if (!document.getElementById('story')) document.addEventListener('DOMContentLoaded', function () { qur(); });   // service pages; the home calls both itself
 })();

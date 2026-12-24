@@ -76,3 +76,8 @@
 @media (max-width:900px){.vr-kino .kz[data-klip=yolkam] :is(.kz-a,.kz-hud){display:none}}
 /* one shape for every button and choice: oval */
 .vr-b{height:50px;padding:0 24px;border-radius:99px;font-weight:600}.vr-c button{padding:9px 15px;border-radius:99px}
+
+/* the furniture strip stands above the names of the services, beside the words; on a phone the screens are drawn larger and run under the names (2026-12-24) */
+@media (min-width:901px){.vr-kino .tx-kt{left:auto;right:var(--yo);bottom:calc(74px + 2vh);gap:8px;padding:10px 24px 10px 10px}.vr-kino .tx-kt i{width:5.2vw;height:4vw}.vr-kino .tx-kt p{white-space:nowrap;margin-left:12px;font-size:14px}.vr-kino .tx-kt p b{font-size:18px}}
+@media (max-width:900px){.vr-kino .yr-ek .ek{transform:scale(1.42);transform-origin:62% 0}.vr-kino .vr-pin>.vr-i>.vr-r[data-t=ek]{bottom:60px}.vr-kino .tx-kt{display:none}
+.vr-kino .vr-pin>.vr-i>.vr-r[data-t=tur]:has(.tu-uiux){bottom:34svh;height:auto}.vr-kino .vr-pin>.vr-i:has(>[data-t=tur] .tu-uiux){background:#0a0a0c}}
