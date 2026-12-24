@@ -29,7 +29,7 @@
   Y.sayt = function (o) {
     var ai = document.getElementById('ai'); if (A[o.ai]) { var s = document.createElement('section'); s.className = 'sy sy-' + o.ai; s.setAttribute('aria-label', 'AI imkoniyatlari'); ai.parentNode.insertBefore(s, ai); ai.remove(); s.id = 'ai'; A[o.ai](s); }
     ai = document.getElementById('ai'); if (!ai.querySelector('.sy-man')) ai.insertAdjacentHTML('beforeend', MAN);
-    var b = document.createElement('nav'), L = function (n) { return '../' + n + '/'; }; b.className = 'vr-bar'; b.setAttribute('aria-label', 'Saytlar'); b.innerHTML = '<a href="' + L(o.n === 1 ? o.soni : o.n - 1) + '" aria-label="Oldingi sayt">←</a><b>' + o.n + '-sayt</b><a href="' + L(o.n === o.soni ? 1 : o.n + 1) + '" aria-label="Keyingi sayt">→</a><a class="vr-hm" href="../">Hammasi</a>'; document.body.appendChild(b);
-    var f = function () { b.classList.toggle('yash', scrollY < innerHeight * .4); }; addEventListener('scroll', f, { passive: true }); f();   // on a phone the first screen keeps its buttons free
+    var b = document.createElement('nav'), L = function (n) { return '../' + n + '/'; }; b.className = 'vr-bar' + (o.n === 1 ? ' tan' : ''); b.setAttribute('aria-label', 'Saytlar'); b.innerHTML = '<a href="' + L(o.n === 1 ? o.soni : o.n - 1) + '" aria-label="Oldingi sayt">←</a><b>' + o.n + '-sayt</b><a href="' + L(o.n === o.soni ? 1 : o.n + 1) + '" aria-label="Keyingi sayt">→</a><a class="vr-hm" href="../">Hammasi</a>'; document.body.appendChild(b);
+    var f = function () { var st = o.n === 1 && document.getElementById('story'); b.classList.toggle('yash', st ? st.getBoundingClientRect().bottom > innerHeight * .5 : scrollY < innerHeight * .4); }; addEventListener('scroll', f, { passive: true }); f();   // on a phone the first screen keeps its buttons free
   };
 })();

@@ -174,7 +174,7 @@ for d in ('body','shared','catalog','scenes','deck','ring','path','portfolio','s
 cp(f'{A}/iplar-ronna-yangi/public/_blocks/catalog/catalog.js',f'{P}/_blocks/catalog/catalog.js')   # the bank-staff wording
 for f in ('bundle.css','bundle.js'): cp(f'{S}/_ds/{f}',f'{P}/_ds/{f}')
 shutil.copytree(f'{S}/_blocks/yangi/soha',f'{P}/_blocks/yangi/soha',dirs_exist_ok=True)
-shutil.copytree(f'{S}/saytlar',f'{R}/eski/saytlar',dirs_exist_ok=True,ignore=shutil.ignore_patterns('gen.py','.DS_Store'))
+shutil.copytree(f'{S}/saytlar',f'{R}/eski/saytlar',dirs_exist_ok=True,ignore=shutil.ignore_patterns('*.py','.DS_Store'))
 for i in os.listdir(f'{R}/eski/saytlar'):
     f=f'{R}/eski/saytlar/{i}/index.html'
     if os.path.isfile(f): h=re.sub(r'\.\./\.\./(_blocks|_ds)/',r'../../tur/\1/',open(f).read()); open(f,'w').write(h)
