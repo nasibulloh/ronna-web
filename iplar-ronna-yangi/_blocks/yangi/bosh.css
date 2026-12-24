@@ -23,3 +23,12 @@
 @media (max-width:900px){.yn-tel{height:84%;right:4%}.yn-tel .tu-uy{width:114.7%}}
 
 .yn-man{margin:18px 0 0;font-size:13px;color:var(--ink-muted)}
+
+/* order form: a heading, two fields, one button */
+.yf{--yon:max(20px,calc((100vw - 1280px)/2));padding:clamp(80px,14vh,150px) var(--yon);background:#0b0b0c;color:#fff;scroll-margin-top:0}.yf *{box-sizing:border-box}.yf h2{margin:0;max-width:14ch;font-size:clamp(38px,5.6vw,88px);line-height:1;letter-spacing:-.05em;font-weight:700;text-wrap:balance}.yf .rb-red{color:#ff2b3d}
+.yf form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:start;margin-top:clamp(32px,6vh,60px);max-width:940px}.yf label{display:grid;gap:8px;font-size:15px;font-weight:600}.yf input{width:100%;height:52px;padding:0 16px;border:1.5px solid rgba(255,255,255,.4);border-radius:12px;background:transparent;color:inherit;font:500 17px var(--font-sans)}.yf input:focus{outline:2px solid #fff;outline-offset:1px}.yf [aria-invalid=true]{border-color:#ff6b78}.yf em{font-style:normal;font-size:14px;font-weight:500;color:#ff97a0}.yf .rn-btn{height:52px!important;margin-top:28px;padding:0 22px!important;font-size:16px!important}.yf form>p{grid-column:1/-1;margin:0;font-size:16px}.yf form>p:empty{display:none}
+.yf .yf-a{display:flex;flex-wrap:wrap;gap:8px 28px;margin:clamp(28px,5vh,52px) 0 0;font-size:16px;color:rgba(255,255,255,.76)}.yf-a a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.34)}.yf-a a:hover{color:#fff;border-color:#fff}
+@media (max-width:760px){.yf form{grid-template-columns:1fr;gap:16px}.yf .rn-btn{margin-top:4px;width:100%}}
+/* one button shape for the whole page (owner, 2026-12-24: smaller, calmer) */
+html[data-xiz] .rn-btn:not(.rn-btn--link){--h:46px;border-radius:12px;padding:0 18px;font-size:16px}html[data-xiz] .rn-btn--sm:not(.rn-btn--link){--h:40px;padding:0 14px;font-size:14.5px;border-radius:10px}
+html[data-xiz] .yn figcaption a{min-height:44px;padding:0 16px;border-radius:12px}@media (max-width:900px){html[data-xiz] .yn-l button{border-radius:10px;padding:0 14px}}

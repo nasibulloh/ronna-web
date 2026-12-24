@@ -56,3 +56,13 @@
 @media (max-width:900px){:is(.vr-varaq,.vr-almash,.vr-chuqur,.vr-kino,.vr-ustun,.vr-rang,.vr-lenta) .vr-r[data-t=ek]{--ryr:0 5% 0 0}}
 
 @media (min-width:901px){.vr-kino h3.uzun{font-size:clamp(38px,4.5vw,84px)}}
+
+/* the names of all twelve services stay in sight at the bottom of the stage, so a quick scroll does not hide them */
+.vr-d.vr-nom{left:0;right:0;top:auto;bottom:0;translate:none;display:flex;justify-content:space-between;gap:4px;padding:10px var(--yo) 14px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(0deg,rgba(6,6,8,.92),rgba(6,6,8,.6) 70%,transparent)}.vr-nom::-webkit-scrollbar{display:none}
+.vr-d.vr-nom button{width:auto;height:40px;flex:none;padding:0 6px;color:rgba(255,255,255,.72);transition:color .2s}.vr-d.vr-nom button::after{position:absolute;left:6px;right:6px;top:0;width:auto;height:3px!important;background:rgba(255,255,255,.22)}.vr-d.vr-nom [aria-current=true]::after{background:#E10014}.vr-d.vr-nom [aria-current=true]{color:#fff}.vr-d.vr-nom span{position:static;opacity:1;visibility:visible;padding:0;background:none;color:inherit;font-size:clamp(12.5px,.92vw,15.5px)}.vr-d.vr-nom button:hover{color:#fff}
+.vr-kino .vr-pin>.vr-i>.vr-r{margin-top:calc(min(76svh,47vw)/-2 + 4px)}.vr-kino .vr-r[data-t=koz] .kz-a{bottom:calc(74px + 2vh)}
+@media (max-width:900px){.vr-d.vr-nom{justify-content:flex-start;gap:10px;padding:8px 20px 12px}.vr-d.vr-nom span{font-size:14.5px}}
+/* one button shape */
+.vr-b{min-height:46px;margin-top:22px;padding:0 18px;border-radius:12px;font-size:16px}.vr-c{gap:6px;margin-top:20px}.vr-c button{padding:8px 13px;border-radius:9px;font-size:15px}
+.vr-p[data-t=tuq]{overflow:hidden;background:#fff;box-shadow:0 40px 80px -36px rgba(0,0,0,.6)}.vr-kino .vr-p[data-t=tuq]{border-radius:20px}
+@media (max-width:900px){.vr-kino .vr-pin .vr-c button:nth-child(n+5){display:block}.vr-kino .vr-pin>.vr-i>.vr-r{bottom:70px;height:43svh}}
