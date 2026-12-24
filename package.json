@@ -1,2 +1,2 @@
-{ "name": "ronna-web", "private": true, "type": "module", "workspaces": ["royxat", "apps/*"],
+{ "name": "ronna-web", "private": true, "type": "module", "workspaces": ["apps/*"],
   "scripts": { "convert": "python3 convert.py", "build": "npm run build --workspaces", "site": "sh yigish.sh" } }

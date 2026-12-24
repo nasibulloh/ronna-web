@@ -1,9 +1,7 @@
-"""Turns the five reviewed static designs into five separate React apps (apps/<id>). Source: ../sites. Run again after a design changes."""
+"""Turns the chosen static design into a React app (apps/iplar-ronna-yangi) and copies its service pages. Source: ../sites. Run again after a design changes."""
 import re, os, shutil, json
 R=os.path.dirname(os.path.abspath(__file__)); S=os.path.join(R,'..','sites')
-# every design exists in two states: <id> = services as sheets of paper stacking (deck), <id>-2 = services flying in and changing (almashuv)
-B={'signal':('signal-v3/oqim','Signal'),'signal-iplar':('signal-v3/iplar','Signal Iplar'),'iplar-ronna':('signal-v3/iplar-soz','Iplar Ronna'),'signal-girdob':('signal-v3/girdob','Signal Girdob'),'signal-tolqin':('signal-v3/tolqin','Signal Tolqin'),'oqim':('signal-v3/kvazar','Oqim'),'galaktika':('galaxy-v3/live','Galaktika'),'galaktika-a':('galaxy-v3/variants/a','Galaktika A'),'galaktika-b':('galaxy-v3/variants/b','Galaktika B'),'galaktika-signal':('signal-v3/galaktika','Galaktika Signal'),'signal-sayyora':('signal-v3/sayyora','Signal Sayyora'),'tuynuk':('signal-v3/gargantua','Tuynuk'),'koinot':('galaxy-v3/variants/b-2','Koinot')}
-D={k+x:(v[0],v[1]+(' 2' if x else '')) for k,v in B.items() for x in ('','-2')}; D['iplar-ronna-yangi']=('signal-v3/iplar-yangi','Iplar Ronna Yangi'); D['namuna']=('signal-v3/yangi','Namuna'); D['batafsil']=('batafsil','Batafsil')
+D={'iplar-ronna-yangi':('signal-v3/iplar-yangi','Iplar Ronna Yangi'),'batafsil':('batafsil','Batafsil')}   # the one chosen site (owner, 2026-12-24); every earlier design: ~/ronna/_arxiv/barcha-dizaynlar-1224
 A=os.path.join(R,'apps')
 def cp(a,b):
     os.makedirs(os.path.dirname(b),exist_ok=True); shutil.copy2(a,b)
@@ -104,25 +102,11 @@ export default defineConfig({{
 }});
 """)
 
-# xizmatlar page: six services sections to choose from, a plain static page beside the apps (owner, 2026-12-23)
-P=f'{R}/eski/xizmatlar'; shared(P)
-for f in ('block.js','block.css'): cp(f'{S}/_blocks/xizmat/{f}',f'{P}/_blocks/xizmat/{f}')
-for f in os.listdir(f'{S}/_blocks/xizmat/3d'): cp(f'{S}/_blocks/xizmat/3d/{f}',f'{P}/_blocks/xizmat/3d/{f}')
-for f in ('block.js','block.css'): cp(f'{S}/_blocks/ekran/{f}',f'{P}/_blocks/ekran/{f}')
-for f in os.listdir(f'{S}/_blocks/ekran/rasm'): cp(f'{S}/_blocks/ekran/rasm/{f}',f'{P}/_blocks/ekran/rasm/{f}')
-open(f'{P}/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'./\1/',open(f'{S}/xizmatlar/index.html').read()))
-
-# tanlov: 12 services x 5 samples, and chiziq: brand lines and cards, both to choose from (owner, 2026-12-23)
-P=f'{R}/eski/tanlov'
-for f in os.listdir(f'{S}/_blocks/ekran'):
-    if re.fullmatch(r'(block\d*|malumot\d*)\.(js|css)',f): cp(f'{S}/_blocks/ekran/{f}',f'{P}/_blocks/ekran/{f}')
-for k in ('rasm','hayot'):
-    if os.path.isdir(f'{S}/_blocks/ekran/{k}'): shutil.copytree(f'{S}/_blocks/ekran/{k}',f'{P}/_blocks/ekran/{k}',dirs_exist_ok=True,ignore=shutil.ignore_patterns('shahar-*'))
-for f in ('t.css','t.js'): cp(f'{S}/tanlov/{f}',f'{P}/{f}')
+# chiziq: brand lines and cards to choose from (owner, 2026-12-23)
 C=f'{R}/eski/chiziq'
 for f in ('karta/karta.js','karta/karta.css','vizitka/qr.js','vizitka/chiziq.js','vizitka/vizitka.js','vizitka/vizitka.css'): cp(f'{S}/_blocks/{f}',f'{C}/_blocks/{f}')
 for f in ('c.css','c.js'): cp(f'{S}/chiziq/{f}',f'{C}/{f}')
-for n,Q in (('tanlov',P),('chiziq',C)):
+for n,Q in (('chiziq',C),):
     cp(f'{S}/_ds/tokens.css',f'{Q}/_ds/tokens.css')
     open(f'{Q}/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'./\1/',open(f'{S}/{n}/index.html').read()))
 
@@ -131,6 +115,18 @@ P=f'{R}/eski/vizitka'
 for f in ('karta/karta.js','vizitka/qr.js'): cp(f'{S}/_blocks/{f}',f'{P}/_blocks/{f}')
 for f in ['v.css','v.js']+['r/'+x for x in os.listdir(f'{S}/material/r')]: cp(f'{S}/material/{f}',f'{P}/{f}')
 open(f'{P}/index.html','w').write(open(f'{S}/material/index.html').read().replace('../_blocks/','./_blocks/'))
+
+# neon-r: nine neon R cards to choose from (owner, 2026-12-24)
+P=f'{R}/eski/neon-r'
+for f in ('karta/karta.js','karta/karta.css','vizitka/qr.js','vizitka/vizitka.css'): cp(f'{S}/_blocks/{f}',f'{P}/_blocks/{f}')
+for f in ('n.css','n.js','qol.js'): cp(f'{S}/neon-r/{f}',f'{P}/{f}')
+open(f'{P}/index.html','w').write(open(f'{S}/neon-r/index.html').read().replace('../_blocks/','./_blocks/'))
+
+# jonli-vizitka: the six chosen card styles, four variants each, painted live (owner, 2026-12-24)
+P=f'{R}/eski/jonli-vizitka'
+for f in ('karta/karta.js','karta/karta.css','vizitka/qr.js','vizitka/vizitka.css'): cp(f'{S}/_blocks/{f}',f'{P}/_blocks/{f}')
+for f in ('j.css','j.js','gl.js'): cp(f'{S}/jonli-vizitka/{f}',f'{P}/{f}')
+open(f'{P}/index.html','w').write(open(f'{S}/jonli-vizitka/index.html').read().replace('../_blocks/','./_blocks/'))
 
 # ichki page: inner pages of the services (AI, security), a plain static page at /ronna-web/ichki/ (owner, 2026-12-23)
 P=f'{R}/eski/ichki'
@@ -142,12 +138,6 @@ for d in ('ekran','koz','ichki'):
 cp(f'{S}/_ds/tokens.css',f'{P}/_ds/tokens.css')
 open(f'{P}/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'./\1/',open(f'{S}/ichki/index.html').read()))
 
-# ai-variant: six ways to show the AI service, to choose from, at /ronna-web/ai-variant/ (owner, 2026-12-23)
-shutil.copytree(f'{S}/ai-variant',f'{R}/eski/ai-variant',dirs_exist_ok=True)
-shutil.copytree(f'{S}/ai-variant-2',f'{R}/eski/ai-variant-2',dirs_exist_ok=True)  # variants 7-15, a problem and its solution
-os.system(f'python3 {S}/xizmat-toliq/gen.py')
-shutil.copytree(f'{S}/xizmat-toliq',f'{R}/eski/xizmat-toliq',dirs_exist_ok=True,ignore=shutil.ignore_patterns('gen.py','yangi.js'))  # full view of the 12 services (owner, 2026-12-23)
-shutil.copytree(f'{S}/sokin',f'{R}/eski/sokin',dirs_exist_ok=True)  # the calm version
 # tur: the service-type pages, plain static pages at /ronna-web/tur/<id>/ (owner, 2026-12-23)
 P=f'{R}/eski/tur'
 for d in ('ekran','koz','tur','yangi'):
@@ -166,29 +156,3 @@ for i in os.listdir(f'{S}/tur'):
 for i in os.listdir(f'{S}/yangi-xizmat'):
     if os.path.isfile(f'{S}/yangi-xizmat/{i}/index.html'):
         os.makedirs(f'{R}/eski/yangi-xizmat/{i}',exist_ok=True); open(f'{R}/eski/yangi-xizmat/{i}/index.html','w').write(re.sub(r'\.\./\.\./(_blocks|_ds)/',r'../../tur/\1/',open(f'{S}/yangi-xizmat/{i}/index.html').read()))
-# saytlar: fifteen whole sites mixed from the earlier designs; shared blocks sit once in tur/_blocks (owner, 2026-12-24)
-os.system(f'python3 {S}/saytlar/gen.py')
-for d in ('body','shared','catalog','scenes','deck','ring','path','portfolio','search','almashuv','koinot','yulduz','sayt','xona','pics'):
-    for f in os.listdir(f'{S}/_blocks/{d}'):
-        if re.fullmatch(r'[\w-]+\.(js|css)',f) and not f.startswith('_'): cp(f'{S}/_blocks/{d}/{f}',f'{P}/_blocks/{d}/{f}')
-cp(f'{A}/iplar-ronna-yangi/public/_blocks/catalog/catalog.js',f'{P}/_blocks/catalog/catalog.js')   # the bank-staff wording
-for f in ('bundle.css','bundle.js'): cp(f'{S}/_ds/{f}',f'{P}/_ds/{f}')
-shutil.copytree(f'{S}/_blocks/yangi/soha',f'{P}/_blocks/yangi/soha',dirs_exist_ok=True)
-shutil.copytree(f'{S}/saytlar',f'{R}/eski/saytlar',dirs_exist_ok=True,ignore=shutil.ignore_patterns('*.py','.DS_Store'))
-for i in os.listdir(f'{R}/eski/saytlar'):
-    f=f'{R}/eski/saytlar/{i}/index.html'
-    if os.path.isfile(f): h=re.sub(r'\.\./\.\./(_blocks|_ds)/',r'../../tur/\1/',open(f).read()); open(f,'w').write(h)
-# xizmat: all twelve services in the sheet look of the inner pages; parts come from tanlov/ and ichki/ (owner, 2026-12-23)
-for f in ('x.css','x.js'): cp(f'{S}/xizmat/{f}',f'{R}/eski/xizmat/{f}')
-h=re.sub(r'\.\./_blocks/(koz|ichki)/',r'../ichki/_blocks/\1/',open(f'{S}/xizmat/index.html').read())
-open(f'{R}/eski/xizmat/index.html','w').write(re.sub(r'"\.\./(_blocks|_ds)/',r'"../tanlov/\1/',h))
-# orta: the services section with live screens; its scripts and pictures come from tanlov/ (owner, 2026-12-23)
-for f in ('o.css','o.js','namunalar.js'): cp(f'{S}/orta/{f}',f'{R}/eski/orta/{f}')
-open(f'{R}/eski/orta/index.html','w').write(re.sub(r'\.\./(_blocks|_ds)/',r'../tanlov/\1/',open(f'{S}/orta/index.html').read()))
-
-# ux page: three UX variants of the home page to choose from, plain static pages at /ronna-web/ux/ (owner, 2026-12-23)
-P=f'{R}/eski/ux'
-for f in ('catalog/catalog.js','ekran/block.js','ekran/block2.js','ekran/block3.js','ekran/block.css','ekran/block2.css','ekran/block3.css','xona/block.js','xona/block.css'): cp(f'{S}/_blocks/{f}',f'{P}/_blocks/{f}')
-shutil.copytree(f'{S}/_blocks/ekran/rasm',f'{P}/_blocks/ekran/rasm',dirs_exist_ok=True)
-for f in ('ux.js','ux.css','kirish.webp','a.webp','b.webp','c.webp','hozir.webp','index.html'): cp(f'{S}/ux/{f}',f'{P}/{f}')
-for k in 'abc': os.makedirs(f'{P}/{k}',exist_ok=True); open(f'{P}/{k}/index.html','w').write(open(f'{S}/ux/{k}/index.html').read().replace('../../_blocks/','../_blocks/'))

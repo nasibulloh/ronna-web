@@ -1,9 +1,9 @@
-# Ronna: dizayn variantlari
+# Ronna sayti
 
-Har bir dizayn alohida React (Vite) ilova: `apps/oqim`, `apps/oqim-2`, `apps/signal`, `apps/galaktika`, `apps/galaktika-a`, `apps/galaktika-b`. `royxat` ularning ro'yxat sahifasi.
+Bitta sayt: `apps/iplar-ronna-yangi` (React, Vite). Xizmat sahifalari `eski/yangi-xizmat`, rasmlari va jonli ekranlari `eski/tur`.
 
     npm install
-    npm run dev -w ronna-oqim     # bitta ilovani ochish
-    npm run site                  # hammasini yig'ish
+    npm run dev -w ronna-iplar-ronna-yangi
+    sh yigish.sh
 
-Aloqa ma'lumotlari, raqamlar va ekranlar namuna. Ariza shakli hech qayerga yuborilmaydi.
+Aloqa ma'lumotlari, raqamlar va ekranlar namuna. Ariza shakli hali hech qayerga yuborilmaydi.
