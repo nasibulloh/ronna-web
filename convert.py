@@ -19,7 +19,7 @@ def shared(P):
     if 'iplar-ronna' in P:   # service types: only the frame, the texts and the loader; drawings come from ../tur/_blocks/ when needed
         for f in ('tur.js','tur.css','matn.js','uy.js'): cp(f'{S}/_blocks/tur/{f}',f'{P}/_blocks/tur/{f}')
     if 'iplar-ronna-yangi' in P:   # the new home: ten services, meaning, company, products, AI ideas (owner, 2026-12-24)
-        for f in ('tizim.js','royxat.js','bosh.js','bosh.css','variant.js','variant.css'): cp(f'{S}/_blocks/yangi/{f}',f'{P}/_blocks/yangi/{f}')
+        for f in ('royxat.js','bosh.js','bosh.css','variant.js','variant.css'): cp(f'{S}/_blocks/yangi/{f}',f'{P}/_blocks/yangi/{f}')
         shutil.copytree(f'{S}/_blocks/yangi/soha',f'{P}/_blocks/yangi/soha',dirs_exist_ok=True)
     if 'iplar-ronna' in P:   # the loan product is a tool for bank staff, customers have no part in it (owner, 2026-12-23)
         p=f'{P}/_blocks/catalog/catalog.js'; s=open(p).read()
@@ -157,5 +157,3 @@ for i in os.listdir(f'{S}/yangi-xizmat'):
     if os.path.isfile(f'{S}/yangi-xizmat/{i}/index.html'):
         os.makedirs(f'{R}/eski/yangi-xizmat/{i}',exist_ok=True); open(f'{R}/eski/yangi-xizmat/{i}/index.html','w').write(re.sub(r'\.\./\.\./(_blocks|_ds)/',r'../../tur/\1/',open(f'{S}/yangi-xizmat/{i}/index.html').read()))
 
-# dizayn: the page to choose a design system from (owner, 2026-12-24)
-shutil.copytree(f'{S}/dizayn',f'{R}/eski/dizayn',dirs_exist_ok=True)
