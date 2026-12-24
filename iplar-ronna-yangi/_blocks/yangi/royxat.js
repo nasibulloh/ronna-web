@@ -1,4 +1,4 @@
-/* Ronna block: yangi/royxat (owner's yes, 2026-12-24): twelve services: our main work (web, mobile, ERP and CRM, HRM) comes first under its own name. The only source for the new home and for /yangi-xizmat/<id>/.
+/* Ronna block: yangi/royxat (owner's yes, 2026-12-24): eleven services: our main work (web, mobile, ERP and CRM; HRM is one of its kinds) comes first under its own name. The only source for the new home and for /yangi-xizmat/<id>/.
    ich: [name, one plain sentence, view]; view = ['tur', drawing, product, step?] (../tur) or ['ek', scene] (../ekran). Load after tur/matn.js and tur/uy.js, before xona/block.js. */
 (function () {
   'use strict';
@@ -17,15 +17,11 @@
       ["ERP", "Savdo, xarid, ombor va moliya bitta bazada ishlaydi.", ['ek', 'tizim']],
       ["Ombor", "Qaysi quti qaysi javonda ekani va eng qisqa yo'l ko'rinadi.", ['ek', 'n-ombor']],
       ["O'quv markazi tizimi", "Murojaat, guruh, to'lov va jonli dars bitta joyda.", ['ek', 'h-oquv']],
-      ["Elektron hujjat", "Kelishish va imzolash qog'ozsiz o'tadi.", ['ek', 'n-edo']]] },
-    { id: 'hrm', y: 1, nom: 'HRM', gap: "Ishga olishdan oylikkacha xodimlar bilan bog'liq hamma ish bitta tizimda.", uy: ['erp', 0], ich: [
-      ['Ishga olish', "Hamma rezyume bitta ro'yxatga tushadi, mosi yuqorida turadi.", ['tur', 'erp', 0, 1]],
-      ['Suhbat', "Vaqt belgilanadi, savol va baholar bir joyda qoladi.", ['tur', 'erp', 0, 2]],
-      ['Hujjatlar', "Shartnoma va buyruq to'ldiriladi, elektron imzolanadi.", ['tur', 'erp', 0, 3]],
-      ["Davomat va ta'til", "Ariza yozish va tasdiqlash telefonda o'tadi.", ['tur', 'erp', 0, 4]],
-      ['Oylik', "Ish kuni, mukofot va soliq hisoblanadi.", ['tur', 'erp', 0, 5]]] },
+      ["Elektron hujjat", "Kelishish va imzolash qog'ozsiz o'tadi.", ['ek', 'n-edo']],
+      ["HRM", "Ishga olish, davomat va oylik bitta joyda.", ['tur', 'erp', 0]]] },
     { id: 'uiux', y: 1, nom: 'UI/UX dizayn', gap: "Sayt va ilova ekranlari tushunarli bo'ladi, odam adashmaydi.", uy: ['uiux', 0], ich: [
-      ["Ilova va sayt dizayni", "Ekranlar tushunarli bo'ladi, odam adashmaydi.", ['ek', 'dizayn']],
+      ["Mobil dizayn", "Eng kerakli amal barmoq yetadigan joyda turadi.", ['ek', 'mobil']],
+      ["Web dizayn", "Ekranlar tushunarli bo'ladi, odam adashmaydi.", ['ek', 'dizayn']],
       ["Kuzatuv", "Odam qayerda to'xtab, nimani qidirayotgani ko'rinadi.", ['ek', 'n-sinov']],
       ["Eskisini yangilash", "Ortiqcha maydonlar ketadi, vazifa bitta ekranda tugaydi.", ['tur', 'uiux', 0]],
       ["Dizayn tizimi", "Hamma sahifa bir xil uslubda, yangisi tezroq yig'iladi.", ['ek', 'n-uslub']],
