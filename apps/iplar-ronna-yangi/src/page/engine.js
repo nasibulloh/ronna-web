@@ -70,6 +70,7 @@ function markMask(){
     g.save(); g.setTransform(1,0,0,1,0,0); g.drawImage(o,0,0); g.restore();
     g.strokeStyle = '#fff'; g.lineWidth = 15; for (const d of ['M235.5 120V36M235.5 69A25.5 25.5 0 0 1 286.5 69V120','M319.5 120V36M319.5 69A25.5 25.5 0 0 1 370.5 69V120','M472.5 36V120']) g.stroke(new Path2D(d)); g.beginPath(); g.arc(438,78,34.5,0,7); g.stroke();
   }
+  if (SOZ) { const D = g.getImageData(0, 0, c.width, c.height).data; markMask.al = (x, y) => { const i = ((Math.round((y + P)*K)*c.width + Math.round((x + P)*K))*4 + 3); return (D[i] || 0)/255; }; }
   const tex = new THREE.CanvasTexture(c); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
   const toW = (x,y) => [(x-MW/2)*MARK_S, -(y-60)*MARK_S];
   const [x0,y1] = toW(-P,-P), [x1,y0] = toW(MW+P, 120+P);
@@ -189,7 +190,7 @@ uniform sampler2D uAtlas;
 uniform float uTime, uIntensity;
 uniform vec3 uWhite, uGrey, uRed;
 varying vec2 vUv; varying float vA, vSide, vT, vDepth, vChan, vSplit, vSeed, vLogo, vRed, vK3;
-varying vec2 vMask, vClip; varying vec3 vG; float h2(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); } uniform sampler2D uMask; uniform vec4 uZone; uniform float uZk;
+varying vec2 vMask, vClip; varying vec3 vG; float h2(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); } uniform sampler2D uMask; uniform float uKind, uQol; uniform vec4 uZone; uniform float uZk;
 const float FINE = ${SOZ ? '0.36' : '0.6'};   // the finished mark is drawn with much finer dust than the stream
 float grain(float z){ float g = 0.; for (int k = 0; k < 2; k++) { float cs = (k == 0 ? .05 : .11)*z; vec2 q = vG.xy/cs, id = floor(q), fr = fract(q) - .5; float a = h2(id + float(k)*17.), b = h2(id + 3.7 + float(k)*9.), n = h2(id*1.7 + 11.); vec2 o = vec2(a - .5, b - .5)*.62; float r = (k == 0 ? .15 : .1)*(.5 + n); float d = length(fr - o); g += step(k == 0 ? .30 : .72, n)*(1. - smoothstep(0., r*1.7, d))*(.35 + 1.3*n*n)*(.72 + .28*sin(uTime*(1. + 3.*a) + b*40.)); } return g; }
 void main(){
@@ -212,6 +213,7 @@ void main(){
   float nearF = smoothstep(0.5, 3.2, vDepth);
   float a = vA*fog*nearF*uIntensity*mix(1.0, 1.6, vRed);
   a *= mix(1.0, texture2D(uMask, clamp(vMask, 0.0, 1.0)).a, vK3);
+  a *= 1. - vK3*step(.5, uKind)*step(.262, vMask.x)*step(vMask.x, .442); a *= mix(1., uQol, smoothstep(.55, 1., vK3));
   vec2 zd = (vClip - uZone.xy)/uZone.zw; zd *= zd; a *= mix(1.0, .06 + .94*smoothstep(.7, 1.5, sqrt(sqrt(zd.x*zd.x + zd.y*zd.y))), uZk);
   gl_FragColor = vec4(c*a, 1.0);
 }`;
@@ -257,7 +259,7 @@ const ribbonMat = new THREE.ShaderMaterial({
   vertexShader: ribbonVS, fragmentShader: ribbonFS,
   uniforms: {
     uTime:{value:0}, uP:{value:0}, uMouse:{value:new THREE.Vector3(99,99,0)}, uMouseAmt:{value:0},
-    uLogo:{value:logoTex}, uMask:{value:MARK.tex}, uBox:{value:MARK.box}, uLogoRows:{value:N_RIBBONS}, uAtlas:{value:atlas},
+    uKind:{value:0}, uQol:{value:SOZ ? .12 : 1}, uLogo:{value:logoTex}, uMask:{value:MARK.tex}, uBox:{value:MARK.box}, uLogoRows:{value:N_RIBBONS}, uAtlas:{value:atlas},
     uIntensity:{value:0}, uZone:{value:new THREE.Vector4(0,0,1,1)}, uZk:{value:0}, uWhite:{value:new THREE.Color(0xF2F1EE)}, uGrey:{value:new THREE.Color(0x8a8986)}, uRed:{value:new THREE.Color(0xE10014)},
   },
   transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide,
@@ -304,9 +306,70 @@ sing.position.set(0,0,-76); sing.scale.setScalar(26); scene.add(sing);
 
 // the finished stem: a soft bar of light behind its threads, and a breath of red around it
 const barMat = new THREE.ShaderMaterial({ uniforms: { o: { value: 0 }, t: { value: 0 } }, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }', fragmentShader: 'varying vec2 v; uniform float o, t; void main(){ vec2 p = (v - .5)*vec2(9.6, 8.); vec2 d = max(abs(p) - vec2(.25, 2.52), 0.); float r = length(d), c = 1. - smoothstep(0., .02, r), g = exp(-r*1.5)*.085 + exp(-r*6.)*.12; float up = smoothstep(-2.6, 2.6, p.y - (o*2. - 1.)*5.2); vec3 k = vec3(.72, .0, .012)*c*(.75 + .25*exp(-p.x*p.x*60.)) + vec3(.5, 0., .01)*g*(1. - c)*(.9 + .1*sin(t)); float e = (1. - smoothstep(3.4, 4.6, abs(p.x)))*(1. - smoothstep(3., 4., abs(p.y))); gl_FragColor = vec4(k*(1. - up)*o*e, 1.); }' });
-const bar = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 8), barMat); bar.position.set((6 - MW / 2) * MARK_S, 0, -.3); bar.scale.setScalar(MARK_S / .042); bar.renderOrder = -1; scene.add(bar);
+const bar = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 8), barMat); bar.position.set((6 - MW / 2) * MARK_S, 0, -.3); if (SOZ) bar.position.z = 0; bar.scale.setScalar(MARK_S / .042); bar.renderOrder = -1; scene.add(bar);
 const composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera)); const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .7, .22, .32); composer.addPass(bloom); composer.addPass(new OutputPass());
 composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }', fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 v; float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)))*43758.5453); } void main(){ vec3 c = texture2D(tDiffuse, v).rgb; gl_FragColor = vec4(1. - (1. - c)*(1. - vec3(.02, .02, .024)) + (h(gl_FragCoord.xy) - .5)/255., 1.); }' }));
+
+/* the finished word is made of single grains of star dust, as fine as the stream of the first scene (owner, 2026-12-24); the threads bring it and fade.
+   Its "o" is a body from space: 0 moon rim (own grains), 1 eclipse, 2 black hole, 3 ringed planet, 4 sun, 5 galaxy, 6 sunrise behind a planet */
+const BELGI = window.RonnaBelgi = window.RonnaBelgi || { o: 0, sh: 0 }; let dona = null, jism = null;
+if (SOZ) {
+  const N = MOBILE ? 30000 : 64000, P = new Float32Array(N*3), Sd = new Float32Array(N*4), F = new Float32Array(N*2), gs = () => (rnd() + rnd() + rnd() - 1.5)*.82; let n = 0;
+  while (n < N) { const x = rnd()*MW, y = rnd()*120, al = markMask.al(x, y); if (rnd() > al) continue; const far1 = rnd() < .07 ? 5.5 : .55, red = x < 13 ? 1 : 0, X = x + gs()*far1*(red ? .6 : 1), Y = y + gs()*far1;
+    P.set([(X - MW/2)*MARK_S, -(Y - 60)*MARK_S, (rnd() - .5)*.12], n*3); Sd.set([rnd(), rnd(), rnd(), rnd()], n*4); F.set([red, x > 122 && x < 214 ? 1 : 0], n*2); n++; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('s', new THREE.BufferAttribute(Sd, 4)); g.setAttribute('f', new THREE.BufferAttribute(F, 2));
+  dona = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { uP: { value: 0 }, uTime: { value: 0 }, uPx: { value: 1 }, uI: { value: 1 }, uKind: { value: 0 } },
+    vertexShader: `uniform float uP, uTime, uPx, uKind; attribute vec4 s; attribute vec2 f; varying vec3 vC; varying float vA;
+    void main(){ float q = smoothstep(.675 + s.x*.05, .785 + s.x*.05, uP), c = floor(s.y*4.), h = fract(s.y*4.), e = 1. - q;
+      vec3 a = vec3(mix(-15., 15., s.z), (1.5 - c)*1.45 + .33 + sin(s.z*6. + c*1.3 + uTime*.45)*.2 + (h - .5)*.8, -2.), p = mix(a, position, q);
+      p += vec3(sin(s.w*40. + q*5.), cos(s.w*31. + q*4.), sin(s.x*25.))*sin(q*3.1416)*vec3(.5, .75, 1.2);
+      p.xy += q*.007*vec2(sin(uTime*(.6 + s.x) + s.y*40.), cos(uTime*(.5 + s.w) + s.z*40.));
+      vec4 mv = viewMatrix*vec4(p, 1.); gl_Position = projectionMatrix*mv; float big = pow(s.w, 9.);
+      gl_PointSize = (1.05 + .75*s.z + 2.3*big)*uPx;
+      float tw = .62 + .38*sin(uTime*(1.2 + 3.*s.x) + s.y*60.), oq = .72 + .28*sin(position.x*1.15 - uTime*1.1 + sin(position.y*2.4 + uTime*.6)*1.2);   // light runs through the grains, like the stream
+      vC = f.x > .5 ? mix(vec3(1., .02, .045), vec3(1., .34, .26), step(.86, s.z)) : s.x > .84 ? vec3(1., .2, .16) : s.x > .45 ? vec3(1., .93, .89) : vec3(.72, .62, .6);
+      vA = (.16 + .84*s.w*s.w*s.w + 2.6*big)*tw*oq*smoothstep(0., .35, q)*(1. - f.y*step(.5, uKind))*(f.x > .5 ? 1.5 : 1.); }`,
+    fragmentShader: `uniform float uI; varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - .5); gl_FragColor = vec4(vC*vA*uI*smoothstep(.5, .12, d), 1.); }` })); dona.frustumCulled = false; dona.renderOrder = 2; scene.add(dona);
+  jism = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 }, o: { value: 0 }, kind: { value: 0 }, px: { value: .02 } }, vertexShader: 'varying vec2 v; void main(){ v = (uv - .5)*7.; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }',
+    fragmentShader: `varying vec2 v; uniform float t, o, kind, px;
+    float h(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); }
+    float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+    float fb(vec2 p){ float a = 0., k = .5; for (int i = 0; i < 4; i++) { a += k*ns(p); p = p*2.07 + 7.3; k *= .5; } return a; }
+    float chang(vec2 p){ float g = 0.; for (int k = 0; k < 2; k++) { float cs = max(px*2., .034)*(k == 0 ? 1. : 1.9); vec2 q = p/cs, id = floor(q); float a = h(id + float(k)*17.), b = h(id + 3.7), n = h(id*1.7 + 11. + float(k)); vec2 c = fract(q) - .5 - vec2(a - .5, b - .5)*.5; g += step(k == 0 ? .2 : .72, n)*(1. - smoothstep(.1, .5, length(c)))*(.3 + 1.6*n*n)*(.65 + .35*sin(t*(1. + 3.*a) + b*40.)); } return g; }
+    mat2 R(float a){ float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
+    float g2(float x, float w){ x /= w; return exp(-x*x); }
+    float yulduz(vec2 d, float L){ float r = length(d); return exp(-r*9.)*1.6 + (exp(-abs(d.y)*46.)*exp(-abs(d.x)*L) + exp(-abs(d.x)*46.)*exp(-abs(d.y)*L*1.5))*.9; }
+    const vec3 OQ = vec3(1., .95, .9), QZ = vec3(1., .07, .06), OL = vec3(1., .42, .2);
+    void main(){
+      vec2 p = v; float r = length(p), a = atan(p.y, p.x), D = .34 + 1.05*chang(p); vec3 c = vec3(0.);
+      if (kind < 1.5) {   // eclipse: a black disc, the corona all round, one diamond of light
+        vec2 yn = p/max(r, .001); float nur = fb(yn*2.6 + vec2(9., t*.1)) + .45*pow(ns(yn*7. + t*.12), 3.), x = r - .82; float K = smoothstep(0., .02, x);
+        c = OQ*g2(x - .03, .035)*2.4 + K*(mix(OQ, QZ, smoothstep(0., .5, x))*exp(-x*(6.6 - 3.6*nur))*(.25 + 1.5*nur)) + QZ*K*exp(-x*2.6)*.16; c *= D;
+        vec2 d = p - vec2(cos(.9), sin(.9))*.84; c += mix(OQ, OL, .25)*yulduz(R(-.5)*d, 3.2)*(1.5 + .3*sin(t*1.7));
+      } else if (kind < 2.5) {   // black hole: the shadow, the light bent round it, the disc in front
+        vec2 q = R(.2)*p; float dop = 1. + .55*clamp(-q.x, -1., 1.), e = length(vec2(q.x, q.y/.17)), str = .55 + .7*fb(vec2(e*9., atan(q.y/.17, q.x)*2. - t*1.6/max(e, .5)));
+        float ring = g2(r - .7, .02)*2.2, halo = smoothstep(.69, .74, r)*exp(-(r - .72)*7.)*1.9*(.6 + .5*fb(vec2(a*3. - t*.8, r*14.)));
+        float disk = smoothstep(.72, .86, e)*(1. - smoothstep(1.12, 1.44, e))*str*1.9; disk *= q.y < 0. ? 1. : smoothstep(.66, .72, r);
+        c = OQ*ring*dop + mix(OQ, QZ, smoothstep(.72, 1.02, r))*halo*dop + mix(OQ, mix(OL, QZ, .5), smoothstep(.8, 1.3, e))*disk*dop; c *= D; c += QZ*exp(-abs(r - .8)*4.)*.07;
+      } else if (kind < 3.5) {   // a planet with rings
+        vec2 q = R(.42)*p; float R0 = .66, e = length(vec2(q.x, q.y/.27)); vec3 s = vec3(p, sqrt(max(0., R0*R0 - r*r)))/R0; float L = max(0., dot(s, normalize(vec3(-.55, .6, .55)))), in1 = 1. - smoothstep(R0 - .015, R0 + .01, r);
+        float yo = .72 + .28*sin(q.y*17. + fb(q*4.)*2.4); c = in1*(mix(OL, OQ, smoothstep(.1, .8, L))*(.03 + 1.25*L*L)*yo + QZ*pow(1. - s.z, 3.)*.5);
+        float hq = smoothstep(.86, .9, e)*(1. - smoothstep(1.36, 1.42, e))*(1. - .85*g2(e - 1.14, .025))*(.55 + .6*ns(vec2(e*34., 1.))), old = q.y < 0. ? 1. : 1. - in1; c = mix(c, vec3(0.), hq*in1*step(q.y, 0.)*.85); c += mix(QZ, OQ, smoothstep(1.3, .95, e)*.75)*hq*old*1.25*(1.05 - .35*q.x); c *= D*1.15; c += OL*exp(-max(0., r - R0)*4.5)*.05;
+      } else if (kind < 4.5) {   // the sun
+        float R0 = .74, x = r - R0, z = sqrt(max(0., R0*R0 - r*r))/R0; vec2 s = p/(z*.7 + .55); float k = fb(s*4.5 + vec2(t*.08, -t*.05) + fb(s*3. - t*.06)*1.6), in1 = 1. - smoothstep(-.01, .015, x);
+        c = in1*mix(QZ*.75, mix(OL, OQ, smoothstep(.5, .72, k)), smoothstep(.28, .62, k))*(.55 + 1.3*pow(1. - z, 1.6) + .55*k); float al = fb(p/max(r, .001)*3.4 + vec2(x*3. - t*.2, t*.1));
+        c += smoothstep(-.02, .02, x)*(mix(OL, QZ, smoothstep(0., .35, x))*exp(-x*(9.5 - 9.*al))*(.5 + 1.2*al)); vec2 m = p - vec2(cos(.8), sin(.8))*R0; c += OL*g2(length(m*vec2(1., 1.)) - .2, .022)*smoothstep(0., .05, x)*1.3; c *= D*1.1; c += QZ*exp(-max(0., x)*3.4)*.12;
+      } else if (kind < 5.5) {   // a spiral galaxy
+        vec2 q = R(-.5)*p; q.y /= .72; float e = length(q), b = atan(q.y, q.x), ar = pow(max(0., .5 + .5*cos(2.*b - 6.2*log(e + .12) - t*.35)), 2.2), n = fb(q*5. + 3.);
+        c = mix(OQ, mix(OL, QZ, .6), smoothstep(.25, 1.05, e))*ar*(.35 + 1.5*n)*exp(-e*1.05)*(1. - smoothstep(1., 1.42, e))*2.3*smoothstep(.1, .32, e); c += QZ*exp(-e*2.)*.16*(1. - smoothstep(1., 1.5, e)); c *= .15 + 1.5*chang(p); c += mix(OQ, OL, smoothstep(.0, .3, e))*exp(-e*8.5)*2.2;
+      } else {   // sunrise behind a planet
+        vec2 S = vec2(cos(2.3), sin(2.3)); float R0 = .84, x = r - R0, w = dot(p/max(r, .001), S), nz = pow(max(0., .5 + .5*w), 5.), out1 = smoothstep(-.012, .012, x);
+        c = mix(QZ, OQ, nz)*g2(x, .016 + .03*nz)*(.5 + 3.*nz) + out1*mix(QZ, OL, nz)*exp(-x*(11. - 7.5*nz))*(.22 + 1.5*nz); c += (1. - out1)*mix(QZ, OL, nz)*exp(x*(13. - 6.*nz))*(.1 + 1.1*nz)*(.5 + fb(p*7.)); c *= D;
+        vec2 d = p - S*(R0 + .015); float b = atan(d.y, d.x); c += mix(OQ, OL, .2)*yulduz(R(-.75)*d, 2.1)*(1.7 + .25*sin(t*1.3)) + OL*exp(-length(d)*2.8)*(.25 + .5*pow(ns(vec2(b*7., t*.15)), 2.))*out1;
+      }
+      gl_FragColor = vec4(c*o*(1. - smoothstep(2.6, 3.4, r)), 1.); }` }));
+  jism.position.set((168 - MW/2)*MARK_S, -(78 - 60)*MARK_S, 0); jism.scale.setScalar(7*42*MARK_S); jism.renderOrder = 3; jism.visible = false; scene.add(jism);
+}
 
 /* scroll (0..1) -> the original story time; the end holds on the finished R instead of blowing it apart */
 const MAP = [[0, 0], [.17, .1], [.32, .3], [.45, .385], [.55, .55], [.62, .65], [.8, .845], [1, .865]];
@@ -346,10 +409,12 @@ function frame(now) {
   const tg = pin !== null ? +pin : cl((scrollY - top) / len); at = RM || pin !== null ? tg : at + (tg - at) * (1 - Math.exp(-dt * 6)); if (Math.abs(tg - at) < 1e-5) at = tg;
   const f = at, p = story2(f), U = ribbonMat.uniforms, R = sm(.72, .84, p); inten += (.34 - inten) * (1 - Math.exp(-dt * 2.4));
   U.uTime.value = time; U.uP.value = p; let yarq = Math.exp(-Math.pow((f - .85) / .046, 2)); if (NUR && f > .85) yarq = Math.max(yarq, .66 + (RM ? 0 : .07 * Math.sin(now / 1150))); U.uIntensity.value = inten * (1 + (SOZ ? (far > 1 ? 4.6 : 2.7) : 1.0) * R + 2.2 * yarq); if (!RM) dustT += dt * (1 + band(p, .12, .24, .36, .46) * 16); dustMat.uniforms.uTime.value = dustT; singMat.uniforms.uTime.value = time; singMat.uniforms.uO.value = band(p, .14, .26, .4, .5) * 1.4; barMat.uniforms.o.value = sm(.825, .862, p) * (.55 + .8 * yarq); barMat.uniforms.t.value = time;
-  bloom.strength = .56 + .5 * yarq + band(p, .2, .28, .38, .46) * .2 - R * .22;
+  if (dona) { const J = jism.material.uniforms, d = dona.material.uniforms, on = sm(.745, .85, p); U.uKind.value = d.uKind.value = J.kind.value = BELGI.o; d.uP.value = p; d.uTime.value = J.t.value = time; d.uPx.value = DPR * q01 * cl(W_ / 1500 * .5 + .55) * (W_ > 1700 ? W_ / 1700 : 1); d.uI.value = (MOBILE ? .5 : .56) * (1 + .3 * yarq); dona.visible = p > .66; jism.visible = BELGI.o > 0 && on > .002; J.o.value = on * (.8 + .3 * yarq); }
+  bloom.strength = .56 + .5 * yarq + band(p, .2, .28, .38, .46) * .2 - R * (SOZ ? .34 : .22);
   const c = camAt(p), k = (1 + (far - 1) * (p > .12 && p < .46 ? 0 : 1)) * (SOZ && far > 1 ? 1 + .42 * sm(.62, .78, p) : 1); mS.lerp(mN, 1 - Math.exp(-dt * 4)); const par = RM ? 0 : 1 - band(p, .15, .25, .42, .5);
   camera.position.set(c[4] + (c[1] - c[4]) * k + mS.x * .45 * par, c[5] + (c[2] - c[5]) * k + mS.y * .3 * par, c[6] + (c[3] - c[6]) * k); const r = c[7] + Math.sin(time * .15) * .02; camera.up.set(Math.sin(r), Math.cos(r), 0); camera.lookAt(v.set(c[4], c[5], c[6])); camera.updateProjectionMatrix();
   const [px, py] = panAt(f); camera.projectionMatrix.elements[8] -= 2 * px; camera.projectionMatrix.elements[9] -= 2 * py; camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert(); camera.updateMatrixWorld(); sing.lookAt(camera.position);
+  if (jism && p > .7) { v.copy(jism.position).project(camera); BELGI.x = (v.x * .5 + .5) * W_; BELGI.y = (-v.y * .5 + .5) * H_; jism.material.uniforms.px.value = 7 * 42 * MARK_S / Math.max(1, Math.abs(v.set(jism.position.x + 3.5 * 42 * MARK_S, jism.position.y, 0).project(camera).x * .5 * W_ + .5 * W_ - BELGI.x) * 2 * DPR * q01) / (42 * MARK_S); }
   ray.setFromCamera(mS, camera); if (ray.ray.intersectPlane(plane, hit)) U.uMouse.value.copy(hit); U.uMouseAmt.value += ((mA && !MOBILE ? 1 : 0) - U.uMouseAmt.value) * (1 - Math.exp(-dt * 3));
   LB.forEach((e, i) => { const o = band(p, .52 + i * .012, .56 + i * .012, .635, .665); e.style.opacity = o.toFixed(3); if (o > .003) { const x = MOBILE ? -4.5 : -3.4 + i * 1.5; v.set(x, (1.5 - i) * 1.45 + .33 + Math.sin(x * .2 + i * 1.3 + time * .45) * .2 + .48, -2).project(camera); e.style.transform = `translate(${Math.max(MOBILE ? 40 : 60, (v.x * .5 + .5) * W_).toFixed(1)}px,${((-v.y * .5 + .5) * H_ + (1 - o) * 14).toFixed(1)}px) translateY(-60%)`; } });
   composer.render(dt); words(f, now); if (window.RonnaYulduz) RonnaYulduz.frame(f, now, dt, W_ / 2, H_ / 2, 0); if (n++ === 1) bootDone();
