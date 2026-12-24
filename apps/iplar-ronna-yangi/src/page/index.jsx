@@ -2,7 +2,7 @@ import './style.css';
 import markup from './markup.html?raw';
 import s0 from './step0.js?raw';
 import s1 from './step1.js?raw';
-import s4 from './step4.js?raw';
+import s5 from './step5.js?raw';
 import Scene from '../Scene.jsx';
 import { start } from '../start.jsx';
 
@@ -11,7 +11,8 @@ const steps = [
   { code: s1 },
   { src: './_blocks/yulduz/block.js' },
   { src: './_blocks/yangi/qadam.js' },
-  { code: s4 },
+  { src: './_blocks/yangi/uslub.js' },
+  { code: s5 },
   { src: './_blocks/catalog/catalog.js' },
   { src: './_blocks/ekran/block.js' },
   { src: './_blocks/tur/ui.js' },
@@ -24,6 +25,7 @@ const steps = [
   { src: './_blocks/yangi/variant.js' },
   { src: './_blocks/xona/block.js' },
   { src: './_blocks/yangi/bosh.js' },
+  { src: './_blocks/yangi/oyoq.js' },
   { src: './_ds/bundle.js' },
   { src: './_blocks/body/body.js' },
   { load: () => import('./engine.js') }

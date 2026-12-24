@@ -1,0 +1,80 @@
+/* Ronna block: uslub. Six looks for the lower sections, dark only, on html[data-uslub]; see uslub.js */
+#us-cv{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none}.us-b,.us-tez,.us-r,.us-k{display:none}
+.usl{position:fixed;z-index:90;right:12px;top:50%;transform:translateY(-50%);display:grid;gap:3px;padding:6px;border-radius:99px;background:rgba(18,18,21,.94);box-shadow:0 0 0 1px rgba(242,241,238,.16);color:#F2F1EE;font:600 15px/1 var(--sans)}.usl span{position:absolute;right:calc(100% + 10px);top:50%;translate:0 -50%;padding:12px 16px;border-radius:99px;background:rgba(18,18,21,.94);white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}.usl.kor span,.usl:hover span{opacity:1}.usl button{width:40px;height:40px;border:0;border-radius:99px;background:none;color:inherit;font:inherit;cursor:pointer}.usl button:hover{background:rgba(242,241,238,.12)}.usl [aria-pressed=true]{background:#E10014!important}
+@media (max-width:900px){.usl{right:5px;padding:4px;gap:0}.usl button{width:34px;height:36px;font-size:14px}}
+.us-nq{display:block;overflow:visible}.us-nq circle{fill:#F2F1EE}.us-nq .o{fill:rgba(242,241,238,.1)}.us-nq .k{fill:#FF2338;animation:us-kur 1.1s steps(1) infinite}@keyframes us-kur{0%,58%{opacity:1}59%,100%{opacity:.12}}
+.us-ik{width:60px;height:60px;fill:none;stroke:#F2F1EE;stroke-width:1.300;stroke-linecap:round;stroke-linejoin:round}.us-ik .q{stroke:#FF2338}
+html[data-theme=dark][data-uslub]{background:#050506;
+  & body,& main,& #body,& .rb-body{background:transparent}
+  & #us-cv{display:block}
+  & :is(.yn,.a-f,.vr-sec,.vr-h,.oy){background:transparent}
+  & .a-f>canvas{display:none}
+  & .us-b{display:flex;align-items:center;gap:18px;margin-bottom:20px}& .us-b~.vr-n{display:none}& .us-b .us-nq{height:34px;width:auto}
+  /* the order form belongs to the night too */
+  & .a-f form{--sirt:rgba(13,13,16,.86);--mt:#F2F1EE;--tol:rgba(242,241,238,.07);--tol2:rgba(242,241,238,.13);--chz:rgba(242,241,238,.16);background:var(--sirt);box-shadow:0 0 0 1px rgba(242,241,238,.13)}
+  & .vr-d.vr-nom{background:rgba(6,6,8,.9)}
+}
+@media (max-width:900px){html[data-theme=dark][data-uslub]{& .us-b{gap:12px;margin-bottom:8px}& .us-ik{width:38px;height:38px}& .us-b .us-nq{height:22px}}}
+
+/* 1 dot screen: numbers, marks and "Tez orada" from lamps, pictures behind a fine dot grid */
+html[data-theme=dark][data-uslub="1"]{
+  & .us-r{display:block;width:58px;flex:none}& .us-r .us-nq{height:15px;width:auto}& .us-r circle:not(.o){fill:rgba(242,241,238,.5)}& .yn-l [aria-pressed=true] .us-r circle:not(.o){fill:#FF2338}& .yn-l button::before{display:none}& .yn-l [aria-pressed=true]{padding-left:0}
+  & .yn-r::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle,transparent 1.500px,rgba(5,5,6,.92) 2.100px) 0 0/5px 5px;-webkit-mask-image:linear-gradient(90deg,#000,transparent 38%);mask-image:linear-gradient(90deg,#000,transparent 38%)}
+  & .yn-mah p{visibility:hidden}& .us-tez{display:grid;gap:14px;position:absolute;left:clamp(20px,2.600vw,40px);right:clamp(20px,2.600vw,40px);bottom:clamp(24px,3vw,44px);z-index:3}& .us-tez .us-nq{width:100%;height:auto}& .us-tez .us-nq:first-child{width:59%}& .us-tez circle:not(.o,.k){animation:us-yon 4s calc(var(--d)*70ms) infinite}& .yn-mah img{filter:brightness(.28) saturate(1.200)}
+  & .vr-i::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(242,241,238,.17) 1px,transparent 1.500px) 0 0/24px 24px}
+  & .a-t .us-k{display:none}& .oy,& .oy-q{border-color:transparent;background:radial-gradient(circle,rgba(242,241,238,.4) 1px,transparent 1.400px) 0 0/8px 8px repeat-x}& .oy-q{background-position:0 0,0 100%;background-image:radial-gradient(circle,rgba(242,241,238,.4) 1px,transparent 1.400px),radial-gradient(circle,rgba(242,241,238,.4) 1px,transparent 1.400px);background-size:8px 8px;background-repeat:repeat-x}
+}
+@keyframes us-yon{0%{fill:#F2F1EE}8%{fill:#FF2338}30%,100%{fill:#F2F1EE}}
+
+/* 2 open space: stars run under everything, orbits carry the choices, the footer is a planet at sunrise */
+html[data-theme=dark][data-uslub="2"]{
+  & .vr-i{background:radial-gradient(46vw 46vw at 78% 46%,rgba(74,22,26,.25),transparent 70%),#050506}& .us-b .us-nq{display:none}& .us-ik{width:76px;height:76px}
+  & .yn-ai{overflow:hidden}& .yn-l{position:relative}& .yn-l::before{content:"";position:absolute;z-index:-1;right:calc(100% + 44px);top:50%;width:min(76vw,1180px);aspect-ratio:1;translate:0 -50%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(242,241,238,.2),inset -30px 0 90px -40px rgba(255,120,90,.28)}
+  & .yn-l button::before{background:#FFF3EA;box-shadow:0 0 16px 5px rgba(255,120,80,.7);left:-4px}
+  & .yn-r,& .yn-q{box-shadow:0 0 0 1px rgba(242,241,238,.14),0 0 110px -30px rgba(255,110,80,.28)}
+  & .a-f form{background:rgba(13,13,16,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  & .oy{overflow:hidden;border:0;padding-top:clamp(190px,30vh,320px);isolation:isolate}& .oy::before{content:"";position:absolute;z-index:-1;left:50%;top:clamp(110px,17vh,180px);width:max(240vw,1700px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:linear-gradient(#0a0a0c,#050506 420px);box-shadow:inset 0 2px 1px -1px rgba(255,236,224,.95),inset 0 26px 60px -34px rgba(255,120,80,.75),0 -8px 60px -6px rgba(225,0,20,.5)}
+  & .oy::after{content:"";position:absolute;z-index:-1;left:50%;top:clamp(110px,17vh,180px);width:min(74vw,900px);height:220px;translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,246,238,.95),rgba(255,150,110,.5) 12%,rgba(225,0,20,.2) 42%,transparent);-webkit-mask-image:linear-gradient(#000 50%,transparent 51%);mask-image:linear-gradient(#000 50%,transparent 51%);animation:us-tong 9s ease-in-out infinite}
+}
+@keyframes us-tong{0%,100%{opacity:.45;scale:.82 .7}50%{opacity:1;scale:1}}
+
+/* 3 neon tube: thin lit lines hold the picture, the choice and the form */
+html[data-theme=dark][data-uslub="3"]{--nn:0 0 0 1px #FF3B4C,0 0 14px rgba(255,20,40,.4);--no:0 0 0 1px rgba(251,237,230,.6);
+  & .us-b .us-nq{display:none}& .us-ik{width:76px;height:76px;filter:drop-shadow(0 0 7px rgba(255,235,225,.65))}& .us-ik .q{filter:drop-shadow(0 0 6px #ff1c34)}
+  & .vr-i{background:#070708}
+  & .yn-r{box-shadow:var(--nn)}& .yn-l button{transition:color .25s,text-shadow .3s}& .yn-l button::before{width:30px;height:3px;margin-top:-1.500px;border-radius:3px;background:#FF3B4C;box-shadow:0 0 14px 2px rgba(255,20,40,.9)}& .yn-l [aria-pressed=true]{padding-left:48px;text-shadow:0 0 22px rgba(255,200,180,.6)}
+  & .yn-kom{box-shadow:var(--no)}& .yn-mah{box-shadow:var(--nn)}
+  & .vr-c [aria-pressed=true]{background:transparent;color:#fff;box-shadow:var(--nn)}
+  & .a-f form{background:rgba(8,8,10,.92);box-shadow:var(--nn)}
+  & .oy{border:0}& .oy-q{border-color:#FF3B4C;box-shadow:none}& .oy svg.oi{filter:drop-shadow(0 0 5px rgba(255,120,100,.7))}
+}
+
+/* 4 cursor: the red block of the motto goes on: it stands at the chosen thing and blinks */
+html[data-theme=dark][data-uslub="4"]{--ks:radial-gradient(circle,#FF2338 32%,transparent 42%) 0 0/5px 5px;
+  & .us-ik{display:none}& .us-b .us-nq{height:46px}& .us-b::after{content:"";width:25px;height:45px;background:var(--ks);animation:us-kur 1.1s steps(1) infinite;filter:drop-shadow(0 0 8px rgba(255,20,40,.8))}
+  & .yn-l button{border-top:1px solid rgba(242,241,238,.13)}& .yn-l button::before{display:none}& .yn-l [aria-pressed=true]{padding-left:0}& .yn-l [aria-pressed=true]::after{content:"";width:15px;height:30px;margin-left:12px;background:var(--ks);animation:us-kur 1.1s steps(1) infinite}
+  & .yn-r,& .yn-q,& .a-f form{border-radius:6px}& .yn-r::after{content:"";position:absolute;z-index:3;right:0;bottom:0;width:40px;height:70px;background:radial-gradient(circle,#FF2338 32%,rgba(5,5,6,.9) 42%) 0 0/8px 8px;animation:us-kur 1.1s steps(1) infinite}
+  & .yn-mah p{visibility:hidden}& .us-tez{display:grid;gap:14px;position:absolute;left:clamp(20px,2.600vw,40px);right:clamp(20px,2.600vw,40px);bottom:clamp(24px,3vw,44px);z-index:3}& .us-tez .us-nq{width:100%;height:auto}& .us-tez .us-nq:first-child{width:59%}& .us-tez .o{fill:transparent}& .yn-mah img{filter:brightness(.16) grayscale(1)}
+  & .us-k{display:inline-block;width:10px;height:15px;background:var(--ks);animation:us-kur 1.1s steps(1) infinite}& .oy .us-k{margin-right:10px}& .oy .us-k+h3{display:inline-block}& .a-t .us-k{display:none}
+}
+
+/* 5 dust stream: the streams of the opening flow on behind the page, pictures melt into them */
+html[data-theme=dark][data-uslub="5"]{
+  & .us-b .us-nq{display:none}& .us-ik{stroke-dasharray:.1 2.600;stroke-width:1.900;width:80px;height:80px}
+  & .vr-i{background:radial-gradient(60vw 40vw at 100% 60%,rgba(120,10,20,.2),transparent 70%),#050506}
+  & .yn-r{background:none;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 50% 50%,#000 62%,transparent);mask-image:radial-gradient(ellipse 50% 50%,#000 62%,transparent)}
+  & .yn-q{background:rgba(5,5,6,.4)}& .yn-q img{opacity:.8;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 62% 46%,#000 45%,transparent);mask-image:radial-gradient(ellipse 62% 62% at 62% 46%,#000 45%,transparent)}
+  & .yn-l button::before{box-shadow:0 0 16px 4px rgba(225,0,20,.7)}& .a-f form{background:rgba(9,9,11,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}& .oy{background:linear-gradient(transparent,rgba(5,5,6,.86) 34%);border:0}
+}
+
+/* 6 pixels: a quiet grid, squares light up under the hand, pictures come out of large squares */
+html[data-theme=dark][data-uslub="6"]{
+  & .us-b .us-nq{height:26px}& .us-ik{width:64px;height:64px;padding:9px;background:rgba(242,241,238,.07);stroke-linecap:square;stroke-linejoin:miter}
+  & .vr-i{background:linear-gradient(rgba(242,241,238,.045) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(242,241,238,.045) 1px,transparent 1px) 0 0/56px 56px,#050506}
+  & .yn-r,& .yn-q,& .a-f form{border-radius:0;clip-path:polygon(0 0,calc(100% - 56px) 0,calc(100% - 56px) 28px,calc(100% - 28px) 28px,calc(100% - 28px) 56px,100% 56px,100% 100%,56px 100%,56px calc(100% - 28px),28px calc(100% - 28px),28px calc(100% - 56px),0 calc(100% - 56px))}
+  & .a-f form{background:rgba(22,22,26,.96);padding:clamp(26px,3vw,46px) clamp(22px,3vw,46px) clamp(64px,5vw,72px)}
+  & .us-px{position:absolute;inset:0;z-index:1;width:100%;height:100%;transition:opacity .25s;image-rendering:pixelated}& .yn-m{z-index:2;border-radius:0}
+  & .yn-l button::before{border-radius:0}
+}
+@media (max-width:900px){html[data-theme=dark][data-uslub]{& .us-r{display:none}& .yn-l button::before,& .yn-l [aria-pressed=true]::after{display:none}& .yn-l button{border-top:0;padding-inline:18px!important}& .yn-l::before{display:none}}}
+@media (prefers-reduced-motion:reduce){html[data-uslub] *{animation:none!important}}
