@@ -11,10 +11,10 @@
   // the order form (owner, 2026-12-24: very simple): two fields and one button
   Y.forma = function () {
     var s = document.createElement('section'); s.id = 'aloqa'; s.className = 'yf'; s.setAttribute('aria-labelledby', 'aloqa-h');
-    s.innerHTML = '<h2 id="aloqa-h">Ertani kutmang, <span class="rb-red">bugundan boshlang.</span></h2><form novalidate><label><span>Ismingiz</span><input name="ism" autocomplete="name" required aria-describedby="yf-1"><em id="yf-1" hidden>Ismingizni yozing.</em></label><label><span>Telefon yoki Telegram</span><input name="aloqa" autocomplete="tel" required aria-describedby="yf-2"><em id="yf-2" hidden>Raqam yoki Telegram nomini yozing.</em></label><button class="rn-btn rn-btn--primary" type="submit">Yuborish ' + Y.ok + '</button><p role="status"></p></form><p class="yf-a"><a href="mailto:salom@ronna.uz">salom@ronna.uz</a><a href="https://t.me/ronna" target="_blank" rel="noopener">Telegram: @ronna</a><span>Toshkent</span></p>';
+    s.innerHTML = '<h2 id="aloqa-h">Ertani kutmang, <span class="rb-red">bugundan boshlang.</span></h2><form novalidate><label><span>Ismingiz</span><input name="ism" autocomplete="name" required aria-describedby="yf-1"><em id="yf-1" hidden>Ismingizni yozing.</em></label><label><span>Telefon yoki Telegram</span><input name="aloqa" autocomplete="tel" required aria-describedby="yf-2"><em id="yf-2" hidden>Raqam yoki Telegram nomini yozing.</em></label><button class="rn-btn rn-btn--primary" type="submit">Yuborish ' + Y.ok + '</button><p role="status"></p></form><p class="yf-a"><span>salom@ronna.uz</span><span>Telegram: @ronna</span><span>Toshkent</span></p>';
     var f = s.querySelector('form'); f.addEventListener('submit', function (e) {
       e.preventDefault(); var bad = null; [f.ism, f.aloqa].forEach(function (i) { var ok = i.value.trim().length > 1; i.setAttribute('aria-invalid', !ok); i.nextElementSibling.hidden = ok; if (!ok && !bad) bad = i; }); if (bad) { bad.focus(); return; }
-      location.href = 'mailto:salom@ronna.uz?subject=' + encodeURIComponent('Yangi ariza') + '&body=' + encodeURIComponent('Ism: ' + f.ism.value + '\nAloqa: ' + f.aloqa.value); f.querySelector('[role=status]').textContent = 'Pochta ilovangiz ochildi: xabarni yuboring.';
+f.querySelector('[role=status]').textContent = 'Bu namuna: ariza hali ulanmagan, hech qayerga yuborilmadi.';   // TODO owner's real address: contacts are samples until then
     }); return s;
   };
   // every arrow in a button moves the same way
