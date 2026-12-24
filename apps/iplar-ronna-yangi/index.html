@@ -36,13 +36,6 @@ window.__rbRetry = function (el) {
 };
 </script>
 <script vite-ignore src="./_blocks/shared/theme.js"></script>
-<script>
-/* ?fon=toq | och | qora: the same site on another ground, to compare (owner, 2026-12-24); without it nothing changes */
-(function () { var f = /[?&]fon=(toq|och|qora)\b/.exec(location.search), h = document.documentElement; if (!f) return; f = f[1]; h.setAttribute('data-fon', f); h.setAttribute('data-theme', f === 'och' ? 'light' : 'dark');
-  addEventListener('DOMContentLoaded', function () { RonnaTheme.set(f === 'och' ? 'light' : 'dark', false); var b = document.createElement('nav'); b.className = 'fon-b'; b.setAttribute('aria-label', 'Fon rangi'); b.innerHTML = [['qora', 'Qora'], ['toq', "To'q kulrang"], ['och', 'Och kulrang']].map(function (x) { return '<a href="?fon=' + x[0] + '"' + (x[0] === f ? ' aria-current="true"' : '') + '>' + x[1] + '</a>'; }).join(''); document.body.appendChild(b);
-    b.addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; e.preventDefault(); try { sessionStorage.setItem('fon-y', scrollY); } catch (x) {} location.replace(a.getAttribute('href')); });
-    var y = 0; try { y = +sessionStorage.getItem('fon-y'); sessionStorage.removeItem('fon-y'); } catch (x) {} if (y) setTimeout(function () { scrollTo({ top: y, behavior: 'instant' }); }, 900); }); })();
-</script>
 <script vite-ignore src="./_blocks/shared/copy.js"></script>
 </head>
 <body class="rn">
