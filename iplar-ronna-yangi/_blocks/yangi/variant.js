@@ -42,6 +42,9 @@
     function on() { if (!raf) raf = requestAnimationFrame(kadr); }
     function dot(i) { [].forEach.call(R.querySelectorAll('.vr-d [data-go]'), function (b, k) { b.setAttribute('aria-current', k === i); if (k === i) { var n = b.parentNode; if (n.scrollWidth > n.clientWidth) n.scrollTo({ left: b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); } }); }
     var go = function (i, tez) { scrollTo({ top: tr.getBoundingClientRect().top + scrollY + innerHeight * step * i + 2, behavior: tez ? 'instant' : 'smooth' }); };
+    // never left between two services: when the scroll has come to rest there, the stage goes on to the nearer sheet in the direction of travel
+    var tin = 0, bar = false, oy = scrollY, yo = 1; function joyla() { clearTimeout(tin); tin = setTimeout(function () { if (RM || bar || !kor) return; var r = tr.getBoundingClientRect(), u = maq(), b = Math.floor(u), k = u - b; if (r.top >= 0 || r.bottom <= innerHeight || k < .02 || k > .98) return; go(b + ((yo > 0 ? k > .2 : k > .8) ? 1 : 0)); }, 190); }
+    addEventListener('scroll', function () { var y = scrollY; if (y !== oy) yo = y > oy ? 1 : -1; oy = y; if (kor) joyla(); }, { passive: true }); addEventListener('touchstart', function () { bar = true; }, { passive: true }); ['touchend', 'touchcancel'].forEach(function (n) { addEventListener(n, function (e) { bar = e.touches.length > 0; if (kor) joyla(); }, { passive: true }); });
     koz([tr], function (e, v) { kor = v; if (v) on(); act(cur < 0 ? 0 : cur, v); }, '30% 0px'); addEventListener('scroll', on, { passive: true }); addEventListener('resize', function () { p = -1; on(); });
     R.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) go(+b.getAttribute('data-go')); }); on(); return go;
   }

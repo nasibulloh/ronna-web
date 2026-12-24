@@ -38,10 +38,6 @@ Yuklanmoqda… <span id="bootn" hidden>0</span></pre><span class="bar"><i id="bo
 
    <!-- the owner's picks, 2026-12-24: sunrise behind a planet as the "o", the motto arrives as a wave -->
 <link rel="stylesheet" href="./_blocks/yulduz/block.css">
-
-
-
-   <!-- six looks to choose from, only with ?uslub -->
 `,i=t(),a=`modulepreload`,o=function(e){return`/ronna-web/iplar-ronna-yangi/`+e},s={},c={},l=function(e){return e.pathname.endsWith(`.css`)},u=function(e,t,n){if(t in e)return e[t];let r=n();if(!r){e[t]=void 0;return}let i=r.then(()=>{e[t]=void 0},n=>{throw delete e[t],n});return e[t]=i,i},d=function(e,t,n){let r=Promise.resolve();if(t&&t.length>0){let e,i=document.querySelector(`meta[property=csp-nonce]`),d=i?.nonce||i?.getAttribute(`nonce`);r=function(e){return Promise.all(e.map(e=>Promise.resolve(e).then(e=>({status:`fulfilled`,value:e}),e=>({status:`rejected`,reason:e}))))}(t.map(t=>{var r;t=o(t,n);let i=(r=t,import.meta.resolve?new URL(import.meta.resolve(r)):new URL(r,import.meta.url)),f=l(i);return u(s,i.href,()=>{if(e===void 0){e={all:new Set,styles:new Set};let t=document.getElementsByTagName(`link`);for(let n=t.length-1;n>=0;n--){let r=t[n];e.all.add(r.href),r.rel===`stylesheet`&&e.styles.add(r.href)}}let t=f?e.styles:e.all,n=f?c[i.href]:void 0;if(!n&&t.has(i.href))return;let r=document.createElement(`link`);if(r.rel=f?`stylesheet`:a,f||(r.as=`script`),r.crossOrigin=``,r.href=i.href,d&&r.setAttribute(`nonce`,d),n&&delete c[i.href],n?.isConnected?n.replaceWith(r):document.head.appendChild(r),f)return new Promise((e,t)=>{let n=a=>{r.removeEventListener(`load`,n),r.removeEventListener(`error`,n),a.type===`error`?(c[i.href]=r,t(Error(`Unable to preload CSS for ${i}`))):e(a)};r.addEventListener(`load`,n),r.addEventListener(`error`,n)})})}).filter(e=>e!==void 0))}function i(e){let t=new Event(`vite:preloadError`,{cancelable:!0});if(t.payload=e,window.dispatchEvent(t),!t.defaultPrevented)throw e}return r.then(t=>{for(let e of t||[])e.status===`rejected`&&i(e.reason);return e().catch(i)})},f=[{code:`/* opening text from _blocks/shared/copy.js (same words on every design); Signal only decides line breaks and accents */
 (function () {
   var C = window.RonnaCopy; if (!C) return;
@@ -74,7 +70,7 @@ C.title = "Ronna: to'liq siklli IT kompaniya"; C.description = "Dasturiy ta'mino
   var nb = document.querySelector('#nav .ntools .rn-btn'); if (nb) { nb.href = C.cta.main[1]; nb.innerHTML = E(C.cta.main[0]) + AR; }
 })();
 `},{code:`window.RonnaBelgi = { o: 6, sh: 1 };
-`},{src:`./_blocks/yulduz/block.js`},{src:`./_blocks/yangi/qadam.js`},{src:`./_blocks/yangi/uslub.js`},{code:`(() => {
+`},{src:`./_blocks/yulduz/block.js`},{src:`./_blocks/yangi/qadam.js`},{code:`(() => {
   const nav = document.getElementById('nav'), story = document.getElementById('story'), solid = () => nav.classList.toggle('solid', story.getBoundingClientRect().bottom < 20);
   addEventListener('scroll', solid, { passive: true }); document.addEventListener('ronna:theme', solid);
   const go = () => { RonnaBody.mount(document.getElementById('body'), { forma: 'yulduz', categories: 'deck', blockOpts: { list: RonnaXona.list(), step: 42 }, sticky: false }); RonnaYangi.qur(); if (window.RonnaChang) { RonnaChang.qur(document.getElementById('body')); } solid(); };

@@ -10,3 +10,13 @@
 @media (max-width:560px){.oy{padding:52px 20px calc(28px + env(safe-area-inset-bottom))}.oy-t .rn-btn{width:100%;justify-content:center}.oy-q{gap:34px 20px}.oy li{font-size:16px}.oy-x ul{column-gap:20px}.oy-b{grid-column:1/-1}.oy-i{grid-column:1/-1;order:5}.oy-i ul{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.oy-k{grid-column:1/-1}.oy-k ul{columns:2;column-gap:20px}.oy-p p{order:3;width:100%}}
 /* the menu says where the visitor is */
 #nav .rn-nav__links a{position:relative}#nav .rn-nav__links a[aria-current]{color:var(--ink)}#nav .rn-nav__links a::after{content:"";position:absolute;left:50%;bottom:-7px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--signal);scale:0;transition:scale .3s}#nav .rn-nav__links a[aria-current]::after{scale:1}
+/* the motto's red dust cursor stands after the chosen service and the chosen field (owner, 2026-12-24) */
+.vr-i h3:not(.chg-y)::after,.yn-l [aria-pressed=true]::after{content:"";background:var(--kursor) center/100% 100% no-repeat;animation:oy-kur 1.1s linear infinite;pointer-events:none}
+.vr-i h3:not(.chg-y)::after{position:absolute;width:1.05em;height:1.37em;margin:-.17em 0 0 -.14em}
+.yn-l [aria-pressed=true]::after{width:1.05em;height:1.37em;margin:-.2em 0 -.2em -.1em;flex:none}.yn-l button::before{display:none}.yn-l [aria-pressed=true]{padding-left:0}
+@keyframes oy-kur{0%,54%{opacity:1}64%,92%{opacity:0}100%{opacity:1}}
+.vr-i[data-ton=qizil] h3::after{filter:brightness(0) invert(1)}
+@media (max-width:900px){.yn-l [aria-pressed=true]{padding:0 17px}.yn-l [aria-pressed=true]::after{display:none}}
+@media (prefers-reduced-motion:reduce){.vr-i h3::after,.yn-l [aria-pressed=true]::after{animation:none!important}}
+.oy-p p{line-height:1.5}.yx .oy .tu-b{min-height:52px;padding:0 26px;font-size:17px}
+@media (min-width:561px){.yx .oy{--yon:max(24px,4vw)}}
