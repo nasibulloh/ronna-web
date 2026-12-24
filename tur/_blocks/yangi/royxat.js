@@ -41,7 +41,6 @@
       ["Telegram, SMS va qo'ng'iroq", "Mijozga kerakli xabar o'z vaqtida boradi.", ['tur', 'ulash', 2]],
       ["API", "Sayt, kassa va ombor bitta umumiy yo'l orqali gaplashadi.", ['ek', 'backend']]] },
     { id: 'ai', y: 2, nom: "Sun'iy intellekt", gap: "Takroriy ishni AI bajaradi, qaror sizda qoladi.", uy: ['video', 0], ich: [
-      ["Yo'l nazorati", "Haydovchi telefonda gaplashayotganini AI yo'l kamerasidan, tashqaridan ko'radi.", ['koz', 'suhbat']],
       ["Tirbandlik", "Qaysi tomonda mashina to'planayotganini kameradan biladi.", ['koz', 'chorraha']],
       ["Eng qulay yo'l", "Tirbandlikni aylanib o'tib, hamma manzilga eng qisqa yo'lni tuzadi.", ['ek', 'x-yol']],
       ["Butun ofis", "Savdo, moliya, kadrlar va ombordagi takroriy ishni AI bajaradi.", ['ek', 'x-agent']],
