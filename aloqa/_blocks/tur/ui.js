@@ -73,8 +73,15 @@
     if (T === 'bosqich') { bos(0); f.querySelector('.a-tg .m').addEventListener('click', function () { bos(hozir - 1, true); }); }
     f.addEventListener('input', function () { [f.ism, f.aloqa, f.vazifa].forEach(function (i, k) { R[k].classList.toggle('on', !!i.value.trim()); }); turt(.12); });
     f.addEventListener('submit', function (e) { e.preventDefault(); st.textContent = ''; if (T === 'bosqich' && !hozir) return bos(1, true); var x = tek(); if (x) return x.focus(); if (T === 'bosqich' && hozir === 1) return bos(2, true); turt(2);
-      var ayt = function () { st.textContent = 'Bu namuna: ariza hali ulanmagan, hech qayerga yuborilmadi.'; };   // the contacts are samples until the owner gives real ones
+      var ayt = function () { st.textContent = 'Bu namuna: ariza hali ulanmagan, hech qayerga yuborilmadi.'; U.xabar({ tur: 'ogoh', nom: 'Bu namuna', matn: 'Ariza hali ulanmagan, hech qayerga yuborilmadi.' }); };   // the contacts are samples until the owner gives real ones
       if (o.namoyish) U.yubor(y, ayt); else ayt(); });
     return S;
+  };
+  /* a message from the top in the dust look; the kit is fetched with the first message (its files stand with the contact page). The line in the form stays too, so nothing is lost if it does not load */
+  var kitY = null;
+  U.xabar = function (o) {
+    if (window.RonnaKit) return window.RonnaKit.toast(o); var m = /^.*?\/ronna-web\//.exec(location.pathname); if (!m) return;
+    var yo = function (f) { return new Promise(function (ok, xato) { var css = /css$/.test(f), e = D.createElement(css ? 'link' : 'script'); if (css) { e.rel = 'stylesheet'; e.href = m[0] + 'aloqa/_blocks/chang/' + f; } else e.src = m[0] + 'aloqa/_blocks/chang/' + f; e.onload = ok; e.onerror = xato; D.head.appendChild(e); }); };
+    kitY = kitY || Promise.all([yo('kit.css'), yo('ikon2.js')]).then(function () { return yo('kit.js'); }); kitY.then(function () { window.RonnaKit.toast(o); }, function () { kitY = null; });
   };
 })();

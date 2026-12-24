@@ -10,8 +10,8 @@
     f = h.querySelector('form'); var tek = U.bog(f); yoz(R[0] || 'Boshqa');
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var bad = tek(); if (bad) { bad.focus(); return; }
-      var x = f.querySelector('.tu-xb'); if (!A.manzil) { x.textContent = 'Bu namuna: ariza hali ulanmagan, hech qayerga yuborilmadi.'; return; }
-      fetch(A.manzil, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nima: nom, ism: f.ism.value, tur: f.tur.value, aloqa: f.aloqa.value }) }).then(function (r) { if (!r.ok) throw 0; x.textContent = "Ariza yuborildi. Siz bilan bog'lanamiz."; }).catch(function () { x.textContent = "Yuborilmadi. Internetni tekshirib, qayta bosing."; });
+      var x = f.querySelector('.tu-xb'); if (!A.manzil) { x.textContent = 'Bu namuna: ariza hali ulanmagan, hech qayerga yuborilmadi.'; U.xabar({ tur: 'ogoh', nom: 'Bu namuna', matn: 'Ariza hali ulanmagan, hech qayerga yuborilmadi.' }); return; }
+      fetch(A.manzil, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nima: nom, ism: f.ism.value, tur: f.tur.value, aloqa: f.aloqa.value }) }).then(function (r) { if (!r.ok) throw 0; x.textContent = "Ariza yuborildi. Siz bilan bog'lanamiz."; U.xabar({ tur: 'yaxshi', nom: 'Ariza yuborildi', matn: "Siz bilan bog'lanamiz." }); }).catch(function () { x.textContent = "Yuborilmadi. Internetni tekshirib, qayta bosing."; U.xabar({ tur: 'xato', nom: 'Yuborilmadi', matn: 'Internetni tekshirib, qayta bosing.' }); });
     });
   }
   function yoz(s) { nom = s; }   // the kind the visitor was looking at goes with the order
