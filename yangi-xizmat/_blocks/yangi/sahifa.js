@@ -8,8 +8,8 @@
     var x = Y.top(id), I = o.ildiz, n = Y.X[(Y.X.indexOf(x) + 1) % Y.X.length], uy = I + (/\/ronna-web\//.test(location.pathname) ? 'iplar-ronna-yangi/' : 'signal-v3/iplar-yangi/'), cur = -1; try { var esk = sessionStorage.getItem('ronna-uy'); if (/^\/[^\/]/.test(esk || '')) uy = esk; } catch (e) {} Y.ildiz = I + 'yangi-xizmat/';
     var tl = function (k) { return '<a href="' + Y.manzil(k.id) + '"' + (k === x ? ' aria-current="page"' : '') + '>' + k.nom + '</a>'; }, el = document.createElement('div'); el.className = 'tu yx'; el.setAttribute('data-fon', document.documentElement.getAttribute('data-theme') === 'dark' ? 'tun' : 'oq');
     el.innerHTML = '<a class="tu-o" href="#ariza">Arizaga o\'tish</a><header class="tu-top"><a class="tu-lg" href="' + uy + '" aria-label="Ronna bosh sahifasi">' + LOGO + '</a><nav aria-label="Asosiy"><details><summary>Xizmatlar</summary><div class="tu-dd">' + map(Y.X, tl) + '</div></details></nav><a class="tu-b tu-cta" href="#ariza">Loyihani boshlash ' + Y.ok + '</a></header>' +
-      '<main><section class="yx-h"><div class="yx-m"><p class="yx-y"><a href="' + uy + '#x-' + id + '">Xizmatlar</a><span>' + Y.yon[x.y] + '</span></p><h1>' + x.nom + '</h1><p class="yx-g">' + x.gap + '</p><div class="yx-r" role="group" aria-label="Turlari">' + map(x.ich, function (k, i) { return (k[3] ? '<p class="yx-gr">' + k[3] + '</p>' : '') + '<button type="button" data-k="' + i + '" aria-pressed="false">' + k[0] + '</button>'; }) + '</div></div>' +
-      '<div class="yx-s"><div class="yx-b" aria-hidden="true"></div><div class="yx-t" aria-live="polite"></div></div></section>' +
+      '<main><div class="yx-tr"><section class="yx-h"><div class="yx-m"><p class="yx-y"><a href="' + uy + '#x-' + id + '">Xizmatlar</a><span>' + Y.yon[x.y] + '</span></p><h1>' + x.nom + '</h1><p class="yx-g">' + x.gap + '</p><div class="yx-r" role="group" aria-label="Turlari">' + map(x.ich, function (k, i) { return (k[3] ? '<p class="yx-gr">' + k[3] + '</p>' : '') + '<button type="button" data-k="' + i + '" aria-pressed="false">' + k[0] + '</button>'; }) + '</div></div>' +
+      '<div class="yx-s"><div class="yx-b" aria-hidden="true"></div><div class="yx-t" aria-live="polite"></div></div></section></div>' +
       '<section class="tu-ar" id="ariza" aria-labelledby="tu-ah"></section><section class="tu-key"><a href="' + Y.manzil(n.id) + '"><small>Keyingi xizmat</small><b>' + n.nom + '</b><span>' + n.gap + '</span></a></section></main>' +
       '<footer class="oy">' + Y.oyoqHtml({ uy: uy, aloqa: '#ariza', tug: 'tu-b', logo: LOGO }) + '</footer>';
     document.body.appendChild(el); RonnaChang.oqim(el.querySelector('.yx-h')); RonnaChang.oqim(el.querySelector('.oy-t')); document.title = 'Ronna';
@@ -20,13 +20,25 @@
     var hf = Promise.race([document.fonts && document.fonts.load ? document.fonts.load('700 120px Manrope', "Ag'") : 0, new Promise(function (r) { setTimeout(r, 2500); })]).catch(function () { }); addEventListener('ronna:timsol', function () { hf.then(och); }); hf.then(och);
     var li = function (a) { return '<ul>' + map(a, function (t, i) { return '<li style="--i:' + i + '">' + t + '</li>'; }) + '</ul>'; };
     function tanla(i, boshi) {
-      if (i === cur) return; cur = i; var k = x.ich[i]; B.forEach(function (b, n) { b.setAttribute('aria-pressed', n === i); }); if (SB) SB.tanla(0, i + 1);
-      M.innerHTML = '<h2 class="yx-n">' + k[0] + '</h2><p class="yx-p">' + k[1] + '</p><div class="yx-u"><div><h3>Nima qiladi</h3>' + li(W[i][0]) + '</div><div class="ber"><h3>Nima beradi</h3>' + li(W[i][1]) + '</div></div>'; T.ariza.tanla(k[0]);
-      var r = B[i].parentNode; if (r.scrollWidth > r.clientWidth) r.scrollTo({ left: B[i].offsetLeft - (r.clientWidth - B[i].offsetWidth) / 2, behavior: boshi ? 'auto' : 'smooth' }); if (!boshi) history.replaceState(null, '', '#' + (i + 1));
+      if (i === cur) return; cur = i; var k = x.ich[i], C = window.RonnaChang; B.forEach(function (b, n) { b.setAttribute('aria-pressed', n === i); }); if (SB) SB.tanla(0, i + 1);
+      M.innerHTML = '<h2 class="yx-n">' + k[0] + '</h2><p class="yx-p">' + k[1] + '</p><div class="yx-u"><div><h3>Nima qiladi</h3>' + li(W[i][0]) + '</div><div class="ber"><h3>Nima beradi</h3>' + li(W[i][1]) + '</div></div>';
+      if (C) { var n = C.soz(M.querySelector('.yx-p')); [].forEach.call(M.querySelectorAll('li'), function (e) { n = C.soz(e, n); }); C.yig(M.querySelector('.yx-p'), 1); }
+      var r = B[i].parentNode, xul = boshi || RM ? 'auto' : 'smooth'; if (r.scrollWidth > r.clientWidth + 1) r.scrollTo({ left: B[i].offsetLeft - (r.clientWidth - B[i].offsetWidth) / 2, behavior: xul }); else if (r.scrollHeight > r.clientHeight + 1) r.scrollTo({ top: B[i].offsetTop - (r.clientHeight - B[i].offsetHeight) / 2, behavior: xul });
     }
-    B.forEach(function (b, i) { b.addEventListener('click', function () { tanla(i); }); });
+    /* the scroll goes through the kinds, one after another, while the screen stands; then the form comes (owner, 2026-12-25). A press on a name goes to its place. When the scroll rests between two, it goes on to the next one */
+    var TR = el.querySelector('.yx-tr'), H = el.querySelector('.yx-h'), N = B.length, RM = matchMedia('(prefers-reduced-motion: reduce)').matches, tin = 0, mz = 0, bar = false, oy = 0, yo = 1; TR.style.setProperty('--n', N - 1);
+    function yol() { return TR.offsetHeight - H.offsetHeight; }
+    function joy() { var y = yol(); return y > 0 ? Math.max(0, Math.min(1, (scrollY - TR.offsetTop) / y)) * (N - 1) : cur; }
+    function bor(i, xul) { scrollTo({ top: TR.offsetTop + Math.round(yol() * i / Math.max(1, N - 1)), behavior: xul }); }
+    function yozM() { clearTimeout(mz); mz = 0; try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) { } }
+    function och1(i) { tanla(i); bor(i, 'instant'); T.ariza.tanla(x.ich[i][0]); yozM(); }
+    function tinch() { clearTimeout(tin); tin = setTimeout(function () { if (RM || bar || scrollY > TR.offsetTop + yol()) return; var p = joy(), b = Math.floor(p), k = p - b; if (k > .03 && k < .97) bor(b + ((yo > 0 ? k > .2 : k > .8) ? 1 : 0), 'smooth'); }, 170); }
+    addEventListener('scroll', function () { var y = scrollY, i = Math.round(joy()); if (y !== oy) yo = y > oy ? 1 : -1; oy = y; if (i !== cur) { tanla(i); clearTimeout(mz); mz = setTimeout(yozM, 260); } tinch(); }, { passive: true });
+    addEventListener('touchstart', function () { bar = true; }, { passive: true }); ['touchend', 'touchcancel'].forEach(function (n) { addEventListener(n, function (e) { bar = e.touches.length > 0; tinch(); }, { passive: true }); });
+    B.forEach(function (b, i) { b.addEventListener('click', function () { och1(i); }); });
+    el.addEventListener('click', function (e) { if (e.target.closest('a[href="#ariza"]')) T.ariza.tanla(x.ich[cur][0]); });   // the form knows which kind was open
     document.addEventListener('click', function (e) { if (D.open && !D.contains(e.target)) D.open = false; }); addEventListener('keydown', function (e) { if (e.key === 'Escape' && D.open) { D.open = false; D.firstChild.focus(); } });
-    var h = +location.hash.slice(1); tanla(h >= 1 && h <= x.ich.length ? h - 1 : 0, true); addEventListener('hashchange', function () { var h = +location.hash.slice(1); if (h >= 1 && h <= x.ich.length) tanla(h - 1, true); });
+    function manz() { var h = +location.hash.slice(1); return h >= 1 && h <= N ? h - 1 : -1; } var h = manz(); tanla(Math.max(0, h), true); if (h > 0) och1(h); addEventListener('hashchange', function () { var h = manz(); if (h >= 0 && h !== cur) och1(h); });
     if (location.hash === '#ariza') el.querySelector('#ariza').scrollIntoView();
   };
 })();

@@ -1,33 +1,12 @@
 /* Ronna block: yangi/bosh (yn-). After the services: one AI stage, then two picture sheets. Colours from the design tokens, so both themes work */
-.yn{--yon:max(4.2vw,calc((100vw - 1280px)/2));--rad:clamp(22px,2.4vw,36px);position:relative;padding:clamp(64px,10vh,120px) var(--yon);background:var(--surface);color:var(--ink);scroll-margin-top:20px}.yn *{box-sizing:border-box}
-.yn h2,.yn h3,.yn p,.yn figure{margin:0;padding:0}.yn h2{font-size:clamp(34px,4.6vw,72px);line-height:1.04;letter-spacing:-.05em;font-weight:700;text-wrap:balance}
-.yn-s{display:grid;grid-template-columns:minmax(230px,.42fr) 1fr;gap:clamp(24px,3.4vw,56px);margin-top:clamp(30px,5vh,56px)}
-.yn-l{display:flex;flex-direction:column;justify-content:space-between}.yn-l button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;display:flex;align-items:center;font-size:clamp(20px,1.9vw,28px);font-weight:600;letter-spacing:-.035em;color:var(--ink-muted);transition:color .25s,padding .35s cubic-bezier(.2,.8,.2,1);position:relative}
-.yn-l button::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--signal);scale:0;transition:scale .35s cubic-bezier(.2,.8,.2,1)}.yn-l [aria-pressed=true]{color:var(--ink);padding-left:26px}.yn-l [aria-pressed=true]::before{scale:1}@media (hover:hover){.yn-l button:hover{color:var(--ink)}}
-.yn-r{position:relative;aspect-ratio:3/2;border-radius:var(--rad);overflow:hidden;background:#111;isolation:isolate}.yn-k{position:absolute;inset:0;opacity:0;transition:opacity .6s}.yn-k.on{opacity:1;z-index:1}.yn-k img{display:block;width:100%;height:100%;object-fit:cover}
-.yn-m{position:absolute;border:3px solid #E10014;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 0 200vmax rgba(8,8,10,.3);opacity:0;scale:1.18}.on .yn-m{opacity:1;scale:1;transition:opacity .35s .5s,scale .55s .5s cubic-bezier(.2,.8,.2,1)}
-.yn-m i{position:absolute;left:-3px;bottom:calc(100% + 7px);font-style:normal;white-space:nowrap;font-size:clamp(14px,1.2vw,18px);font-weight:700;letter-spacing:-.02em;line-height:1;padding:9px 13px;border-radius:10px;background:#E10014;color:#fff}
-.yn figcaption{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:20px}.yn figcaption p{font-size:clamp(18px,1.6vw,24px);line-height:1.35;letter-spacing:-.02em;font-weight:500;text-wrap:pretty}.yn figcaption a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;border:1px solid var(--line);color:inherit;font-size:16px;font-weight:600;text-decoration:none;transition:background .2s,border-color .2s,color .2s}@media (hover:hover){.yn figcaption a:hover{background:#E10014;border-color:#E10014;color:#fff}}
-.yn-haq{display:grid;grid-template-columns:1.85fr 1fr;gap:clamp(14px,1.6vw,24px);padding-top:clamp(20px,4vh,50px)}
-.yn-q{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--rad);min-height:clamp(480px,72vh,660px);padding:clamp(26px,3.2vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;background:#0b0b0c;color:#fff;scroll-margin-top:96px}.yn-q img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.yn-kom img{object-position:78% 50%}.yn-kom::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,11,12,.9) 12%,rgba(11,11,12,.45) 48%,transparent 72%),linear-gradient(0deg,rgba(11,11,12,.75),transparent 42%)}.yn-kom h2{max-width:8.5em}.yn-kom h2 b{font-weight:inherit;color:#ff2b3d}.yn-kom p{max-width:31em;font-size:clamp(17px,1.35vw,20px);line-height:1.5;color:rgba(255,255,255,.86);text-wrap:pretty}
-.yn-mah img{object-position:74% 50%}.yn-mah::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,3,4,.8),transparent 45%)}.yn-mah h3{font-size:clamp(19px,1.6vw,24px);font-weight:600;letter-spacing:-.03em}.yn-mah p{font-size:clamp(44px,4.6vw,72px);font-weight:700;letter-spacing:-.05em;line-height:1}
-.yn a:focus-visible,.yn button:focus-visible{outline:2px solid var(--signal);outline-offset:4px;border-radius:10px}
-@media (max-width:900px){.yn-s,.yn-haq{grid-template-columns:minmax(0,1fr)}.yn-s{gap:18px}.yn-l{flex-direction:row;justify-content:flex-start;gap:8px;overflow-x:auto;scrollbar-width:none;position:relative;margin:0 calc(-1*var(--yon));padding:2px var(--yon)}.yn-l::-webkit-scrollbar{display:none}.yn-l button{flex:none;min-height:44px;padding:0 17px;border-radius:99px;border:1px solid var(--line);font-size:16px;letter-spacing:-.02em}.yn-l button::before{display:none}.yn-l [aria-pressed=true]{padding-left:17px;background:#E10014;border-color:#E10014;color:#fff}.yn figcaption{flex-direction:column;align-items:flex-start;gap:16px}.yn figcaption p{min-height:2.7em}.yn-m{border-width:2px;border-radius:8px}.yn-m i{padding:7px 10px;border-radius:8px}.yn-kom{min-height:560px}.yn-kom::before{background:linear-gradient(180deg,rgba(11,11,12,.72),transparent 48%,rgba(11,11,12,.92) 80%)}.yn-mah{min-height:300px}}
-@media (prefers-reduced-motion:reduce){.yn *{transition:none!important}}
-#aloqa.xo-f .rb-tags .rn-tag:last-child{grid-column:1/-1}
-.yn-m.o i{left:auto;right:-3px}
-/* web and mobile: only the phone itself from the mobile drawing, standing on the corner of the site */
-.yn-tel{position:absolute;right:5%;bottom:5%;height:80%;aspect-ratio:340/703;z-index:2;pointer-events:none;filter:drop-shadow(0 22px 34px rgba(0,0,0,.4))}.yn-tel .tu-uy{inset:-1.2% auto auto 50%;width:326.5%;height:102.4%;translate:-50%;border-radius:0;overflow:visible}
-.yn-tel .tu-uy :is(.tu,.tu-sah,.tu-rasm,.mo){background:none!important}.yn-tel .tu-uy :is(.mo-or,.mo-z){display:none!important}.yn-tel .tu-uy .tu-rasm::after{content:none!important}.yn-tel .mo-xt .mo-xr{display:block}
-@media (max-width:900px){.yn-tel{height:84%;right:4%}.yn-tel .tu-uy{width:114.7%}}
 
-.yn-man{margin:18px 0 0;font-size:13px;color:var(--ink-muted)}
+#aloqa.xo-f .rb-tags .rn-tag:last-child{grid-column:1/-1}
+
+/* web and mobile: only the phone itself from the mobile drawing, standing on the corner of the site */
 
 /* buttons as in the UI kit (owner's yes, 2026-12-24): oval, no outlines */
 html[data-xiz] .rn-btn:not(.rn-btn--link){--h:50px;border-radius:99px;padding:0 24px;font-size:16px;font-weight:600;letter-spacing:-.01em}html[data-xiz] .rn-btn--sm:not(.rn-btn--link){--h:42px;padding:0 19px;font-size:15px}
 html[data-xiz] .rn-btn--outline{border-color:transparent;background:color-mix(in srgb,currentColor 11%,transparent)}@media (hover:hover){html[data-xiz] .rn-btn--outline:hover{border-color:transparent;background:color-mix(in srgb,currentColor 18%,transparent)}}
-html[data-xiz] .yn figcaption a{min-height:48px;padding:0 22px;border-color:transparent;background:color-mix(in srgb,currentColor 9%,transparent)}@media (hover:hover){html[data-xiz] .yn figcaption a:hover{background:#E10014}}@media (max-width:900px){html[data-xiz] .yn-l button{border-color:transparent;background:color-mix(in srgb,currentColor 9%,transparent)}html[data-xiz] .yn-l [aria-pressed=true]{background:#E10014}}
 
 /* no dark smear under the top bar (owner, 2026-12-24): the bar has its own solid ground */
 html[data-xiz] .nav::before{content:none}
@@ -35,4 +14,4 @@ html[data-xiz] .nav::before{content:none}
 html[data-xiz] .nav .rn-nav{background:var(--surface-raised)}
 
 /* what AI found is green, red is only for danger (owner, 2026-12-24) */
-.yn-m:not(.xv){border-color:#2BE08A}.yn-m:not(.xv) i{background:#2BE08A;color:#08090B}
+

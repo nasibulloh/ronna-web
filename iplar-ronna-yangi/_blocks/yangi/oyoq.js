@@ -8,7 +8,7 @@
   var ALOQA = [['tel', '+998 00 000 00 00'], ['xat', 'salom@ronna.uz'], ['tg', '@ronna'], ['joy', 'Toshkent', 'https://www.google.com/maps/place/Tashkent']];   // samples until the owner gives the real ones
   // until the owner gives the company's pages these open the front page of each network, never a guessed account; phone, mail and Telegram lead to the order form (third value = the real link later)
   var TARMOQ = [['ig', 'Instagram', 'https://www.instagram.com/'], ['yt', 'YouTube', 'https://www.youtube.com/'], ['fb', 'Facebook', 'https://www.facebook.com/'], ['tg', 'Telegram', 'https://telegram.org/'], ['li', 'LinkedIn', 'https://www.linkedin.com/']];
-  var BOLIM = [['#xizmatlar', 'Xizmatlar'], ['#ai', 'AI imkoniyatlari'], ['#kompaniya', 'Kompaniya'], ['#mahsulotlar', 'Mahsulotlar'], ['#aloqa', 'Aloqa']];
+  var BOLIM = [['#xizmatlar', 'Xizmatlar'], ['#aloqa', 'Aloqa']];
   /* the cursor of the motto, cut once from the same red dust; oyoq.css puts it after the chosen thing and blinks it */
   function kursor() {
     var k = 3, w = 46 * k, h = 60 * k, c = document.createElement('canvas'), x = c.getContext('2d'), X = 14 * k, Yk = 11 * k, W = 18 * k, H = 38 * k; c.width = w; c.height = h;
@@ -21,9 +21,9 @@
   kursor();
   Y.oyoq = function (eski) {
     var lg = eski.querySelector('.rb-foot__logo svg'), f = document.createElement('footer'); f.className = 'oy'; f.innerHTML = Y.oyoqHtml({ uy: '', aloqa: '#aloqa', tug: 'rn-btn rn-btn--primary rn-btn--lg', logo: lg ? lg.outerHTML : 'Ronna' });
-    eski.replaceWith(f); if (window.RonnaChang) { RonnaChang.oqim(f.querySelector('.oy-t')); RonnaChang.yig(f.querySelector('h2')); }
+    eski.replaceWith(f); if (window.RonnaChang) { RonnaChang.oqim(f.querySelector('.oy-t')); RonnaChang.yig(f.querySelector('h2')); RonnaChang.sozlar(f); }
     var L = [].slice.call(document.querySelectorAll('#nav .rn-nav__links a')), T = L.map(function (a) { return document.querySelector(a.getAttribute('href')); }), kut = 0;
-    function belgi() { kut = 0; var b = -1; T.forEach(function (e, i) { if (e && e.getBoundingClientRect().top < innerHeight * .45) b = i; }); if (b === 3 && T[2] && Math.abs(T[2].getBoundingClientRect().top - T[3].getBoundingClientRect().top) < 40) b = 2; L.forEach(function (a, i) { if (i === b) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
+    function belgi() { kut = 0; var b = -1; T.forEach(function (e, i) { if (e && e.getBoundingClientRect().top < innerHeight * .45) b = i; }); L.forEach(function (a, i) { if (i === b) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
     addEventListener('scroll', function () { if (!kut) kut = setTimeout(belgi, 140); }, { passive: true }); belgi();
   };
 })();

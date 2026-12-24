@@ -93,16 +93,12 @@ html[data-theme=light] .vr-tm{background:radial-gradient(60vw 60vw at 74% 46%,#f
 .tm-tv b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (max-width:900px){.tm-tv{left:50%;bottom:72px;width:calc(100% - 40px);font-size:15.5px;line-height:1.35}}
 /* living small texts (owner, 2026-12-24: the plain lines were dull). A line is written by a red-hot edge, then now and then a light passes over it. The letters stay real text */
-.vr-tm .vr-g,.tm-tv.kel{color:var(--nt);-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;background-size:300% 100%}
-.vr-tm .vr-g{background-image:linear-gradient(100deg,var(--nt) 41%,var(--no) 47%,var(--nq) 50%,var(--no) 53%,var(--nt) 59%);background-position:100% 0;animation:nt-nur 5.2s 1.2s ease-in-out infinite}
-.tm-tv.kel{background-image:linear-gradient(100deg,transparent 43%,var(--no) 48%,var(--nq) 50%,var(--no) 52%,transparent 57%),linear-gradient(100deg,var(--nt) 43%,var(--no) 47%,var(--nq) 51%,transparent 56%);background-position:100% 0,0 0;animation:nt-yoz .95s cubic-bezier(.3,.1,.4,1) backwards,nt-nur2 2.6s 1.3s ease-in-out}
-@keyframes nt-yoz{from{background-position:100% 0,100% 0}}@keyframes nt-nur2{0%{background-position:100% 0,0 0}60%,100%{background-position:0 0,0 0}}
 /* the names below: each has its own small star; light walks over them from the first to the last; the chosen one burns red */
 .vr-kino .vr-d.vr-nom{background:linear-gradient(0deg,#060607 35%,transparent);padding-top:18px}html[data-theme=light] .vr-kino .vr-d.vr-nom{background:linear-gradient(0deg,#F2F1EE 35%,transparent)}
-.vr-kino .vr-d.vr-nom span{font-weight:600;font-size:clamp(13px,.95vw,16.5px);-webkit-text-fill-color:transparent;-webkit-background-clip:text;background:linear-gradient(100deg,var(--nn,#A3A09C) 40%,var(--no) 47%,var(--nq) 50%,var(--no) 53%,var(--nn,#A3A09C) 60%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:nt-qat 7.2s calc(var(--i,0)*.42s) linear infinite}html[data-theme=light] .vr-kino .vr-d.vr-nom{--nn:#5E5E63}
+.vr-kino .vr-d.vr-nom span{font-weight:600;font-size:clamp(13px,.95vw,16.5px);-webkit-text-fill-color:transparent;-webkit-background-clip:text;background:linear-gradient(100deg,var(--nn,#A3A09C) 38%,var(--n1) 44%,var(--n2) 49%,var(--n3) 53%,var(--n2) 57%,var(--nn,#A3A09C) 63%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:nt-qat 5.5s calc(var(--i,0)*.34s) linear infinite}html[data-theme=light] .vr-kino .vr-d.vr-nom{--nn:#5E5E63}
 .vr-kino .vr-d.vr-nom button::after{left:50%;right:auto;translate:-50% 0;width:4px;height:4px!important;border-radius:9px;background:#8d8a86;transition:width .55s cubic-bezier(.2,.8,.2,1),background-color .3s,box-shadow .4s}
 .vr-kino .vr-d.vr-nom button:hover::after{background:#FF4A36;box-shadow:0 0 12px 2px rgba(255,60,50,.8)}
 .vr-kino .vr-d.vr-nom [aria-current=true]::after{width:calc(100% - 12px);height:3px!important;background:linear-gradient(90deg,transparent,#fff,transparent) -60% 0/40% 100% no-repeat #FF1E30;box-shadow:0 0 16px 1px rgba(255,30,44,.85);animation:nt-uch 2.4s ease-in-out infinite}@keyframes nt-uch{to{background-position:160% 0}}
 .vr-kino .vr-d.vr-nom [aria-current=true] span{--nn:var(--no);filter:drop-shadow(0 0 9px rgba(255,50,50,.6))}.vr-kino .vr-d.vr-nom button:hover span{--nn:var(--no)}
-@media (prefers-reduced-motion:reduce){.vr-tm .vr-g,.tm-tv.kel,.vr-kino .vr-d.vr-nom :is(span,button::after){animation:none!important}}
+@media (prefers-reduced-motion:reduce){  .vr-kino .vr-d.vr-nom :is(span,button::after){animation:none!important}}
 @media (max-width:900px){.vr-kino .vr-d.vr-nom{padding:10px 20px 8px}.tm-tv{bottom:62px}}

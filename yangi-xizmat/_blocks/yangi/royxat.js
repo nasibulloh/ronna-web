@@ -1,4 +1,4 @@
-/* Ronna block: yangi/royxat (owner's yes, 2026-12-24): eleven services: our main work (web, mobile, ERP and CRM; HRM is one of its kinds) comes first under its own name. The only source for the new home and for /yangi-xizmat/<id>/.
+/* Ronna block: yangi/royxat (owner's yes, 2026-12-24): eleven services: our main work (web, mobile, ERP and CRM; HRM was removed 2026-12-25) comes first under its own name. The only source for the new home and for /yangi-xizmat/<id>/.
    ich: [name, one plain sentence, view]; view = ['tur', drawing, product, step?] (../tur) or ['ek', scene] (../ekran). Load after tur/matn.js and tur/uy.js, before xona/block.js. */
 (function () {
   'use strict';
@@ -17,8 +17,7 @@
       ["ERP", "Savdo, xarid, ombor va moliya bitta bazada ishlaydi.", ['ek', 'tizim']],
       ["Ombor", "Qaysi quti qaysi javonda ekani va eng qisqa yo'l ko'rinadi.", ['ek', 'n-ombor']],
       ["Ta'lim yo'nalishi", "Murojaat, guruh, to'lov va jonli dars bitta joyda.", ['ek', 'h-oquv']],
-      ["Elektron hujjat", "Kelishish va imzolash qog'ozsiz o'tadi.", ['ek', 'n-edo']],
-      ["HRM", "Ishga olish, davomat va oylik bitta joyda.", ['tur', 'erp', 0]]] },
+      ["Elektron hujjat", "Kelishish va imzolash qog'ozsiz o'tadi.", ['ek', 'n-edo']]] },
     { id: 'uiux', y: 1, nom: 'UI/UX dizayn', gap: "Sayt va ilova ekranlari tushunarli bo'ladi, odam adashmaydi.", uy: ['uiux', 0], ich: [
       ["Mobil dizayn", "Eng kerakli amal barmoq yetadigan joyda turadi.", ['ek', 'mobil']],
       ["Web dizayn", "Ekranlar tushunarli bo'ladi, odam adashmaydi.", ['ek', 'dizayn']],
@@ -44,7 +43,7 @@
       ["AI kadrlar xodimi", "Rezyumelarni saralaydi va suhbat vaqtini belgilaydi.", ['ek', 'x-kadr']],
       ["Jarayon boshidan oxirigacha", "Ariza keladi, AI shartnoma, hisob va yetkazishni tayyorlaydi. Odam faqat tasdiqlaydi.", ['ek', 'h-avto'], 'AI avtomatlashtirish'],
       ["Dasturlarga ulanish", "1C, CRM, bank va Telegram bilan o'zi ishlaydi.", ['ek', 'x-ulan']],
-      ["Yo'l kamerasi", "Mashinani uzoqdan ko'radi: raqami, tezligi va yo'lagini aniqlaydi. Tirbandlikni topib, qulay yo'l tuzadi.", ['navbat', ['koz', 'yolkam'], ['koz', 'chorraha'], ['ek', 'x-yol']], 'AI video tizimlar'],
+      ["Video oqim tahlili", "Jonli videoda odam, mashina va buyumni o'zi taniydi va sanaydi.", ['navbat', ['koz', 'yolkam'], ['koz', 'chorraha'], ['ek', 'x-yol']], 'AI video tizimlar'],
       ["Video nazorat markazi", "Ko'p kamerani bitta ekranda kuzatadi, xavfni o'zi topadi.", ['devor', 'turargoh', 'ofis', 'oqim', 'meva']],
       ["Zavod, do'kon va transport", "Xavfli joydagi ishchini, javon oldidagi xaridorni va salondagi yo'lovchini ko'radi.", ['devor', 'ishchi', 'dokon', 'avtobus']],
       ["Tibbiyot", "Rentgen suratida shifokor qarashi kerak bo'lgan joyni belgilaydi.", ['ek', 'x-rentgen'], 'Boshqa sohalar'],
