@@ -17,6 +17,10 @@
     ona.insertBefore(ai, xz.nextSibling); ona.insertBefore(kom, ai.nextSibling);
     var vn = Y.vn || +new URLSearchParams(location.search).get('v') || 0, VS = vn && Y.variant ? Y.variant(xz, vn) : null;   // ?v=1..12: another look of the services
     if (VS && !Y.sayt) ai.insertAdjacentHTML('beforeend', '<p class="yn-man">Videolar: Intel IoT DevKit (CC BY 4.0, qirqilgan) va Mixkit. AI belgilari namuna.</p>');   // films are inside the service sheets
+    if (document.documentElement.hasAttribute('data-xiz')) {   // the owner's own lines (2026-12-24): one at the order form, one in the footer
+      var ah = document.getElementById('aloqa-h') || document.querySelector('#aloqa h2'); if (ah) ah.innerHTML = 'Ertani kutmang, <span class="rb-red">bugundan boshlang.</span>';
+      if (window.RonnaBody) RonnaBody.slogan = 'Kelajak sari birga.';
+    }
     try { sessionStorage.setItem('ronna-uy', location.pathname + location.search); } catch (e) {}   // service pages come back to this home
     // one stage: the chosen field shows its picture and what AI marks on it; changes by itself until the visitor chooses
     var B = [].slice.call(ai.querySelectorAll('.yn-l button')), K = [].slice.call(ai.querySelectorAll('.yn-k')), LI = ai.querySelector('.yn-l'), cp = ai.querySelector('figcaption p'), ca = ai.querySelector('figcaption a'), hz = 0, soat = 0, tanladi = RM;
