@@ -141,3 +141,7 @@ for i in os.listdir(f'{S}/yangi-xizmat'):
 P=f'{R}/eski/chang'; shutil.rmtree(P,ignore_errors=True); os.makedirs(f'{P}/_blocks')
 shutil.copy(f'{S}/chang/index.html',f'{P}/index.html')
 for a in ('chang/sahifa.js','_blocks/tur/ui.js','_blocks/tur/ui.css','_blocks/vizitka/qr.js','_blocks/chang/ikon2.js','_blocks/chang/qum.js','_blocks/chang/kit.js','_blocks/chang/kit.css'): shutil.copy(f'{S}/{a}',f'{P}/_blocks/')
+# aloqa: the contact page (owner, 2026-12-25): contacts, social pages, card, QR, form
+P=f'{R}/eski/aloqa'; shutil.rmtree(P,ignore_errors=True)
+for a in ('tur/ui.js','tur/ui.css','tur/tur.js','tur/tur.css','tur/matn.js','tur/ariza.js','yangi/sahifa.css','yangi/rejim.js','yangi/rejim.css','yangi/oyoq.js','yangi/oyoq.css','yangi/chang.js','yangi/royxat.js','yangi/aloqa.js','yangi/aloqa.css','chang/kit.css','chang/kit.js','chang/qum.js','chang/ikon2.js','vizitka/qr.js'): cp(f'{S}/_blocks/{a}',f'{P}/_blocks/{a}')
+cp(f'{S}/_ds/tokens.css',f'{P}/_ds/tokens.css'); shutil.copy(f'{S}/aloqa/index.html',f'{P}/index.html')
