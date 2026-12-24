@@ -46,7 +46,8 @@
   }
   function nuqta(X) { return '<nav class="vr-d" aria-label="Xizmatni tanlang">' + X.map(function (x, i) { return '<button type="button" data-go="' + i + '"><span>' + esc(x.nom) + '</span></button>'; }).join('') + '</nav>'; }
   // pictures near the middle live, only the middle one plays
-  function yaqin(L, i, kor, d) { L.forEach(function (J, k) { var u = Math.abs(k - i); if (kor && u <= d) J.bor(); else if (!kor || u > d + 1) J.yoq(); if (kor && k === i) { J.play(); if (J.t) J.t.yur(); } else { J.pause(); if (J.t) J.t.tox(); } }); }
+  function yaqin(L, i, kor, d) { L.forEach(function (J, k) { var u = Math.abs(k - i); if (window.RonnaChang && J.m) { var h3 = J.m.querySelector('h3'); if (kor && k === i) RonnaChang.yig(h3, 1); else RonnaChang.yash(h3, h3.classList.contains('chg') ? 500 : 0); }   // the name gathers from dust each time
+     if (kor && u <= d) J.bor(); else if (!kor || u > d + 1) J.yoq(); if (kor && k === i) { J.play(); if (J.t) J.t.yur(); } else { J.pause(); if (J.t) J.t.tox(); } }); }
   function sahna(R, X, cls) { R.innerHTML = '<div class="vr-tr"><div class="vr-pin ' + (cls || '') + '"></div></div>'; return R.querySelector('.vr-pin'); }
   function qur(R, X, P, o) {   // items with text + picture in a pinned stage
     var L = X.map(function (x, i) { var a = el('vr-i', '<div class="vr-r"></div><div class="vr-m">' + matn(x, i, o && o.max) + '</div>', 'article'); a.setAttribute('data-ton', TON[i % 6]); P.appendChild(a); var J = Jon(a.querySelector('.vr-r'), x, o); J.a = a; J.r = a.querySelector('.vr-r'); J.m = a.querySelector('.vr-m'); J.t = turlar(a, J, x); return J; });
