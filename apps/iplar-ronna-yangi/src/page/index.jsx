@@ -11,6 +11,7 @@ const steps = [
   { code: s2 },
   { src: './_blocks/catalog/catalog.js' },
   { src: './_blocks/ekran/block.js' },
+  { src: './_blocks/tur/ui.js' },
   { src: './_blocks/tur/tur.js' },
   { src: './_blocks/tur/matn.js' },
   { src: './_blocks/tur/uy.js' },
