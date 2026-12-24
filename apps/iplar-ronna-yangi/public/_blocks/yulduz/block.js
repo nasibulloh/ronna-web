@@ -27,15 +27,16 @@
     t.ox = r.left - s.left; t.oy = r.top - s.top; t.w = w; return P;
   }
   function word(el, cls, rot) { var s = document.createElement('span'); s.className = 'yz-t yz-off yz-' + cls; s.textContent = el.textContent; el.textContent = ''; el.appendChild(s); return { el: s, ln: el, cls: cls, rot: rot, st: 'hid', t: 0, i: 0, g: null }; }
-  function to(t, st) { t.st = st; t.t = 0; if (st === 'in' || st === 'out') { t.g = grains(t); if (!t.g) { t.st = st === 'in' ? 'show' : 'hid'; } } if (t.st === 'show') { t.el.classList.remove('yz-off'); t.el.classList.remove('yz-go'); void t.el.offsetWidth; t.el.classList.add('yz-go'); } if (t.st === 'out') t.el.classList.add('yz-off'); if (t.st === 'hid') t.el.classList.add('yz-off'); }
+  var CH = function (n, e) { if (window.RonnaChang && RonnaChang[n]) RonnaChang[n](e); };   // the settled word stays dust and glows
+  function to(t, st) { t.st = st; t.t = 0; if (st === 'out' || st === 'hid') CH('och', t.el); if (st === 'in' || st === 'out') { t.g = grains(t); if (!t.g) { t.st = st === 'in' ? 'show' : 'hid'; } } if (t.st === 'show') { t.el.classList.remove('yz-off'); t.el.classList.remove('yz-go'); void t.el.offsetWidth; t.el.classList.add('yz-go'); } if (t.st === 'out') t.el.classList.add('yz-off'); if (t.st === 'hid') t.el.classList.add('yz-off'); }
   function stepWord(t, dt, on) {
     if (RM) { t.el.classList.toggle('yz-off', false); return; }
     t.t += dt;
-    if (!on) { if (t.st !== 'hid') { t.st = 'hid'; t.el.classList.add('yz-off'); } return; }
+    if (!on) { if (t.st !== 'hid') { t.st = 'hid'; CH('och', t.el); t.el.classList.add('yz-off'); } return; }
     if (t.st === 'hid') { to(t, 'in'); return; }
     if (t.st === 'show') { if (t.t > 13 && !t.rot) { t.t = 0; t.el.classList.remove('yz-go'); void t.el.offsetWidth; t.el.classList.add('yz-go'); } if (t.rot && t.t > (t.i ? 5.6 : 7)) to(t, 'out'); return; }
     var D = t.st === 'in' ? 2.1 : 1.35, u = t.t / D, red = t.cls === 'r';
-    if (t.st === 'in' && u > .72) t.el.classList.remove('yz-off');
+    if (t.st === 'in' && u > .72 && t.el.classList.contains('yz-off')) { t.el.classList.remove('yz-off'); CH('yon', t.el); }
     if (u >= 1) { if (t.st === 'in') to(t, 'show'); else { t.i = (t.i + 1) % ROT.length; t.el.textContent = ROT[t.i]; to(t, 'in'); } return; }
     x.globalCompositeOperation = 'lighter'; var G = t.g, kk = t.yur ? .5 : 1; if (!G) return;
     if (t.yur) { var q1 = t.el.getBoundingClientRect(), q0 = stage.getBoundingClientRect(); t.ox = q1.left - q0.left; t.oy = q1.top - q0.top; }   // the word drifts with its stream: the dust follows it
@@ -63,10 +64,10 @@
     if (!stage) return; nowS = now / 1000; x.setTransform(pr, 0, 0, pr, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H); var PH = W < 701 || W < H;
     T.forEach(function (t) { var o = +t.ln.style.opacity || 0; stepWord(t, dt, o > (t.st === 'hid' ? (t.yur ? .3 : .72) : t.yur ? .01 : .12)); });
     if (PH) { cx = W / 2; cy = H * .29; }
-    lab.forEach(function (l) { var d = l.a, on = gate ? gate(l.i < 4 ? 0 : 1) : f >= d[0] && f < d[1]; l.o += ((on ? 1 : 0) - l.o) * (1 - Math.exp(-dt * (on ? 6 : 8))); if (!on && l.o < .02) { l.t = -1; l.wait = false; l.o = 0; l.el.style.opacity = 0; l.el.classList.remove('on'); return; }
+    lab.forEach(function (l) { var d = l.a, on = gate ? gate(l.i < 4 ? 0 : 1) : f >= d[0] && f < d[1]; l.o += ((on ? 1 : 0) - l.o) * (1 - Math.exp(-dt * (on ? 6 : 8))); if (!on && l.o < .02) { l.t = -1; l.wait = false; l.o = 0; l.el.style.opacity = 0; l.el.classList.remove('on'); if (l.ch) { l.ch = 0; CH('och', l.el); } return; }
       if (l.t < 0 && !l.wait) { l.t = -.001 - (d[0] < 0 ? 1.3 : .1) - (l.i % 4) * .42; l.t -= 0; l.wait = true; } if (l.wait) { l.t += dt; if (l.t >= 0) l.wait = false; else { l.t = Math.min(l.t, -1e-4); return; } } else l.t += dt;
       var kx = PH ? 1.15 : 1, X = cx + d[3] * W * kx + Math.sin(nowS * .37 + l.i * 1.9) * 7, Y = cy + d[4] * H * (PH ? .78 : 1) + Math.cos(nowS * .31 + l.i * 2.3) * 7 + (d[0] < 0 ? -f * 140 : (.4 - f) * 160) * (.6 + (l.i % 3) * .25), tx = l.w + Math.max(34, W * .034); if (pos) { X = pos[l.i][0] * W + Math.sin(nowS * .37 + l.i * 1.9) * 7; Y = pos[l.i][1] * H + Math.cos(nowS * .31 + l.i * 2.3) * 7; } if (X + tx > W - 14) X = W - 14 - tx; X = Math.max(26, X); if (PH) { var P4 = (gate ? [[.08, .115], [.36, .175], [.52, .29], [.1, .335]] : [[.08, .17], [.34, .245], [.5, .41], [.14, .49]])[l.i % 4]; X = Math.min(W - 14 - tx, Math.max(26, P4[0] * W + Math.sin(nowS * .37 + l.i * 1.9) * 5)); Y = P4[1] * H + Math.cos(nowS * .31 + l.i * 2.3) * 5; }
-      star(l, X, Y, l.o, sp); l.el.style.opacity = l.o.toFixed(3); l.el.style.transform = 'translate3d(' + (X + Math.max(24, W * .025)).toFixed(1) + 'px,' + Y.toFixed(1) + 'px,0) translateY(-50%) scale(' + (1 + sp * .1).toFixed(3) + ')'; if (l.t > .42) l.el.classList.add('on'); });
+      star(l, X, Y, l.o, sp); l.el.style.opacity = l.o.toFixed(3); l.el.style.transform = 'translate3d(' + (X + Math.max(24, W * .025)).toFixed(1) + 'px,' + Y.toFixed(1) + 'px,0) translateY(-50%) scale(' + (1 + sp * .1).toFixed(3) + ')'; if (l.t > .42) l.el.classList.add('on'); if (l.t > 1.5 && !l.ch) { l.ch = 1; CH('yon', l.el); } });
     x.globalAlpha = 1;
   }
   function init() {
