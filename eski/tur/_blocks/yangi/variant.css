@@ -54,3 +54,5 @@
 /* a free-standing screen fills its place; only framed ones keep a margin */
 :is(.vr-varaq,.vr-almash,.vr-chuqur,.vr-kino,.vr-ustun,.vr-rang,.vr-lenta) .vr-r[data-t=ek]{--ryr:0px}.vr-devor .vr-r{--ryr:7% 7% -14%}
 @media (max-width:900px){:is(.vr-varaq,.vr-almash,.vr-chuqur,.vr-kino,.vr-ustun,.vr-rang,.vr-lenta) .vr-r[data-t=ek]{--ryr:0 5% 0 0}}
+
+@media (min-width:901px){.vr-kino h3.uzun{font-size:clamp(38px,4.5vw,84px)}}
