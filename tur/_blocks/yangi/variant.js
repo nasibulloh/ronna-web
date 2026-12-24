@@ -79,7 +79,9 @@
   Y.variant = function (sec, n) {
     var v = Y.V[n - 1]; if (!v) return; var R = el('vr vr-' + (RM ? 'rang' : v[0])), X = Y.X.slice(); sec.hidden = true; sec.style.display = 'none'; sec.removeAttribute('id');
     var W = el('vr-sec', '<header class="vr-h"><h2>Xizmatlar</h2><p>Birini tanlang, ichida qanday ishlashini ko\'ring.</p></header>', 'section'); W.id = 'xizmatlar'; W.setAttribute('aria-label', 'Xizmatlar'); W.appendChild(R); sec.parentNode.insertBefore(W, sec.nextSibling);
+    if (v[0] === 'kino') X.sort(function (a, b) { return (b.id === 'ai') - (a.id === 'ai'); });   // AI comes first there: keep the same order for W.go
     var go = F[RM ? 'rang' : v[0]](R, X); W.go = function (id) { var i = X.map(function (x) { return x.id; }).indexOf(id); if (i >= 0 && go) go(i, true); };
+    [].forEach.call(W.querySelectorAll('h3'), function (h) { if (h.textContent.split(/[\s-]/).some(function (w) { return w.length > 13; })) h.classList.add('uzun'); });   // one long word must not reach the screen beside it
     // the bar to compare: only on variants
     if (Y.vn) return W;
     var L = function (k) { return '?v=' + k + '#xizmatlar'; }, b = el('vr-bar', '<a href="' + L(n === 1 ? 12 : n - 1) + '" aria-label="Oldingi variant">←</a><b>' + n + '. ' + v[1] + '</b><a href="' + L(n === 12 ? 1 : n + 1) + '" aria-label="Keyingi variant">→</a><a class="vr-hm" href="' + (/\/ronna-web\//.test(location.pathname) ? '../variantlar/' : '/variantlar-xizmat/') + '">Hammasi</a>', 'nav'); b.setAttribute('aria-label', 'Variantlar'); document.body.appendChild(b); return W;
