@@ -1,6 +1,6 @@
 # Ronna website
 
-Live: https://nasibulloh.github.io/ronna-web/
+Live: https://ronna-team.github.io/ronna-web/
 
 The website of Ronna, a full-cycle IT company. The interface language is Uzbek.
 

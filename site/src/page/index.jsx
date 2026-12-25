@@ -37,4 +37,4 @@ export default function Home() {
   return <Scene markup={markup} steps={steps} />;
 }
 
-start(<Home />);
+(window.RonnaCss || Promise.resolve()).then(() => start(<Home />));   // the styles first: the page measures itself
