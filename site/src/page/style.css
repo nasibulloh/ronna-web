@@ -18,12 +18,6 @@ button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--red2);outline-offset:3px}
 
 /* ---------- loader ---------- */
-#boot{position:fixed;inset:0;z-index:200;background:var(--bg);color:var(--dim);display:flex;align-items:flex-end;padding:7vh var(--pad);font-family:var(--sans);font-size:16px;transition:opacity .7s var(--ease),visibility .7s}
-#boot.done{opacity:0;visibility:hidden}
-#boot pre{font-family:inherit;line-height:1.9;white-space:pre-wrap}
-#boot .ok{color:var(--red2)}
-#boot .bar{display:block;margin-top:14px;width:min(420px,80vw);height:2px;background:var(--line);position:relative;overflow:hidden}
-#boot .bar i{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform .3s linear}
 
 /* ---------- nav ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:60;padding:18px var(--pad);pointer-events:none}
