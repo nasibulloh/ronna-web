@@ -23,6 +23,7 @@ const steps = [
   { src: './_blocks/pages/color-mode.js' },
   { src: './_blocks/pages/service-variants.js' },
   { src: './_blocks/service-rooms/block.js' },
+  { src: './_blocks/pages/products.js' },
   { src: './_blocks/pages/home.js' },
   { src: './_blocks/pages/footer.js' },
   { src: './_blocks/dust/grains.js' },
