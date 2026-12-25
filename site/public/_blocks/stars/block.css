@@ -34,3 +34,8 @@
 @media (prefers-reduced-motion:reduce){.yz-f *,.yz-f *::before,.yz-t{animation:none!important}}
 /* a soft shade under a star label: the glowing dust stays readable on a bright stream */
 .yz-l::before{content:"";position:absolute;z-index:-1;inset:-12px -20px;background:radial-gradient(closest-side,rgba(5,5,6,.72) 40%,rgba(5,5,6,.4) 70%,transparent)}
+/* ---------- light look of the opening: the same dust as ink on paper ---------- */
+#story[data-theme=light] #yz-cv{filter:invert(1) hue-rotate(180deg) saturate(2.2) brightness(.9)}
+#story[data-theme=light] .yz-t.yz-w{--a:#0B0B0C;--g:#E10014}#story[data-theme=light] .yz-t.yz-r{--a:#E10014;--g:#FF7A4A}#story[data-theme=light] .yz-t.yz-d{--a:#5E5B57}
+#story[data-theme=light] .yz-l{color:#0B0B0C;text-shadow:0 0 5px #F2F1EE,0 0 14px #F2F1EE,0 0 26px #F2F1EE}
+#story[data-theme=light] .yz-l::before{background:radial-gradient(closest-side,rgba(242,241,238,.9) 45%,rgba(242,241,238,.6) 70%,transparent)}
