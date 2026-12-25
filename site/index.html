@@ -53,24 +53,16 @@ window.__rbRetry = function (el) {
 <script vite-ignore src="./_blocks/shared/theme.js"></script>
 <script vite-ignore src="./_blocks/shared/copy.js"></script>
 <style>
-/* The opening loader: the name stands there dim, the red line lights up, the light runs through the letters once and the page is open. It never waits for its own animation longer than .7s */
-#boot{position:fixed;inset:0;z-index:200;display:grid;place-content:center;background:#050506;color:#F2F1EE;transition:opacity .38s ease,visibility .38s;animation:boot-off .4s 12s forwards}
-#boot.done{opacity:0;visibility:hidden}
-#boot svg{display:block;width:min(330px,60vw);height:auto;overflow:visible;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-#boot.done svg{transform:scale(1.07)}
-#boot .boot-dim{opacity:.13}
-#boot .boot-line{fill:#E10014;opacity:.25;animation:boot-line .3s ease-out forwards,boot-glow 1.3s .75s ease-in-out infinite}
-#boot .boot-lit{animation:boot-run .5s .12s cubic-bezier(.5,0,.3,1) both}
-@keyframes boot-line{40%{opacity:1;filter:drop-shadow(0 0 20px #FF1A2C)}to{opacity:1;filter:drop-shadow(0 0 7px #E10014)}}
-@keyframes boot-run{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
-#boot .boot-lit{-webkit-mask:linear-gradient(100deg,#000 45%,transparent 55%) 0 0/220% 100%;mask:linear-gradient(100deg,#000 45%,transparent 55%) 0 0/220% 100%}
-@keyframes boot-glow{50%{filter:drop-shadow(0 0 18px #FF1A2C)}}@keyframes boot-off{to{opacity:0;visibility:hidden}}
-#boot>div{display:grid}#boot>div>svg{grid-area:1/1}
-@media (prefers-reduced-motion:reduce){#boot .boot-line,#boot .boot-lit{animation:none;opacity:1}}
+/* The opening loader: drawn by src/page/boot.js, put into this page when it is built. The plain logo stands only where it cannot run */
+#boot{position:fixed;inset:0;z-index:200;display:grid;place-content:center;background:#050506;color:#F2F1EE;transition:opacity .55s ease,visibility .55s;animation:boot-off .4s 12s forwards}
+#boot.done{opacity:0;visibility:hidden}#boot canvas{position:absolute;inset:0;width:100%;height:100%}
+#boot svg{display:none;width:min(330px,60vw);height:auto}#boot.oddiy svg{display:block}@keyframes boot-off{to{opacity:0;visibility:hidden}}
+.boot-bar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50%;z-index:300;display:grid;gap:8px;justify-items:center;padding:12px 14px;border-radius:26px;background:rgba(11,11,12,.92);color:#fff;box-shadow:0 0 0 1px #3b3b40;font:600 15px/1.2 Manrope,system-ui,sans-serif;white-space:nowrap}.boot-bar div{display:flex;gap:4px}.boot-bar a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#fff;text-decoration:none}.boot-bar a:hover{background:#2a2a2e}.boot-bar a[aria-current]{background:#E10014}
 </style>
 </head>
 <body class="rn">
-<div id="boot" data-theme="dark" role="status" aria-label="Yuklanmoqda"><div><svg class="boot-dim" viewBox="0 0 480 120" aria-hidden="true"><g style="fill:#F2F1EE"><path d="M21 0H58A34 34 0 0 1 58 68H21V46H58A12 12 0 0 0 58 22H21Z"/><path d="M50 60H76L104 120H76Z"/></g><g fill="none" style="stroke:#F2F1EE" stroke-width="15"><circle cx="168" cy="78" r="34.5"/><path d="M235.5 120V36M235.5 69A25.5 25.5 0 0 1 286.5 69V120"/><path d="M319.5 120V36M319.5 69A25.5 25.5 0 0 1 370.5 69V120"/><circle cx="438" cy="78" r="34.5"/><path d="M472.5 36V120"/></g></svg><svg class="boot-lit" viewBox="0 0 480 120" aria-hidden="true"><g style="fill:#F2F1EE"><path d="M21 0H58A34 34 0 0 1 58 68H21V46H58A12 12 0 0 0 58 22H21Z"/><path d="M50 60H76L104 120H76Z"/></g><g fill="none" style="stroke:#F2F1EE" stroke-width="15"><circle cx="168" cy="78" r="34.5"/><path d="M235.5 120V36M235.5 69A25.5 25.5 0 0 1 286.5 69V120"/><path d="M319.5 120V36M319.5 69A25.5 25.5 0 0 1 370.5 69V120"/><circle cx="438" cy="78" r="34.5"/><path d="M472.5 36V120"/></g></svg><svg viewBox="0 0 480 120" aria-hidden="true"><rect class="boot-line" width="12" height="120"/></svg></div></div>
+<div id="boot" data-theme="dark" role="status" aria-label="Yuklanmoqda"><svg viewBox="0 0 480 120" aria-hidden="true"><rect width="12" height="120" fill="#E10014"/><g fill="#F2F1EE"><path d="M21 0H58A34 34 0 0 1 58 68H21V46H58A12 12 0 0 0 58 22H21Z"/><path d="M50 60H76L104 120H76Z"/></g><g fill="none" stroke="#F2F1EE" stroke-width="15"><circle cx="168" cy="78" r="34.5"/><path d="M235.5 120V36M235.5 69A25.5 25.5 0 0 1 286.5 69V120"/><path d="M319.5 120V36M319.5 69A25.5 25.5 0 0 1 370.5 69V120"/><circle cx="438" cy="78" r="34.5"/><path d="M472.5 36V120"/></g></svg></div>
+<!--boot-->
 <div id="root" style="display:contents"></div>
 <script type="module" src="/src/page/index.jsx"></script>
 </body>

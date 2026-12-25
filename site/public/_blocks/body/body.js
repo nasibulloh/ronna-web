@@ -28,13 +28,14 @@
 
   /* ---------------- loading (each file once, one retry) ---------------- */
   var jobs = {};
+  var VER = function (u) { var k = u.split('/_blocks/')[1], m = window.RonnaV; return m && m[k] ? u + '?v=' + m[k] : u; };   // the content mark that stamp.py writes into the page
   function loadJS(p, has) {
     if (has && has()) return Promise.resolve(true);
     if (jobs[p]) return jobs[p];
     return (jobs[p] = new Promise(function (res) {
       var tries = 0;
       (function go() {
-        var s = document.createElement('script'); s.src = new URL(p, BASE).href + (tries ? '?r=1' : ''); s.async = false;
+        var s = document.createElement('script'); s.src = VER(new URL(p, BASE).href); if (tries) s.src += (/\?/.test(s.src) ? '&' : '?') + 'r=1'; s.async = false;
         s.onload = function () { res(true); };
         s.onerror = function () { s.remove(); if (tries++ < 1) setTimeout(go, 600); else { console.warn('RonnaBody: could not load', p); res(false); } };
         document.head.appendChild(s);
@@ -42,7 +43,7 @@
     }));
   }
   function loadCSS(p) {
-    var u = new URL(p, BASE).href;
+    var u = VER(new URL(p, BASE).href);
     if ([].some.call(document.querySelectorAll('link[rel=stylesheet]'), function (l) { return l.href === u; })) return;
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; document.head.appendChild(l);
   }

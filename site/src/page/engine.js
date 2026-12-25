@@ -219,7 +219,7 @@ void main(){
 }`;
 
 
-const cv = document.getElementById('cv'), stage = document.getElementById('stage'), story = document.getElementById('story'), boot = document.getElementById('boot'), bootDone = () => boot && setTimeout(() => boot.classList.add('done'), Math.max(0, 700 - performance.now()));
+const cv = document.getElementById('cv'), stage = document.getElementById('stage'), story = document.getElementById('story'), boot = document.getElementById('boot'), bootDone = () => window.RonnaBoot && RonnaBoot.done();
 let renderer; try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' }); } catch (e) { document.documentElement.classList.add('no-gl'); bootDone(); throw e; }
 let q01 = 1; const DPR = Math.min(devicePixelRatio || 1, 1.5);
 renderer.setClearColor(0x000000, 1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
@@ -389,7 +389,7 @@ function zones() { const B = stage.getBoundingClientRect(); for (const S of STG)
   S.el.querySelectorAll('h1,h2,.sub').forEach(e => { rg.selectNodeContents(e); for (const r of rg.getClientRects()) { if (r.width < 2) continue; x0 = Math.min(x0, r.left); x1 = Math.max(x1, r.right); y0 = Math.min(y0, r.top); y1 = Math.max(y1, r.bottom); } }); S.lns.forEach((l, i) => l.style.transform = keep[i]);
   S.z = [((x0 + x1) / 2 - B.left) / B.width * 2 - 1, 1 - ((y0 + y1) / 2 - B.top) / B.height * 2, (x1 - x0) / B.width + .02, (y1 - y0) / B.height + .03]; } }
 let t0 = 0;
-function words(f, now) { let zk = 0; if (!t0) t0 = now; const intro = RM ? 1 : cl((now - t0) / 1500);
+function words(f, now) { let zk = 0; if (!t0 || (window.RonnaBoot && !RonnaBoot.open)) t0 = now; const intro = RM ? 1 : cl((now - t0) / 1500);
   for (const S of STG) { const [a, b, c, d] = S.w, e = a < 0 ? intro : cl((f - a) / (b - a)), x = cl((f - c) / (d - c)), key = e.toFixed(3) + x.toFixed(3); { const o = Math.min(1, e * 1.6) * (1 - x); if (o > zk && S.z) { zk = o; ribbonMat.uniforms.uZone.value.set(...S.z); } } if (key === S.key) continue; S.key = key; let any = false;
     S.lns.forEach((ln, i) => { const [t, o] = line(S.fx, i, S.lns.length, e, x); ln.style.opacity = o.toFixed(3); ln.style.transform = t; if (o > .01) any = true; }); if (any !== S.vis) { S.vis = any; S.el.style.visibility = any ? 'visible' : 'hidden'; } S.el.classList.toggle('live', any && e > .9 && x < .1); } ribbonMat.uniforms.uZk.value = zk * (f > .8 ? .0 : 1); }
 

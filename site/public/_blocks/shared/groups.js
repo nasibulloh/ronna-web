@@ -188,13 +188,14 @@
   function refreshAll() { liveMedia.slice().forEach(function (m) { m.refresh(); }); }
   /* scene libraries: scenes.js + the AI pack (scenes-ai.js) next to this file, loaded once if a page has not included them */
   var BASE = (document.currentScript && document.currentScript.src) || (location.origin + '/_blocks/shared/groups.js');
+  var VER = function (u) { var k = u.split('/_blocks/')[1], m = window.RonnaV; return m && m[k] ? u + '?v=' + m[k] : u; };   // the content mark that stamp.py writes into the page
   function addJS(rel, cb) {
-    var u = new URL(rel, BASE).href;
+    var u = VER(new URL(rel, BASE).href);
     if ([].some.call(document.scripts, function (s) { return s.src === u; })) { if (cb) cb(); return; }
     var s = document.createElement('script'); s.src = u; s.async = false; if (cb) s.onload = cb; document.head.appendChild(s);
   }
   function addCSS(rel) {
-    var u = new URL(rel, BASE).href;
+    var u = VER(new URL(rel, BASE).href);
     if ([].some.call(document.querySelectorAll('link[rel=stylesheet]'), function (l) { return l.href === u; })) return;
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = u; document.head.appendChild(l);
   }

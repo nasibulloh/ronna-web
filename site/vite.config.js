@@ -16,4 +16,7 @@ const preloadOpening = {
   }
 };
 
-export default defineConfig({ base: '/ronna-web/', plugins: [react(), preloadOpening], build: { chunkSizeWarningLimit: 900 } });
+/* The loader stands in the page itself: it must not wait for another file. */
+const bootInline = { name: 'boot-inline', transformIndexHtml: { order: 'pre', handler: html => html.replace('<!--boot-->', () => '<script>' + readFileSync(new URL('./src/page/boot.js', import.meta.url), 'utf8') + '</script>') } };
+
+export default defineConfig({ base: '/ronna-web/', plugins: [react(), bootInline, preloadOpening], build: { chunkSizeWarningLimit: 900 } });
