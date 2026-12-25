@@ -18,8 +18,8 @@
     T.ariza.mount(el.querySelector('#ariza'), ['Aloqa']); K.hammasi(H); window.RonnaChang.yig(H.querySelector('h1')); window.RonnaChang.sozlar(H);
     // the card: warm white (the black one was lost on the black page, owner 2026-12-25), the name in black and red dust
     var KUM = '#121012', QIZ = '#E10014';
-    Q.chiz(H.querySelector('.old'), function (g, w, h) { var L = w * .66; Q.logo(g, (w - L) / 2, (h - L / 4) / 2, L / 4, { R: QIZ, A: KUM }); Q.sochil(g, w, h, .62, 1.2); }, { n: 26000, yig: 1, oq: 1, nur: .22, asos: .1 });
-    Q.chiz(H.querySelector('.orqa'), function (g, w, h) { Q.logo(g, w * .79, h * .11, h * .25, { R: QIZ, A: KUM, tur: 'belgi' }); }, { n: 9000, oq: 1, nur: .22, asos: .1 });
+    Q.chiz(H.querySelector('.old'), function (g, w, h) { var L = w * .66; Q.logo(g, (w - L) / 2, (h - L / 4) / 2, L / 4, { R: QIZ, A: KUM }); Q.sochil(g, w, h, .62, 1.2); }, { n: 26000, yig: 1, oq: 1, nur: 0, tiniq: .9 });
+    Q.chiz(H.querySelector('.orqa'), function (g, w, h) { Q.logo(g, w * .79, h * .11, h * .25, { R: QIZ, A: KUM, tur: 'belgi' }); }, { n: 9000, oq: 1, nur: 0, tiniq: .9 });
     function mavzu() { H.classList.toggle('oq', D.getAttribute('data-theme') !== 'dark'); } mavzu(); new MutationObserver(mavzu).observe(D, { attributes: true, attributeFilter: ['data-theme'] });
     H.addEventListener('click', function (e) { var b = e.target.closest('[data-nus]'); if (!b) return; var s = b.dataset.nus; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { K.toast({ tur: 'yaxshi', nom: 'Nusxalandi', matn: s, ms: 2400 }); }, function () { K.toast({ tur: 'malumot', nom: s, matn: "Nusxa olinmadi, qo'lda ko'chirib oling.", ms: 3600 }); }); });
     // a contact card for the phone book; no mail in it

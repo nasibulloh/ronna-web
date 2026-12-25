@@ -50,7 +50,7 @@ html[data-theme=dark] :is(.a-f,.tu-ar) form{background:radial-gradient(110% 70% 
 
 /* ---- living texts (owner, 2026-12-25): every plain line is made of the same silver stars as the big Ronna (tiles from chang.js, two layers: a still one and one that drifts, so the letters sparkle); a spark of the sun walks from word to word with a short red tail (s-z) ---- */
 :root,#story{--xon:var(--dx);--ron:var(--dr);--no:#F4EFEB;--n1:#FFE3C4;--n2:#FF3A36;--n3:#A80A1E;--don:var(--dqy),var(--dq);--s1:#FFF3E0;--s2:#FF6A48;--s3:#FF2B36;--sn:rgba(255,196,130,.95);--sq:rgba(255,40,40,.75)}
-html[data-theme=light],html[data-theme=light] #story{--xon:var(--dox);--ron:var(--dor);--no:#0B0B0C;--n1:#7A1A20;--n2:#E10014;--n3:#5A0410;--don:var(--doy),var(--do);--s1:#FF6A1E;--s2:#F0201E;--s3:#C40012;--sn:rgba(255,130,40,.55);--sq:rgba(225,0,20,.3)}
+html[data-theme=light],html[data-theme=light] #story{--xon:var(--dox);--ron:var(--dor);--no:#0B0B0C;--n1:#7A1A20;--n2:#E10014;--n3:#5A0410;--don:var(--doy),var(--do);--s1:#FF6A1E;--s2:#F0201E;--s3:#C40012;--sn:transparent;--sq:transparent;--sb:currentColor}
 @keyframes nt-qat{0%{background-position:100% 0}22%,100%{background-position:0 0}}
 @keyframes yulduz{to{background-position:128px -256px,0 0}}
 @keyframes s-z{0%,26%,to{-webkit-text-fill-color:var(--sb,transparent);text-shadow:0 0 0 transparent}5%{-webkit-text-fill-color:var(--s1);text-shadow:0 0 18px var(--sn),0 0 4px var(--sn)}11%{-webkit-text-fill-color:var(--s2);text-shadow:0 0 16px var(--sq)}18%{-webkit-text-fill-color:var(--s3);text-shadow:0 0 10px var(--sq)}}
@@ -65,3 +65,9 @@ s-z{animation:s-z 5s calc(.4s + var(--i)*.13s) linear infinite}:is(a,button):hov
 .yx .yx-r button[aria-pressed=true],.rn-nav__links a[aria-current],.yx-y span::before{-webkit-text-fill-color:currentColor}.yx-y span::before{opacity:1;color:var(--xira)}
 @media (hover:hover){:is(.yx-y a,.yx-r button,.oy-q a,.oy-p a:not(.oy-l),.rn-nav__links a,.tu-top summary,.a-l a):hover{-webkit-text-fill-color:currentColor;--sb:currentColor}}
 @media (prefers-reduced-motion:reduce){.yx-y,.yx-gr,.oy-q a,.oy-p p,.oy-p a:not(.oy-l),.rn-nav__links a,.tu-top summary,.a-l a,.tu-key small,.oy h3,.yx .yx-r button{-webkit-text-fill-color:currentColor;background-image:none}}
+/* on paper every small text is plain solid ink, drawn by the browser itself, so it is sharp; only the spark still walks through the words (owner, 2026-12-25: "the texts must be right too, everywhere") */
+html[data-theme=light] :is(.yx-y,.yx-gr,.oy-q a,.oy-p p,.oy-p a:not(.oy-l),.rn-nav__links a,.tu-top summary,.a-l a,.tu-key small,.oy h3,.yx .yx-r button,.stg .sub,.vr-tm .vr-g,.tm-s,.vr-h p,.a-l>p,.tu-amt p,.yx-g,.yx-p,.yx-u li,.tu-key a>span:not(.chg-q)){-webkit-text-fill-color:currentColor!important;background-image:none!important;animation:none!important}
+@keyframes s-z-o{0%,13%,to{-webkit-text-fill-color:currentColor}4%,8%{-webkit-text-fill-color:#E10014}}html[data-theme=light] s-z{animation-name:s-z-o}
+/* on paper: no coloured haze behind words, and the dust in a button steps back behind its label */
+html[data-theme=light] :is(.yx .yx-u h3,.yx .yx-u .ber h3){text-shadow:none!important}
+html[data-theme=light] :is(.vr-b,.rn-btn--primary,.rn-btn--outline,.rn-btn--secondary,.tu-b,:is(.a-f,.tu-ar) .u-t[type=submit])::before,html[data-theme=light] :is(.vr-b,.rn-btn--primary,.rn-btn--outline,.rn-btn--secondary,.tu-b,:is(.a-f,.tu-ar) .u-t[type=submit])::after{opacity:.42}
