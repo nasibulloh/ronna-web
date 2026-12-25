@@ -1,8 +1,8 @@
-/* Ronna block: qosh. See qosh.css. Needs chang/qum.js for the logo. window.RonnaR(class) gives the waiting R */
+/* Ronna block: qosh. See qosh.css. Needs chang/qum.js for the logo. window.RonnaR() gives the waiting R */
 (function () {
   'use strict';
   var D = document, H = D.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.RonnaR = function (c) { return '<svg class="qs-r ' + (c || '') + '" viewBox="0 0 104 120" aria-hidden="true"><rect width="12" height="120"/><path class="b" pathLength="100" d="M21 11H58A23 23 0 0 1 58 57H21"/><path class="c" d="M50 60H76L104 120H76Z"/></svg>'; };
+  window.RonnaR = function () { return '<svg class="qs-r" viewBox="0 0 104 124" aria-hidden="true"><path pathLength="100" d="M6 118V11H58A23 23 0 0 1 58 57H24H58L87 118"/><path class="y" pathLength="100" d="M6 118V11H58A23 23 0 0 1 58 57H24H58L87 118"/><path class="y" pathLength="100" d="M6 118V11H58A23 23 0 0 1 58 57H24H58L87 118"/><path class="y" pathLength="100" d="M6 118V11H58A23 23 0 0 1 58 57H24H58L87 118"/></svg>'; };
   /* the logo in the bar as dust. It is small, so the grains are fine, dense and stand on a faint sharp copy: the word stays readable. ?logo=oddiy keeps the plain one */
   function chang(a) {
     var s = a.querySelector('svg'), Q = window.RonnaQum; if (!s || !Q) return; a.classList.add('qs-l'); var w = s.getBoundingClientRect().width, h = s.getBoundingClientRect().height; if (!w || !h) return;
