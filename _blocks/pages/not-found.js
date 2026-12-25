@@ -15,5 +15,7 @@
   function hol() { cancelAnimationFrame(raf); raf = 0; t0 = 0; if (!RM && !document.hidden) raf = requestAnimationFrame(yur); }
   E.addEventListener('pointermove', function (e) { var b = E.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; }); ['pointerleave', 'pointerup', 'pointercancel'].forEach(function (n) { E.addEventListener(n, function () { mx = my = -999; }); });
   Promise.race([document.fonts.load('700 100px Manrope', '4'), new Promise(function (r) { setTimeout(r, 2000); })]).catch(function () { }).then(function () { tayyor(1); hol(); new ResizeObserver(function () { if (Math.abs(E.clientWidth - w) > 1 || Math.abs(E.clientHeight - h) > 40) tayyor(); }).observe(E); });
+  // the heading, the words and the drifting dust are the ones of the whole site
+  var M = document.querySelector('.xt main'), C = window.RonnaChang; C.oqim(M); C.yig(M.querySelector('h1')); C.sozlar(M);
   document.addEventListener('ronna:theme', function () { tayyor(); }); document.addEventListener('visibilitychange', hol);
 })();
