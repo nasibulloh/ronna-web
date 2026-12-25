@@ -2,13 +2,11 @@
 
 Jonli manzil: https://nasibulloh.github.io/ronna-web/
 
-- `apps/iplar-ronna-yangi`: bosh sahifa (React, Vite).
-- `eski/yangi-xizmat`: xizmatlar sahifalari, `eski/aloqa`: aloqa sahifasi.
-- Qolgan `eski/*` (vizitka tanlovlari, chang to'plami): faqat manba, saytga chiqmaydi.
+- `sayt/`: butun sayt, bitta ilova (React, Vite). Bosh sahifa `sayt/src/page`, xizmatlar `sayt/public/xizmat`, aloqa `sayt/public/aloqa`, xato manzil sahifasi `sayt/public/404.html`, umumiy qismlar `sayt/public/_blocks`.
 - `gh-pages` shoxi: yig'ilgan sayt.
 
         npm install
-        npm run dev -w ronna-iplar-ronna-yangi
-        sh yigish.sh
+        npm run dev
+        npm run build
 
 Aloqa ma'lumotlari namuna. Ariza shakli hali hech qayerga yuborilmaydi.

@@ -1,6 +1,0 @@
-@import url("../jonli-vizitka/j.css");
-#G{display:grid;grid-template-columns:1fr 1fr;gap:44px 56px;margin-top:48px}#G p{margin:0 0 -6px 12px;font-size:20px;font-weight:700;letter-spacing:-.02em}#G small{display:block;margin:-6px 12px 0;font-size:16px;line-height:1.45;color:#C9C9CE}
-.kr{position:absolute;right:4cqw;top:3cqw;width:25cqw;height:27cqw;overflow:hidden;-webkit-mask:radial-gradient(closest-side,#000 70%,transparent);mask:radial-gradient(closest-side,#000 70%,transparent)}
-.rk-seen .lp{animation:lp 3.6s calc(var(--i)*.16s) ease-in-out infinite}@keyframes lp{0%,60%,100%{opacity:1}28%{opacity:.45}}
-.rk-seen .tn{animation:tn 3.4s calc(var(--i)*.22s) ease-in-out infinite}@keyframes tn{0%,55%,100%{opacity:1}22%{opacity:.35}}
-@media(max-width:820px){#G{grid-template-columns:1fr;gap:34px}}@media(prefers-reduced-motion:reduce){.lp,.tn{animation:none!important}}
