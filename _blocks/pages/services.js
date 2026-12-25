@@ -34,6 +34,8 @@
       ["SEO", "Saytingizni Google va Yandex qidiruviga moslaymiz.", ['ek', 'n-mkt'], 'SEO va reklama'],
       ["Xaritada ko'rinish", "Google va Yandex xaritada manzil, ish vaqti va fikrlar to'g'ri turadi.", ['ek', 'n-xarita']],
       ["Target reklama", "E'lon aynan sizga mos odamlarga ko'rsatiladi.", ['ek', 'n-mkt']],
+      ["Qidiruv reklamasi", "Mijoz xizmatingizni qidirgan paytda e'loningiz chiqadi.", ['ek', 'n-mkt']],
+      ["Marketing strategiyasi", "Kimga, qayerda va nima bilan chiqish oldindan aniq bo'ladi.", ['ek', 'n-mkt'], 'Strategiya va kontent'],
       ["Kontent va video", "Matn, surat, dizayn va video bitta jamoada tayyorlanadi.", ['ek', 'h-dizayn']]] },
     { id: 'uy', slug: 'home-design', y: 1, nom: 'Uy dizayni', gap: "Xona, uy va hovli qurilishdan oldin 3D da ko'rinadi.", uy: ['uiux', 2], af: 'uy', ich: [
       ['Interyer', "Xona, mebel va ranglar ta'mirdan oldin ko'rinadi.", ['tur', 'uiux', 2]],
