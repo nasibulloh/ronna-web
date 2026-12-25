@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef } from 'react';
 /* One design page. React owns the page; the animation engine is started once its markup is in the document. */
 const addScript = step => new Promise((done, fail) => {
   const s = document.createElement('script');
-  if (step.src) { s.src = new URL(step.src, location.href).href; s.async = false; s.onload = done; s.onerror = () => fail(new Error('Yuklanmadi: ' + s.src)); document.head.append(s); }
+  if (step.src) { s.src = new URL(step.src, location.href).href; s.async = false; s.onload = done; s.onerror = () => fail(new Error('Failed to load: ' + s.src)); document.head.append(s); }
   else { s.textContent = step.code; document.head.append(s); done(); }
 });
 
@@ -32,8 +32,7 @@ export default function Scene({ markup, steps }) {
       if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
       if (window.RonnaTheme) window.RonnaTheme.refresh();   // theme.js ran before React: give its button an icon now
       const flush = lateEvents();
-      try { const boot = document.getElementById('boot'); let n = 0;
-        for (const s of steps) { await (s.load ? s.load() : addScript(s)); boot?.style.setProperty('--p', ++n / steps.length); } } finally { flush(); }
+      try { for (const s of steps) await (s.load ? s.load() : addScript(s)); } finally { flush(); }
     })().catch(e => console.error(e));
   }, [steps]);
   return <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: markup }} />;

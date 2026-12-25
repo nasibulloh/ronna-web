@@ -219,7 +219,7 @@ void main(){
 }`;
 
 
-const cv = document.getElementById('cv'), stage = document.getElementById('stage'), story = document.getElementById('story'), boot = document.getElementById('boot'), bootDone = () => boot && setTimeout(() => boot.classList.add('done'), Math.max(0, 1750 - performance.now()));   // the name has opened by then
+const cv = document.getElementById('cv'), stage = document.getElementById('stage'), story = document.getElementById('story'), boot = document.getElementById('boot'), bootDone = () => boot && setTimeout(() => boot.classList.add('done'), Math.max(0, 700 - performance.now()));
 let renderer; try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' }); } catch (e) { document.documentElement.classList.add('no-gl'); bootDone(); throw e; }
 let q01 = 1; const DPR = Math.min(devicePixelRatio || 1, 1.5);
 renderer.setClearColor(0x000000, 1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
