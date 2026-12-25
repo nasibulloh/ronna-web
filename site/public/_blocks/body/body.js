@@ -243,7 +243,7 @@
           '</div>' +
         '</div>' +
         '<form class="rb-form rb-rv" novalidate>' +
-          '<div class="rb-form__h"><h3 class="rb-form__t">Loyiha arizasi</h3></div>' +
+          '<div class="rb-form__h"><h3 class="rb-form__t">Biz bilan bog\'laning</h3></div>' +
           '<div class="rb-form__row">' +
             '<label class="rn-field"><span class="rn-label">Ismingiz</span><input class="rn-input" name="ism" autocomplete="name" required placeholder="Masalan, Aziz"><span class="rn-hint rn-hint--error" hidden>Ismingizni yozing.</span></label>' +
             '<label class="rn-field"><span class="rn-label">Telefon yoki Telegram</span><input class="rn-input" name="aloqa" autocomplete="tel" required placeholder="+998 90 123 45 67"><span class="rn-hint rn-hint--error" hidden>Telefon raqam yoki Telegram nomini yozing.</span></label>' +

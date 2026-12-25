@@ -1,9 +1,9 @@
-/* Ronna block: pages/services (owner's yes, 2026-12-24): eleven services: our main work (web, mobile, ERP and CRM; HRM was removed 2026-12-25) comes first under its own name. The only source for the new home and for /services/<slug>/.
+/* Ronna block: pages/services (owner's yes, 2026-12-24): twelve services (digital marketing added 2026-12-25): our main work (web, mobile, ERP and CRM; HRM was removed 2026-12-25) comes first under its own name. The only source for the new home and for /services/<slug>/.
    ich: [name, one plain sentence, view]; view = ['tur', drawing, product, step?] (../tur) or ['ek', scene] (../ekran). Load after service-types/texts.js and service-types/home-scene.js, before xona/block.js. */
 (function () {
   'use strict';
   var T = window.RonnaTur, Y = window.RonnaYangi = {};
-  Y.yon = ['Maslahat', 'Yaratish', 'Aqlli qilish', 'Ishonchli ishlatish'];
+  Y.yon = ['Maslahat', 'Yaratish', 'Aqlli qilish', 'Ishonchli ishlatish', 'Mijoz topish'];
   Y.X = [
     { id: 'veb', slug: 'web', y: 1, nom: 'Web va mobil', gap: "Sayt, onlayn do'kon, iPhone va Android ilovalari.", uy: ['veb', 0], tel: ['mobil', 1], ich: [
       ["Onlayn do'kon", "Tanlash, to'lov va yetkazish bitta joyda.", ['ek', 'veb']],
@@ -25,6 +25,16 @@
       ["Eskisini yangilash", "Ortiqcha maydonlar ketadi, vazifa bitta ekranda tugaydi.", ['tur', 'uiux', 0]],
       ["Dizayn tizimi", "Hamma sahifa bir xil uslubda, yangisi tezroq yig'iladi.", ['ek', 'n-uslub']],
       ["Brending", "Sayt, ilova va ekranlar bitta uslubga keladi.", ['ek', 'h-dizayn']]] },
+    { id: 'marketing', y: 4, nom: 'Raqamli marketing', gap: "SMM, SEO va reklama: mijoz sizni internetda topadi va tanlaydi.", uy: ['tahlil', 0], ich: [
+      ["Instagram", "Sahifa, post, reels va storis bitta uslubda yuradi.", ['ek', 'n-mkt'], 'SMM'],
+      ["Facebook", "Sahifa, guruh va e'lonlar orqali doimiy muloqot.", ['ek', 'n-mkt']],
+      ["YouTube", "Kanal, uzun video va shorts g'oyadan chiqarishgacha tayyorlanadi.", ['ek', 'n-mkt']],
+      ["Telegram", "Kanal, guruh va bot orqali mijoz bilan to'g'ridan-to'g'ri aloqa.", ['ek', 'n-mkt']],
+      ["TikTok", "Qisqa va jonli videolar bilan yangi odamlarga chiqasiz.", ['ek', 'n-mkt']],
+      ["SEO", "Saytingizni Google va Yandex qidiruviga moslaymiz.", ['ek', 'n-mkt'], 'SEO va reklama'],
+      ["Xaritada ko'rinish", "Google va Yandex xaritada manzil, ish vaqti va fikrlar to'g'ri turadi.", ['ek', 'n-xarita']],
+      ["Target reklama", "E'lon aynan sizga mos odamlarga ko'rsatiladi.", ['ek', 'n-mkt']],
+      ["Kontent va video", "Matn, surat, dizayn va video bitta jamoada tayyorlanadi.", ['ek', 'h-dizayn']]] },
     { id: 'uy', slug: 'home-design', y: 1, nom: 'Uy dizayni', gap: "Xona, uy va hovli qurilishdan oldin 3D da ko'rinadi.", uy: ['uiux', 2], af: 'uy', ich: [
       ['Interyer', "Xona, mebel va ranglar ta'mirdan oldin ko'rinadi.", ['tur', 'uiux', 2]],
       ['Eksteryer', "Uyning tashqi ko'rinishi va materiallari.", ['tur', 'uiux', 3]],
