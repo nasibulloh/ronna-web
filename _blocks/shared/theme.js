@@ -9,7 +9,7 @@
   'use strict';
   if (window.RonnaTheme) return;
   var html = document.documentElement;
-  var KEY = 'ronna-theme:' + location.pathname.replace(/index\.html?$/, '');
+  var KEY = 'ronna-look:' + location.pathname.replace(/index\.html?$/, '');
   var native = html.getAttribute('data-theme') === 'light' ? 'light' : (html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   var ok = function (t) { return t === 'light' || t === 'dark'; };
   var saved = null, q = null;
