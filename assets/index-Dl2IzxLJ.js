@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/engine-BrSDZwlB.js","assets/three.module-j0Xygcxp.js","assets/preload-helper-C87s-9hO.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/engine-C4yNH6XY.js","assets/three.module-j0Xygcxp.js","assets/preload-helper-C87s-9hO.js"])))=>i.map(i=>d[i]);
 import{t as e}from"./preload-helper-C87s-9hO.js";var t=(e,t)=>()=>(t||(e((t={exports:{}}).exports,t,t.exports),e=null),t.exports);(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))t(e);new MutationObserver(e=>{for(let n of e)if(n.type===`childList`)for(let e of n.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&t(e)}).observe(document,{childList:!0,subtree:!0});function t(e){var t;if(e.ep)return;e.ep=!0;let n=(t={},e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t);fetch(e.href,n)}})();var n=`<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ronna-logo" viewBox="0 0 480 120"><rect x="0" y="0" width="12" height="120" fill="#E10014"/><g fill="currentColor"><path d="M21 0H58A34 34 0 0 1 58 68H21V46H58A12 12 0 0 0 58 22H21Z"/><path d="M50 60H76L104 120H76Z"/></g><g fill="none" stroke="currentColor" stroke-width="15"><circle cx="168" cy="78" r="34.5"/><path d="M235.5 120V36M235.5 69A25.5 25.5 0 0 1 286.5 69V120"/><path d="M319.5 120V36M319.5 69A25.5 25.5 0 0 1 370.5 69V120"/><circle cx="438" cy="78" r="34.5"/><path d="M472.5 36V120"/></g></symbol>
 </svg>
@@ -49,15 +49,20 @@ Error generating stack: `+e.message+`
 (function () {
   var C = window.RonnaCopy; if (!C) return;
 C.title = "Ronna: to'liq siklli IT kompaniya"; C.description = "Dasturiy ta'minot, biznes tizimlari, integratsiya, sun'iy intellekt, kiberxavfsizlik va DevOps. Maslahatdan qo'llab-quvvatlashgacha."; C.slogan = "Kelajak siz o'ylagandan yaqin.";   /* the motto: one place, change it here */
-  C.hero = [{ h: "Biznes uchun IT yechimlar.", s: "Ronna dasturiy mahsulotlarni loyihalaydi, ishlab chiqadi va qo'llab-quvvatlaydi." }, { h: "Biznesingizni o'rganamiz.", s: "Jarayonlar va yo'qotishlarni tahlil qilib, texnik topshiriq tayyorlaymiz." }, { h: "Yechimni yaratamiz.", s: "Mobil ilova, web-platforma, ERP va CRM, integratsiyalar va sun'iy intellekt." }, { h: C.slogan, s: '', cta: true }];
+  /* what stands under the big Ronna and changes every few seconds (owner, 2026-12-26). One place, change it here. A phone shows a phrase in two lines: keep each half under 23 letters */
+  C.offers = ["Kelajak bir qadam yaqin.", "Startapingizni hozirdan boshlang.", "Biznesingizni biz bilan avtomatlashtiring.", "G'oyangizdan tayyor mahsulot yaratamiz.", "Savdo va omborni birga boshqaring.", "Mijozlaringizga AI javob bersin.", "Mobil ilovangizni biz bilan yarating."];
+  var WORD = document.documentElement.dataset.opening === 'word';
+  C.hero = [{ h: "Biznes uchun IT yechimlar.", s: "Ronna dasturiy mahsulotlarni loyihalaydi, ishlab chiqadi va qo'llab-quvvatlaydi." }, { h: "Biznesingizni o'rganamiz.", s: "Jarayonlar va yo'qotishlarni tahlil qilib, texnik topshiriq tayyorlaymiz." }, { h: "Yechimni yaratamiz.", s: "Mobil ilova, web-platforma, ERP va CRM, integratsiyalar va sun'iy intellekt." }, { h: WORD ? C.offers[0] : C.slogan, s: '', cta: true }];
   var E = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var AR = ' <span class="rn-ar">→</span>';
   // two lines, broken near the middle; the second line carries Signal's accent
-  function lines(h, acc) {
-    var w = String(h).split(' '); if (w.length < 2) return '<span class="ln">' + E(h) + '</span>';
-    var best = 1, half = h.length / 2;
+  function halves(h) {
+    var w = String(h).split(' '), best = 1, half = h.length / 2; if (w.length < 2) return [h, ''];
     for (var i = 2; i < w.length; i++) if (Math.abs(w.slice(0, i).join(' ').length - half) < Math.abs(w.slice(0, best).join(' ').length - half)) best = i;
-    var a = w.slice(0, best).join(' '), b = w.slice(best).join(' ');
+    return [w.slice(0, best).join(' '), w.slice(best).join(' ')];
+  }
+  function lines(h, acc) {
+    var q = halves(h), a = q[0], b = q[1]; if (!b) return '<span class="ln">' + E(h) + '</span>';
     return '<span class="ln">' + E(a) + '</span><span class="ln' + (acc === 'dim' ? ' dim' : '') + '">' + (acc === 'em' ? '<em>' + E(b) + '</em>' : E(b)) + '</span>';
   }
   var ACC = ['em', 'dim', 'dim', ''];
@@ -69,6 +74,7 @@ C.title = "Ronna: to'liq siklli IT kompaniya"; C.description = "Dasturiy ta'mino
     st.querySelector('.sub').textContent = c.s;
     var cta = st.querySelector('[data-copy-cta]'); if (cta) cta.innerHTML = btns;
   });
+  if (WORD) { var bosh = document.querySelector('.s4 h2'); if (bosh) bosh.setAttribute('aria-level', '1'); window.RonnaOffers = C.offers.map(halves); }   // stars/block.js changes them
   document.title = 'Ronna';
   var md = document.querySelector('meta[name="description"]'); if (md) md.content = C.description;
   document.getElementById('story').setAttribute('aria-label', C.title);
@@ -77,10 +83,10 @@ C.title = "Ronna: to'liq siklli IT kompaniya"; C.description = "Dasturiy ta'mino
   var nb = document.querySelector('#nav .ntools .rn-btn'); if (nb) { nb.href = C.cta.main[1]; nb.innerHTML = E(C.cta.main[0]) + AR; }
 })();
 `},{code:`window.RonnaBelgi = { o: 6, sh: 1 };
-`},{src:`./_blocks/stars/block.js?v=3c2c08b1`},{src:`./_blocks/pages/scene-steps.js?v=895dcca6`},{code:`(() => {
+`},{src:`./_blocks/stars/block.js?v=de7afca4`},{src:`./_blocks/pages/scene-steps.js?v=8932292b`},{load:()=>e(()=>import(`./engine-C4yNH6XY.js`),__vite__mapDeps([0,1,2]))},{code:`(() => {
   const nav = document.getElementById('nav'), story = document.getElementById('story'), solid = () => nav.classList.toggle('solid', story.getBoundingClientRect().bottom < 20);
   addEventListener('scroll', solid, { passive: true }); document.addEventListener('ronna:theme', solid);
   const go = () => { RonnaBody.mount(document.getElementById('body'), { forma: 'yulduz', categories: 'deck', blockOpts: { list: RonnaXona.list(), step: 42 }, sticky: false }); RonnaYangi.qur(); if (window.RonnaChang) { RonnaChang.qur(document.getElementById('body')); } solid(); };
   if (window.RonnaBody) go(); else document.addEventListener('DOMContentLoaded', go);
 })();
-`},{src:`./_blocks/catalog/catalog.js?v=52b310b9`},{src:`./_blocks/screens/block.js?v=a413d792`},{src:`./_blocks/service-types/ui.js?v=bbee6057`},{src:`./_blocks/service-types/service-types.js?v=de59208b`},{src:`./_blocks/service-types/texts.js?v=d8cb6682`},{src:`./_blocks/service-types/home-scene.js?v=41da7aa7`},{src:`./_blocks/pages/services.js?v=85cd7e3b`},{src:`./_blocks/pages/heading-dust.js?v=809baf8a`},{src:`./_blocks/pages/color-mode.js?v=f1050e13`},{src:`./_blocks/pages/service-variants.js?v=6ff2074c`},{src:`./_blocks/service-rooms/block.js?v=318cd117`},{src:`./_blocks/pages/products.js?v=495aaad7`},{src:`./_blocks/pages/home.js?v=a899b867`},{src:`./_blocks/pages/footer.js?v=f770c9b3`},{src:`./_blocks/dust/grains.js?v=e56cf75f`},{src:`./_blocks/pages/extras.js?v=1e072e29`},{src:`./_ds/bundle.js?v=d80c8449`},{src:`./_blocks/body/body.js?v=bd0b3922`},{load:()=>e(()=>import(`./engine-BrSDZwlB.js`),__vite__mapDeps([0,1,2]))}];function b(){return c.jsx(d,{markup:n,steps:y})}(window.RonnaCss||Promise.resolve()).then(()=>v(c.jsx(b,{})));
+`},{src:`./_blocks/catalog/catalog.js?v=52b310b9`},{src:`./_blocks/screens/block.js?v=a413d792`},{src:`./_blocks/service-types/ui.js?v=bbee6057`},{src:`./_blocks/service-types/service-types.js?v=de59208b`},{src:`./_blocks/service-types/texts.js?v=d8cb6682`},{src:`./_blocks/service-types/home-scene.js?v=41da7aa7`},{src:`./_blocks/pages/services.js?v=85cd7e3b`},{src:`./_blocks/pages/heading-dust.js?v=809baf8a`},{src:`./_blocks/pages/color-mode.js?v=f1050e13`},{src:`./_blocks/pages/service-variants.js?v=6ff2074c`},{src:`./_blocks/service-rooms/block.js?v=318cd117`},{src:`./_blocks/pages/products.js?v=495aaad7`},{src:`./_blocks/pages/home.js?v=a899b867`},{src:`./_blocks/pages/footer.js?v=f770c9b3`},{src:`./_blocks/dust/grains.js?v=e56cf75f`},{src:`./_blocks/pages/extras.js?v=1e072e29`},{src:`./_ds/bundle.js?v=d80c8449`},{src:`./_blocks/body/body.js?v=bd0b3922`}];function b(){return c.jsx(d,{markup:n,steps:y})}(window.RonnaCss||Promise.resolve()).then(()=>v(c.jsx(b,{})));
