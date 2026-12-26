@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var el = document.getElementById('boot'), RM = matchMedia('(prefers-reduced-motion: reduce)').matches, w = null, chizildi = false, tugadi = false, B = window.RonnaBoot = { open: false, done: done }, OQ = false;
-  try { var tq = /[?&]theme=(light|dark)/.exec(location.search); OQ = (tq ? tq[1] : localStorage.getItem('ronna-theme:' + location.pathname.replace(/index\.html?$/, ''))) === 'light'; } catch (e) { }   // the visitor's own colour, as theme.js keeps it
+  try { var tq = /[?&]theme=(light|dark)/.exec(location.search); OQ = (tq ? tq[1] : localStorage.getItem('ronna-look:' + location.pathname.replace(/index\.html?$/, ''))) !== 'dark'; } catch (e) { }   // the visitor's own colour, as theme.js keeps it
   if (OQ) el.setAttribute('data-theme', 'light');
   /* the word opens the page by itself: only a plain ground until its first grains are drawn */
   if (document.documentElement.dataset.opening === 'word') { B.done = function () { if (tugadi) return; tugadi = true; B.open = true; el.classList.add('done'); setTimeout(function () { el.style.display = 'none'; }, 260); }; return; }

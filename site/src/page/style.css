@@ -359,3 +359,5 @@ html[data-opening=word] #story{height:100vh;height:100svh}html[data-opening=word
 html[data-opening=word] .s4 h2 .ln{white-space:nowrap}
 @media (orientation:portrait),(max-width:700px){html[data-opening=word] .s4 h2{font-size:clamp(26px,8.7vw,44px)}}
 @media (orientation:landscape) and (min-width:701px){html[data-opening=word] .s4 h2 .ln+.ln{margin-left:.14em}}
+/* the menu words start right after the logo (owner, 2026-12-26) */
+.nav .rn-nav__links{margin-right:auto;margin-left:18px}
