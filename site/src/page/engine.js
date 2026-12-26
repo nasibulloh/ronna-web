@@ -315,7 +315,7 @@ const yorug = () => document.documentElement.dataset.theme === 'light', rangla =
 
 /* the finished word is made of single grains of star dust, as fine as the stream of the first scene (owner, 2026-12-24); the threads bring it and fade.
    Its "o" is a body from space: 0 moon rim (own grains), 1 eclipse, 2 black hole, 3 ringed planet, 4 sun, 5 galaxy, 6 sunrise behind a planet */
-const BELGI = window.RonnaBelgi = window.RonnaBelgi || { o: 0, sh: 0 }; let dona = null, jism = null;
+const BELGI = window.RonnaBelgi = window.RonnaBelgi || { o: 0, sh: 0 }; let dona = null, jism = null, kun = null; const ustki = new THREE.Scene();
 if (SOZ) {
   const N = MOBILE ? 52000 : 120000, P = new Float32Array(N*3), Sd = new Float32Array(N*4), F = new Float32Array(N*2), gs = () => (rnd() + rnd() + rnd() - 1.5)*.82; let n = 0;
   while (n < N) { const x = rnd()*MW, y = rnd()*120, al = markMask.al(x, y); if (rnd() > al) continue; const far1 = rnd() < .07 ? 5.5 : .55, red = x < 13 ? 1 : 0, X = x + gs()*far1*(red ? .6 : 1), Y = y + gs()*far1;
@@ -372,6 +372,23 @@ if (SOZ) {
       }
       c = mix(c, min(c, vec3(1.1))*vec3(1., .2, .06), oq); gl_FragColor = vec4(c*o*(1. - smoothstep(2.6, 3.4, r)), 1.); }` }));
   jism.position.set((168 - MW/2)*MARK_S, -(78 - 60)*MARK_S, 0); jism.scale.setScalar(7*42*MARK_S); jism.renderOrder = 3; jism.visible = false; scene.add(jism);
+  /* the same planet for the light look (owner, 2026-12-26: "the o is smeared with red"): a ball of black dust, the sun coming up behind it. Drawn over the finished picture, because the ink pass can only make things darker */
+  kun = new THREE.Mesh(jism.geometry, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, premultipliedAlpha: true, uniforms: { t: { value: 0 }, o: { value: 0 }, px: { value: .02 } }, vertexShader: jism.material.vertexShader,
+    fragmentShader: `varying vec2 v; uniform float t, o, px;
+    float h(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); }
+    float dona(vec2 p, float zich){ float bo = 1.; for (int k = 0; k < 5; k++) { float f = float(k), cs = max(px*2.3, .017)*(1. + .16*f), b = .6 + f*1.13; vec2 q = mat2(cos(b), sin(b), -sin(b), cos(b))*p/cs + f*7.3, id = floor(q); float n = h(id + f*17.1); vec2 c = fract(q) - .5 - (vec2(h(id + 3.7), h(id + 9.1)) - .5)*.6; bo *= 1. - step(n, zich)*(1. - smoothstep(.3, .56, length(c))); } return 1. - bo; }
+    void ust(inout vec4 c, vec3 rang, float a){ a = clamp(a, 0., 1.); c = vec4(rang*a + c.rgb*(1. - a), a + c.a*(1. - a)); }
+    void main(){ vec2 p = v, S = vec2(cos(2.3), sin(2.3)); float R0 = .86, r = length(p), x = r - R0, w = dot(p/max(r, .001), S), k = smoothstep(-.75, .45, sin(t*.7)), kn = mix(.62, 1., k);
+      vec2 d = p - S*(R0 + mix(-.16, .03, k)); float l = length(d), yon = pow(max(0., .5 + .5*w), 4.), tash = smoothstep(-.012, .012, x); vec4 c = vec4(0.);
+      vec3 QZ = vec3(.88, .0, .08), OL = vec3(1., .36, .1), SR = vec3(1., .72, .3);
+      float nur = exp(-max(0., l - .12)*3.7)*kn; vec3 rg = mix(QZ, OL, smoothstep(.34, .8, nur)); 
+      ust(c, rg, (nur*.2 + nur*nur*.75)*tash); ust(c, rg, dona(p*1.25, max(0., nur - .07)*.66)*tash*.9);                                        // the glow: soft light first, dust in it
+      ust(c, mix(OL, SR, smoothstep(.26, .12, l)), (1. - smoothstep(.13, .3, l))*kn*tash); ust(c, vec3(1., .96, .86), (1. - smoothstep(.07, .15, l))*k*tash);   // the sun itself
+      float kich = smoothstep(.009, .014, px), z = sqrt(max(0., 1. - r*r/(R0*R0))), zich = mix(.22, .012, smoothstep(.4, .9 - .08*kich, z)) + (.56 + .2*kich)*(1. - smoothstep(.3 + .24*kich, .74 + .06*kich, z));   // small on a phone: a fuller ring
+      ust(c, vec3(.043, .04, .045), dona(p + 3., zich)*(1. - smoothstep(-.006, .02, x + (h(floor(p/.02)) - .5)*.03)));      // the ball
+      float chet = exp(-pow((x + .012)/(.014 + .042*yon), 2.)); ust(c, mix(QZ, mix(OL, SR, smoothstep(.75, 1., yon)), smoothstep(.3, .8, yon*kn)), chet*smoothstep(.04, .4, yon*(.5 + .5*kn)));   // its lit edge
+      gl_FragColor = c*o*(1. - smoothstep(2.4, 3.2, r)); }` }));
+  kun.position.copy(jism.position); kun.scale.copy(jism.scale); kun.frustumCulled = false; ustki.add(kun);
 }
 
 /* scroll (0..1) -> the original story time; the end holds on the finished R instead of blowing it apart */
@@ -414,7 +431,7 @@ function frame(now) {
   const tg = pin !== null ? +pin : cl((scrollY - top) / len); if (WORD && pin === null) at = RM ? .9 : wordAt(dt); else at = RM || pin !== null ? tg : at + (tg - at) * (1 - Math.exp(-dt * 6)); if (Math.abs(tg - at) < 1e-5) at = tg;
   const f = at, p = story2(f), U = ribbonMat.uniforms, R = sm(.72, .84, p); inten += ((WORD ? .34 * sm(.79, .86, p) : .34) - inten) * (1 - Math.exp(-dt * 2.4)); ribbons.visible = inten > .002;
   U.uTime.value = time; U.uP.value = p; let yarq = Math.exp(-Math.pow((f - .85) / .046, 2)); if (NUR && f > .85) yarq = Math.max(yarq, .66 + (RM ? 0 : .07 * Math.sin(now / 1150))); U.uIntensity.value = inten * (1 + (SOZ ? (far > 1 ? 4.6 : 2.7) : 1.0) * R + 2.2 * yarq); if (!RM) dustT += dt * (1 + band(p, .12, .24, .36, .46) * 16); dustMat.uniforms.uTime.value = dustT; singMat.uniforms.uTime.value = time; singMat.uniforms.uO.value = band(p, .14, .26, .4, .5) * 1.4; barMat.uniforms.o.value = sm(.825, .862, p) * (.55 + .8 * yarq); barMat.uniforms.t.value = time;
-  if (dona) { const J = jism.material.uniforms, d = dona.material.uniforms, on = sm(.745, .85, p); U.uKind.value = d.uKind.value = J.kind.value = BELGI.o; d.uP.value = p; d.uTime.value = J.t.value = time; d.uPx.value = DPR * q01 * cl(W_ / 1500 * .5 + .55) * (W_ > 1700 ? W_ / 1700 : 1); d.uI.value = (MOBILE ? .36 : .42) * (1 + .3 * yarq); dona.visible = p > .66; jism.visible = BELGI.o > 0 && on > .002; J.o.value = on * (.8 + .3 * yarq); }
+  if (dona) { const J = jism.material.uniforms, d = dona.material.uniforms, on = sm(.745, .85, p); U.uKind.value = d.uKind.value = J.kind.value = BELGI.o; d.uP.value = p; d.uTime.value = J.t.value = time; d.uPx.value = DPR * q01 * cl(W_ / 1500 * .5 + .55) * (W_ > 1700 ? W_ / 1700 : 1); d.uI.value = (MOBILE ? .36 : .42) * (1 + .3 * yarq); dona.visible = p > .66; jism.visible = BELGI.o > 0 && on > .002; const oqda = rang.uniforms.uOq.value, K = kun.material.uniforms; J.o.value = on * (.8 + .3 * yarq) * (1 - oqda); kun.visible = BELGI.o > 5.5 && on * oqda > .002; K.o.value = on * oqda; K.t.value = time; K.px.value = J.px.value; }
   bloom.strength = .56 + .5 * yarq + band(p, .2, .28, .38, .46) * .2 - R * (SOZ ? .34 : .22);
   const c = camAt(p), k = (1 + (far - 1) * (p > .12 && p < .46 ? 0 : 1)) * (SOZ && far > 1 ? 1 + .42 * sm(.62, .78, p) : 1); mS.lerp(mN, 1 - Math.exp(-dt * 4)); const par = RM ? 0 : 1 - band(p, .15, .25, .42, .5);
   camera.position.set(c[4] + (c[1] - c[4]) * k + mS.x * .45 * par, c[5] + (c[2] - c[5]) * k + mS.y * .3 * par, c[6] + (c[3] - c[6]) * k); const r = c[7] + Math.sin(time * .15) * .02; camera.up.set(Math.sin(r), Math.cos(r), 0); camera.lookAt(v.set(c[4], c[5], c[6])); camera.updateProjectionMatrix();
@@ -424,7 +441,7 @@ function frame(now) {
   LB.forEach((e, i) => { const o = band(p, .52 + i * .012, .56 + i * .012, .635, .665); e.style.opacity = o.toFixed(3); if (o > .003) { const x = MOBILE ? -4.5 : -3.4 + i * 1.5; v.set(x, (1.5 - i) * 1.45 + .33 + Math.sin(x * .2 + i * 1.3 + time * .45) * .2 + .48, -2).project(camera); e.style.transform = `translate(${Math.max(MOBILE ? 40 : 60, (v.x * .5 + .5) * W_).toFixed(1)}px,${((-v.y * .5 + .5) * H_ + (1 - o) * 14).toFixed(1)}px) translateY(-60%)`; } });
   { const u = rang.uniforms.uOq, q = +yorug(); u.value = RM || Math.abs(q - u.value) < .01 ? q : u.value + (q - u.value) * (1 - Math.exp(-dt * 9)); }
   bloom.strength *= 1 - .93 * rang.uniforms.uOq.value; if (jism) jism.material.uniforms.oq.value = rang.uniforms.uOq.value;   // no smoke round the ink; the sun is red there
-  composer.render(dt); words(f, now); if (window.RonnaYulduz) RonnaYulduz.frame(f, now, dt, W_ / 2, H_ / 2, 0); if (n++ === 1) bootDone();
+  composer.render(dt); if (kun && kun.visible) { renderer.autoClear = false; renderer.setRenderTarget(null); renderer.render(ustki, camera); renderer.autoClear = true; } words(f, now); if (window.RonnaYulduz) RonnaYulduz.frame(f, now, dt, W_ / 2, H_ / 2, 0); if (n++ === 1) bootDone();
   if (n > 60 && pin === null) { slow += ((raw > .024 ? 1 : 0) - slow) * .03; if (slow > .6 && n % 60 === 0 && q01 > .55) { q01 -= .15; size(); slow = 0; } }
 }
 size(); addEventListener('resize', size); document.addEventListener('ronna:body-ready', measure); if (document.fonts) document.fonts.ready.then(zones); requestAnimationFrame(frame); setTimeout(bootDone, 6000);
