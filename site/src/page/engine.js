@@ -376,7 +376,7 @@ if (SOZ) {
   kun = new THREE.Mesh(jism.geometry, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, premultipliedAlpha: true, uniforms: { t: { value: 0 }, o: { value: 0 }, px: { value: .02 } }, vertexShader: jism.material.vertexShader,
     fragmentShader: `varying vec2 v; uniform float t, o, px;
     float h(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x*p.y); }
-    float dona(vec2 p, float zich){ float bo = 1.; for (int k = 0; k < 5; k++) { float f = float(k), cs = max(px*2., .0125)*(1. + .16*f), b = .6 + f*1.13; vec2 q = mat2(cos(b), sin(b), -sin(b), cos(b))*p/cs + f*7.3, id = floor(q); float n = h(id + f*17.1); vec2 c = fract(q) - .5 - (vec2(h(id + 3.7), h(id + 9.1)) - .5)*.6; bo *= 1. - step(n, zich)*(1. - smoothstep(.3, .56, length(c))); } return 1. - bo; }
+    float dona(vec2 p, float zich){ float bo = 1.; for (int k = 0; k < 5; k++) { float f = float(k), cs = max(px*1.7, .0105)*(1. + .16*f), b = .6 + f*1.13; vec2 q = mat2(cos(b), sin(b), -sin(b), cos(b))*p/cs + f*7.3, id = floor(q); float n = h(id + f*17.1); vec2 c = fract(q) - .5 - (vec2(h(id + 3.7), h(id + 9.1)) - .5)*.6; bo *= 1. - step(n, zich)*(1. - smoothstep(.3, .56, length(c))); } return 1. - bo; }
     void ust(inout vec4 c, vec3 rang, float a){ a = clamp(a, 0., 1.); c = vec4(rang*a + c.rgb*(1. - a), a + c.a*(1. - a)); }
     void main(){ vec2 p = v, S = vec2(cos(2.3), sin(2.3)); float R0 = .86, r = length(p), x = r - R0, w = dot(p/max(r, .001), S), k = smoothstep(-.75, .45, sin(t*.7)), kn = mix(.62, 1., k);
       vec2 d = p - S*(R0 + mix(-.16, .03, k)); float l = length(d), yon = pow(max(0., .5 + .5*w), 4.), tash = smoothstep(-.012, .012, x); vec4 c = vec4(0.);
@@ -384,14 +384,14 @@ if (SOZ) {
       float nur = exp(-max(0., l - .12)*3.7)*kn; vec3 rg = mix(QZ, OL, smoothstep(.34, .8, nur)); 
       ust(c, rg, (nur*.2 + nur*nur*.75)*tash); ust(c, rg, dona(p*1.25, max(0., nur - .05)*.95)*tash*.9);                                        // the glow: soft light first, dust in it
       ust(c, mix(OL, SR, smoothstep(.26, .12, l)), (1. - smoothstep(.13, .3, l))*kn*tash); ust(c, vec3(1., .96, .86), (1. - smoothstep(.07, .15, l))*k*tash);   // the sun itself
-      float kich = smoothstep(.009, .014, px), z = sqrt(max(0., 1. - r*r/(R0*R0))), zich = mix(.34, .03, smoothstep(.4, .9 - .08*kich, z)) + (.6 + .2*kich)*(1. - smoothstep(.36 + .18*kich, .74 + .06*kich, z));   // small on a phone: a fuller ring
+      float kich = smoothstep(.009, .014, px), z = sqrt(max(0., 1. - r*r/(R0*R0))), zich = mix(.16, .02, smoothstep(.4, .9 - .08*kich, z)) + (.3 + .1*kich)*(1. - smoothstep(.36 + .18*kich, .74 + .06*kich, z));   // small on a phone: a fuller ring
       ust(c, vec3(.043, .04, .045), dona(p + 3., zich)*(1. - smoothstep(-.006, .02, x + (h(floor(p/.02)) - .5)*.03)));      // the ball
       float chet = exp(-pow((x + .012)/(.014 + .042*yon), 2.)); ust(c, mix(QZ, mix(OL, SR, smoothstep(.75, 1., yon)), smoothstep(.3, .8, yon*kn)), chet*smoothstep(.04, .4, yon*(.5 + .5*kn)));   // its lit edge
       gl_FragColor = c*o*(1. - smoothstep(2.4, 3.2, r)); }` }));
   kun.position.copy(jism.position); kun.scale.copy(jism.scale); kun.frustumCulled = false; ustki.add(kun);
   /* the letters of the light look (owner, 2026-12-26: "make the dust of the word like the other parts, it is blurred"): small even grains inside a clean edge, as in the signs of the services. The same path as the dark grains */
-  { const Q = MOBILE ? .66 : .25, pos = [], sd = [], fl = [], R = Math.random, ich = (x, y) => markMask.al(x, y) > .5;
-    for (let y = 0; y < 120; y += Q) for (let x = 0; x < MW; x += Q) { const X = x + (R() - .5)*Q*1.1, Y = y + (R() - .5)*Q*1.1; if (!ich(X, Y)) continue; const e = MOBILE ? 1.9 : 1.3, chet = !(ich(X - e, Y) && ich(X + e, Y) && ich(X, Y - e) && ich(X, Y + e)); if (!chet && R() < .16) continue;
+  { const VR = +(new URLSearchParams(location.search).get('v') || 1), Q = MOBILE ? .5 : .24, pos = [], sd = [], fl = [], R = Math.random, ich = (x, y) => markMask.al(x, y) > .5;
+    for (let y = 0; y < 120; y += Q) for (let x = 0; x < MW; x += Q) { const X = x + (R() - .5)*Q*1.1, Y = y + (R() - .5)*Q*1.1; if (!ich(X, Y)) continue; const e = MOBILE ? 1.9 : 1.3, chet = !(ich(X - e, Y) && ich(X + e, Y) && ich(X, Y - e) && ich(X, Y + e)); if (R() < (chet ? .12 : VR === 2 ? .36 : VR === 3 ? .08 : .2)) continue;
       pos.push((X - MW/2)*MARK_S, -(Y - 60)*MARK_S, 0); sd.push(R(), R(), R(), R()); fl.push(X < 13 ? 1 : 0, X > 122 && X < 214 ? 1 : 0); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('s', new THREE.Float32BufferAttribute(sd, 4)); g.setAttribute('f', new THREE.Float32BufferAttribute(fl, 2));
     harf = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { uP: { value: 0 }, uTime: { value: 0 }, uPx: { value: 1 }, uI: { value: 0 } },
@@ -400,9 +400,11 @@ if (SOZ) {
         vec3 a = vec3(mix(-15., 15., s.z), (1.5 - c)*1.45 + .33 + sin(s.z*6. + c*1.3 + uTime*.45)*.2 + (h - .5)*.8, -2.), p = mix(a, position, q);
         p += vec3(sin(s.w*40. + q*5.), cos(s.w*31. + q*4.), sin(s.x*25.))*sin(q*3.1416)*vec3(.5, .75, 1.2);
         p.xy += q*.005*vec2(sin(uTime*(.6 + s.x) + s.y*40.), cos(uTime*(.5 + s.w) + s.z*40.));
-        gl_Position = projectionMatrix*viewMatrix*vec4(p, 1.); gl_PointSize = max(1.7, (1.08 + .42*s.z)*uPx);
-        vC = f.x > .5 ? mix(vec3(.88, .0, .08), vec3(.7, .0, .06), step(.86, s.z)) : s.w > .94 ? vec3(.88, .0, .08) : vec3(.043, .04, .045);
-        vA = (.86 + .14*sin(uTime*(1.2 + 3.*s.x) + s.y*60.))*smoothstep(0., .35, q)*(1. - f.y); }`,
+        gl_Position = projectionMatrix*viewMatrix*vec4(p, 1.); gl_PointSize = max(1.3, (${ VR === 2 ? '.8' : '.95' } + .3*s.z)*uPx);
+        vC = f.x > .5 ? mix(vec3(.88, .0, .08), vec3(.7, .0, .06), step(.86, s.z)) : s.w > .95 ? vec3(.88, .0, .08) : s.w > .93 ? vec3(.8, .56, .16) : vec3(.012, .012, .016);
+        float ax = sin(position.x*1.5 + 1.3*sin(position.y*2.2 - uTime*1.5))*.5 + .5, bx = sin(position.y*2.6 - uTime*2.1 + 1.2*sin(position.x*1.2 + uTime*.7))*.5 + .5, al = smoothstep(.42, .95, ax*bx*1.25), uc = pow(.5 + .5*sin(uTime*(3. + 5.*s.x) + s.y*90.), 3.), ch = al*uc*step(s.z, .4);
+        vC = mix(vC, mix(vec3(.93, .3, .03), mix(vec3(.93, .6, .1), vec3(1., .86, .42), smoothstep(.55, 1., uc)), smoothstep(.1, .6, al*uc)), smoothstep(.12, .4, ch)); gl_PointSize *= 1. + .5*ch;   // sparks of gold fire run through
+        vA = (.95 + .05*sin(uTime*(1.2 + 3.*s.x) + s.y*60.))*smoothstep(0., .35, q)*(1. - f.y); }`,
       fragmentShader: `uniform float uI; varying vec3 vC; varying float vA; void main(){ float a = vA*uI*(1. - smoothstep(.34, .52, length(gl_PointCoord - .5))); if (a < .01) discard; gl_FragColor = vec4(vC, a); }` }));
     harf.frustumCulled = false; harf.renderOrder = -1; ustki.add(harf); }
 }
