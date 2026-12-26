@@ -353,3 +353,9 @@ form.tez .sw{font-size:16px}
 #story[data-theme=light] .lane{color:#0B0B0C}
 #story[data-theme=light] .lane::before{background:radial-gradient(closest-side,rgba(242,241,238,.94) 45%,rgba(242,241,238,.62) 70%,transparent)}
 #story[data-theme=light] .stage::after{background:linear-gradient(180deg,rgba(242,241,238,0),rgba(242,241,238,.94) 34%)}
+/* the page opens with the word alone: one screen, no scenes to scroll through */
+html[data-opening=word] #story{height:100vh;height:100svh}html[data-opening=word] :is(.s1,.s2,.s3){display:none}
+/* the offers under Ronna: the longest half fits a phone in one line */
+html[data-opening=word] .s4 h2 .ln{white-space:nowrap}
+@media (orientation:portrait),(max-width:700px){html[data-opening=word] .s4 h2{font-size:clamp(26px,8.7vw,44px)}}
+@media (orientation:landscape) and (min-width:701px){html[data-opening=word] .s4 h2 .ln+.ln{margin-left:.14em}}

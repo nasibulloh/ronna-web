@@ -31,15 +31,22 @@
   function word(el, cls, rot) { var s = document.createElement('span'); s.className = 'yz-t yz-off yz-' + cls; s.textContent = el.textContent; el.textContent = ''; el.appendChild(s); return { el: s, ln: el, cls: cls, rot: rot, st: 'hid', t: 0, i: 0, g: null }; }
   var CH = function (n, e) { if (window.RonnaChang && RonnaChang[n]) RonnaChang[n](e); };   // the settled word stays dust and glows
   function to(t, st) { t.st = st; t.t = 0; if (st === 'out' || st === 'hid') CH('och', t.el); if (st === 'in' || st === 'out') { t.g = grains(t); if (!t.g) { t.st = st === 'in' ? 'show' : 'hid'; } } if (t.st === 'show') { t.el.classList.remove('yz-off'); t.el.classList.remove('yz-go'); void t.el.offsetWidth; t.el.classList.add('yz-go'); } if (t.st === 'out') t.el.classList.add('yz-off'); if (t.st === 'hid') t.el.classList.add('yz-off'); }
+  /* ---- offers under the big Ronna: both halves leave as dust together, the next phrase gathers in their place (owner, 2026-12-26) ---- */
+  var OF = null, oi = 0;
+  function shares(S) { var n = 0, all = 0; S.forEach(function (t, j) { all += (OF ? OF[oi][j] : t.el.textContent).length; }); S.forEach(function (t, j) { t.f0 = n / all; n += (OF ? OF[oi][j] : t.el.textContent).length; t.f1 = n / all; }); }
+  function offers() {
+    var S = T.filter(function (t) { return t.sm; }); if (!OF || !S.length || !S.every(function (t) { return t.st === 'show' && t.t > 3.4; })) return;
+    oi = (oi + 1) % OF.length; S.forEach(function (t) { to(t, 'out'); }); shares(S);
+  }
   function stepWord(t, dt, on) {
     if (RM) { t.el.classList.toggle('yz-off', false); return; }
     t.t += dt;
-    if (!on) { if (t.st !== 'hid') { t.st = 'hid'; CH('och', t.el); t.el.classList.add('yz-off'); } return; }
+    if (!on) { if (t.st !== 'hid') { if (t.sm && OF) t.el.textContent = OF[oi][t.oj]; t.st = 'hid'; CH('och', t.el); t.el.classList.add('yz-off'); } return; }
     if (t.st === 'hid') { to(t, 'in'); return; }
     if (t.st === 'show') { if (t.t > 13 && !t.rot) { t.t = 0; t.el.classList.remove('yz-go'); void t.el.offsetWidth; t.el.classList.add('yz-go'); } if (t.rot && t.t > (t.i ? 5.6 : 7)) to(t, 'out'); return; }
     var sh = t.sm && t.st === 'in' ? (window.RonnaBelgi || {}).sh || 0 : 0, D = t.st === 'in' ? [2.1, 2.6, 2.9, 2.5, 2.6][sh] : 1.35, u = t.t / D, red = t.cls === 'r';
     if (t.st === 'in' && u > (sh ? .8 : .72) && t.el.classList.contains('yz-off')) { t.el.classList.remove('yz-off'); CH('yon', t.el); }
-    if (u >= 1) { if (t.st === 'in') to(t, 'show'); else { t.i = (t.i + 1) % ROT.length; t.el.textContent = ROT[t.i]; to(t, 'in'); } return; }
+    if (u >= 1) { if (t.st === 'in') to(t, 'show'); else if (t.sm) { t.el.textContent = OF[oi][t.oj]; to(t, 'hid'); } else { t.i = (t.i + 1) % ROT.length; t.el.textContent = ROT[t.i]; to(t, 'in'); } return; }
     x.globalCompositeOperation = LQ ? 'source-over' : 'lighter'; var G = t.g, kk = t.yur ? .5 : 1; if (!G) return;
     if (t.yur) { var q1 = t.el.getBoundingClientRect(), q0 = stage.getBoundingClientRect(); t.ox = q1.left - q0.left; t.oy = q1.top - q0.top; }   // the word drifts with its stream: the dust follows it
     for (var n = 0; n < G.length; n++) { var p = G[n], a, e, X, Y, al, r = (.75 + p[2] * 1.15) * (t.yur ? .85 : 1);
@@ -70,7 +77,7 @@
   }
   function frame(f, now, dt, cx, cy, sp) {
     if (!stage) return; var lq = document.documentElement.dataset.theme === 'light'; if (lq !== LQ) { LQ = lq; spr = sprite(); } nowS = now / 1000; x.setTransform(pr, 0, 0, pr, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H); var PH = W < 701 || W < H;
-    T.forEach(function (t) { var o = +t.ln.style.opacity || 0; stepWord(t, dt, o > (t.st === 'hid' ? (t.yur ? .3 : .72) : t.yur ? .01 : .12)); });
+    offers(); T.forEach(function (t) { var o = +t.ln.style.opacity || 0; stepWord(t, dt, o > (t.st === 'hid' ? (t.yur ? .3 : .72) : t.yur ? .01 : .12)); });
     if (PH) { cx = W / 2; cy = H * .29; }
     lab.forEach(function (l) { var d = l.a, on = gate ? gate(l.i < 4 ? 0 : 1) : f >= d[0] && f < d[1]; l.o += ((on ? 1 : 0) - l.o) * (1 - Math.exp(-dt * (on ? 6 : 8))); if (!on && l.o < .02) { l.t = -1; l.wait = false; l.o = 0; l.el.style.opacity = 0; l.el.classList.remove('on'); if (l.ch) { l.ch = 0; CH('och', l.el); } return; }
       if (l.t < 0 && !l.wait) { l.t = -.001 - (d[0] < 0 ? 1.3 : .1) - (l.i % 4) * .42; l.t -= 0; l.wait = true; } if (l.wait) { l.t += dt; if (l.t >= 0) l.wait = false; else { l.t = Math.min(l.t, -1e-4); return; } } else l.t += dt;
@@ -94,8 +101,9 @@
   }
   function init() {
     stage = document.getElementById('stage') || document.querySelector('#story .stage'); if (!stage) return; var GAL = !document.getElementById('stage'), de = document.documentElement; pos = GAL ? (de.dataset.variant === 'a' ? POS.gala : POS.gal) : POS[de.dataset.shakl] || null; cv = document.createElement('canvas'); LQ = de.dataset.theme === 'light'; cv.id = 'yz-cv'; cv.setAttribute('aria-hidden', 'true'); stage.appendChild(cv); x = cv.getContext('2d'); spr = sprite();
-    stage.querySelectorAll('.stg').forEach(function (st, i) { var h = st.querySelector('h1,h2'); if (!h) return; h.setAttribute('aria-label', h.textContent); h.querySelectorAll('.ln').forEach(function (ln, j, all) { var em = ln.querySelector('em'); T.push(word(em || ln, em ? 'r' : ln.classList.contains('dim') ? 'd' : 'w', i === 0 && j === all.length - 1)); T[T.length - 1].ln = ln; }); });
-    var S4 = document.documentElement.dataset.belgi === 'soz' ? T.filter(function (t) { return t.el.closest('.s4'); }) : [], jm = 0, yi = 0; S4.forEach(function (t) { t.sm = true; jm += t.el.textContent.length; }); S4.forEach(function (t) { t.f0 = yi / jm; yi += t.el.textContent.length; t.f1 = yi / jm; });
+    stage.querySelectorAll('.stg').forEach(function (st, i) { var h = st.querySelector('h1,h2'); if (!h) return; h.setAttribute('aria-label', [].map.call(h.querySelectorAll('.ln'), function (l) { return l.textContent; }).join(' ') || h.textContent); h.querySelectorAll('.ln').forEach(function (ln, j, all) { var em = ln.querySelector('em'); T.push(word(em || ln, em ? 'r' : ln.classList.contains('dim') ? 'd' : 'w', i === 0 && j === all.length - 1)); T[T.length - 1].ln = ln; }); });
+    var S4 = document.documentElement.dataset.belgi === 'soz' ? T.filter(function (t) { return t.el.closest('.s4'); }) : []; S4.forEach(function (t, j) { t.sm = true; t.oj = j; }); if (S4.length === 2 && window.RonnaOffers) OF = window.RonnaOffers; shares(S4);
+    if (OF && RM) setInterval(function () { if (document.hidden) return; oi = (oi + 1) % OF.length; S4.forEach(function (t, j) { t.el.textContent = OF[oi][j]; }); }, 7000);   // less motion asked: the words just change
     if (GAL) {   // Galaktika: its own engine moves the headlines; here only the first line changes word by word and the stars are born
       var p0 = document.getElementById('p0'), h1 = p0.querySelector('h1'), p1 = document.getElementById('p1'), hl = p1 && p1.querySelector('.hl'), em; h1.setAttribute('aria-label', h1.textContent); h1.innerHTML = '<span style="display:block">' + BOSH + '</span><em style="display:block;white-space:nowrap">' + ROT[0] + '</em>'; em = h1.querySelector('em'); T.push(word(em, 'r', true)); T[0].ln = p0;
       var num = function (e) { return e.style.opacity === '' ? 1 : +e.style.opacity; }; gate = function (k) { return k ? !!hl && p1.style.opacity !== '' && num(p1) * num(hl) > .4 : num(p0) > .5; };

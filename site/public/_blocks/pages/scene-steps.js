@@ -2,7 +2,7 @@
    Only inside #story; below it the page scrolls as usual. Reduced motion and ?p= keep the plain scroll. */
 (function () {
   'use strict';
-  var S = document.getElementById('story'); if (!S || matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]p=/.test(location.search)) return;
+  var S = document.getElementById('story'); if (!S || document.documentElement.dataset.opening === 'word' || matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]p=/.test(location.search)) return;
   var JOY = [0, .4, .6, .735, .9], MS = 950, raf = 0, yon = 0, oxiri = 0, kut = 0, oxW = 0, orta = 0, qol = 0, barmoq = false, tinch = 0, USHLA = { 2: 900 }, kelI = -1, kelT = 0, navbat = 0;   // USHLA: the scene of the four words stays just long enough to be read, under a second (owner: 2.5 s was too long)
   function chek() { var t = S.getBoundingClientRect().top + scrollY, h = S.offsetHeight; return JOY.map(function (j) { return Math.round(t + j * (h - innerHeight)); }).concat(Math.round(t + h)); }
   function ichida() { return S.getBoundingClientRect().bottom > 2; }

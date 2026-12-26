@@ -12,6 +12,7 @@ const MOBILE = matchMedia('(max-width: 760px)').matches || matchMedia('(pointer:
 const N_RIBBONS = MOBILE ? 200 : 440, SEGS = MOBILE ? 96 : 150, ATLAS = 2048, ROWS = 64, ROW_H = ATLAS / ROWS;
 const cl = x => x < 0 ? 0 : x > 1 ? 1 : x, ss = x => x * x * (3 - 2 * x), clamp01 = cl, sm = (a, b, x) => ss(cl((x - a) / (b - a)));
 const band = (x, a, b, c, d) => x < a || x > d ? 0 : x < b ? ss(cl((x - a) / (b - a))) : x <= c ? 1 : 1 - ss(cl((x - c) / (d - c)));
+const WORD = document.documentElement.dataset.opening === 'word';   // no stream, no scenes: the word gathers as soon as the page opens
 const CODE = ["buyurtma qabul qilindi", "to'lov tushdi", "hisobot tayyor", "mijozga javob yuborildi", "ombor qoldig'i yangilandi", "kuryer yo'lga chiqdi", "ariza ko'rib chiqildi", "shartnoma imzolandi", "xodimga vazifa berildi", "yangi mijoz qo'shildi", "navbat yangilandi", "chek yuborildi", "savolga javob topildi", "hujjat o'qildi", "tizim ishlayapti", "zaxira nusxa olindi", "eslatma yuborildi", "narx yangilandi", "bron tasdiqlandi", "dars jadvali tayyor"];
 const KW = new Set(['tayyor', 'tasdiqlandi', 'tushdi', 'ishlayapti', 'imzolandi', 'topildi']);
 function buildAtlas(){
@@ -224,8 +225,8 @@ let renderer; try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: 
 let q01 = 1; const DPR = Math.min(devicePixelRatio || 1, 1.5);
 renderer.setClearColor(0x000000, 1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, .1, 300);
-if (document.fonts) { await Promise.race([document.fonts.load('500 19px "JetBrains Mono"').catch(() => {}), new Promise(r => setTimeout(r, 1200))]); }
-const atlas = buildAtlas(); atlas.anisotropy = renderer.capabilities.getMaxAnisotropy(); const MARK = markMask();
+if (document.fonts && !WORD) { await Promise.race([document.fonts.load('500 19px "JetBrains Mono"').catch(() => {}), new Promise(r => setTimeout(r, 1200))]); }
+const atlas = WORD ? null : buildAtlas(); if (atlas) atlas.anisotropy = renderer.capabilities.getMaxAnisotropy(); const MARK = markMask();
 // logo data texture
 const logoData = new Float32Array(LOGO_SAMPLES*N_RIBBONS*4);
 
@@ -301,7 +302,7 @@ const singMat = new THREE.ShaderMaterial({
   transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending,
 });
 const sing = new THREE.Mesh(new THREE.PlaneGeometry(1,1), singMat);
-sing.position.set(0,0,-76); sing.scale.setScalar(26); scene.add(sing);
+sing.visible = !WORD; sing.position.set(0,0,-76); sing.scale.setScalar(26); scene.add(sing);
 
 
 // the finished stem: a soft bar of light behind its threads, and a breath of red around it
@@ -397,19 +398,21 @@ function words(f, now) { let zk = 0; if (!t0 || (window.RonnaBoot && !RonnaBoot.
 
 
 /* the four streams carry the four kinds of work */
-const LB = ["Sun'iy intellekt", 'ERP va CRM', 'Web va mobil', 'Kiberxavfsizlik'].map(t => { const e = document.createElement('div'); e.className = 'lane'; e.textContent = t; stage.appendChild(e); return e; });
+const LB = (WORD ? [] : ["Sun'iy intellekt", 'ERP va CRM', 'Web va mobil', 'Kiberxavfsizlik']).map(t => { const e = document.createElement('div'); e.className = 'lane'; e.textContent = t; stage.appendChild(e); return e; });
 /* the words gather from dust, as the headlines do (owner, 2026-12-24); place and arrival stay as they were */
 if (window.RonnaYulduz && RonnaYulduz.qosh) LB.forEach(e => RonnaYulduz.qosh(e));
 let W_ = 1, H_ = 1, top = 0, len = 1, far = 1;
 function measure() { top = story.getBoundingClientRect().top + scrollY; len = Math.max(1, story.offsetHeight - innerHeight); }
 function size() { const r = stage.getBoundingClientRect(); W_ = r.width; H_ = r.height; const asp = W_ / H_, pr = DPR * q01; camera.aspect = asp; camera.fov = asp < 1.6 ? Math.min(64, 2 * Math.atan(Math.tan(22.5 * Math.PI / 180) * 1.6 / asp) * 180 / Math.PI) : 45; far = asp < 1 ? Math.max(1, .75 / asp) : 1; renderer.setPixelRatio(pr); renderer.setSize(W_, H_, false); composer.setPixelRatio(pr); composer.setSize(W_, H_); measure(); zones(); }
+/* the word gathers by the clock: f runs from the scattered grains to the finished word */
+let born = 0; const wordAt = dt => { born += dt; const u = cl(born / 2.1); return .645 + .255 * (1 - Math.pow(1 - u, 1.7)); };
 let at = 0, last = 0, time = 0, dustT = 0, inten = 0, vis = true, mA = 0, n = 0, slow = 0; const mN = new THREE.Vector2(), mS = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 2), hit = new THREE.Vector3(), v = new THREE.Vector3();
 if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { mN.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); mA = 1; }, { passive: true });
 new IntersectionObserver(([e]) => { vis = e.isIntersecting; last = 0; }).observe(story);
 function frame(now) {
   requestAnimationFrame(frame); if (!vis || document.hidden) return; const raw = last ? (now - last) / 1000 : 1 / 60, dt = Math.min(.05, raw); last = now; if (!RM) time += dt;
-  const tg = pin !== null ? +pin : cl((scrollY - top) / len); at = RM || pin !== null ? tg : at + (tg - at) * (1 - Math.exp(-dt * 6)); if (Math.abs(tg - at) < 1e-5) at = tg;
-  const f = at, p = story2(f), U = ribbonMat.uniforms, R = sm(.72, .84, p); inten += (.34 - inten) * (1 - Math.exp(-dt * 2.4));
+  const tg = pin !== null ? +pin : cl((scrollY - top) / len); if (WORD && pin === null) at = RM ? .9 : wordAt(dt); else at = RM || pin !== null ? tg : at + (tg - at) * (1 - Math.exp(-dt * 6)); if (Math.abs(tg - at) < 1e-5) at = tg;
+  const f = at, p = story2(f), U = ribbonMat.uniforms, R = sm(.72, .84, p); inten += ((WORD ? .34 * sm(.79, .86, p) : .34) - inten) * (1 - Math.exp(-dt * 2.4)); ribbons.visible = inten > .002;
   U.uTime.value = time; U.uP.value = p; let yarq = Math.exp(-Math.pow((f - .85) / .046, 2)); if (NUR && f > .85) yarq = Math.max(yarq, .66 + (RM ? 0 : .07 * Math.sin(now / 1150))); U.uIntensity.value = inten * (1 + (SOZ ? (far > 1 ? 4.6 : 2.7) : 1.0) * R + 2.2 * yarq); if (!RM) dustT += dt * (1 + band(p, .12, .24, .36, .46) * 16); dustMat.uniforms.uTime.value = dustT; singMat.uniforms.uTime.value = time; singMat.uniforms.uO.value = band(p, .14, .26, .4, .5) * 1.4; barMat.uniforms.o.value = sm(.825, .862, p) * (.55 + .8 * yarq); barMat.uniforms.t.value = time;
   if (dona) { const J = jism.material.uniforms, d = dona.material.uniforms, on = sm(.745, .85, p); U.uKind.value = d.uKind.value = J.kind.value = BELGI.o; d.uP.value = p; d.uTime.value = J.t.value = time; d.uPx.value = DPR * q01 * cl(W_ / 1500 * .5 + .55) * (W_ > 1700 ? W_ / 1700 : 1); d.uI.value = (MOBILE ? .36 : .42) * (1 + .3 * yarq); dona.visible = p > .66; jism.visible = BELGI.o > 0 && on > .002; J.o.value = on * (.8 + .3 * yarq); }
   bloom.strength = .56 + .5 * yarq + band(p, .2, .28, .38, .46) * .2 - R * (SOZ ? .34 : .22);
@@ -427,4 +430,4 @@ function frame(now) {
 size(); addEventListener('resize', size); document.addEventListener('ronna:body-ready', measure); if (document.fonts) document.fonts.ready.then(zones); requestAnimationFrame(frame); setTimeout(bootDone, 6000);
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); vis = false; });
 window.__signal = () => ({ shakl: 'iplar', pos: +at.toFixed(3), quality: q01, gl: true });
-if (document.documentElement.dataset.xiz === '4') import('./signs.js');   // the signs of the services
+if (document.documentElement.dataset.xiz === '4') { if (WORD) setTimeout(() => import('./signs.js'), 1800); else import('./signs.js'); }   // the signs of the services

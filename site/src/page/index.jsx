@@ -11,6 +11,7 @@ const steps = [
   { code: logoOptions },
   { src: './_blocks/stars/block.js' },
   { src: './_blocks/pages/scene-steps.js' },
+  { load: () => import('./engine.js') },   // the word first, the rest of the page after it
   { code: mount },
   { src: './_blocks/catalog/catalog.js' },
   { src: './_blocks/screens/block.js' },
@@ -29,8 +30,7 @@ const steps = [
   { src: './_blocks/dust/grains.js' },
   { src: './_blocks/pages/extras.js' },
   { src: './_ds/bundle.js' },
-  { src: './_blocks/body/body.js' },
-  { load: () => import('./engine.js') }
+  { src: './_blocks/body/body.js' }
 ];
 
 export default function Home() {
