@@ -401,9 +401,7 @@ if (SOZ) {
         p += vec3(sin(s.w*40. + q*5.), cos(s.w*31. + q*4.), sin(s.x*25.))*sin(q*3.1416)*vec3(.5, .75, 1.2);
         p.xy += q*.005*vec2(sin(uTime*(.6 + s.x) + s.y*40.), cos(uTime*(.5 + s.w) + s.z*40.));
         gl_Position = projectionMatrix*viewMatrix*vec4(p, 1.); gl_PointSize = max(1.3, (${ VR === 2 ? '.8' : '.95' } + .3*s.z)*uPx);
-        vC = f.x > .5 ? mix(vec3(.88, .0, .08), vec3(.7, .0, .06), step(.86, s.z)) : s.w > .95 ? vec3(.88, .0, .08) : s.w > .93 ? vec3(.8, .56, .16) : vec3(.012, .012, .016);
-        float ax = sin(position.x*1.5 + 1.3*sin(position.y*2.2 - uTime*1.5))*.5 + .5, bx = sin(position.y*2.6 - uTime*2.1 + 1.2*sin(position.x*1.2 + uTime*.7))*.5 + .5, al = smoothstep(.42, .95, ax*bx*1.25), uc = pow(.5 + .5*sin(uTime*(3. + 5.*s.x) + s.y*90.), 3.), ch = al*uc*step(s.z, .4);
-        vC = mix(vC, mix(vec3(.93, .3, .03), mix(vec3(.93, .6, .1), vec3(1., .86, .42), smoothstep(.55, 1., uc)), smoothstep(.1, .6, al*uc)), smoothstep(.12, .4, ch)); gl_PointSize *= 1. + .5*ch;   // sparks of gold fire run through
+        vC = f.x > .5 ? mix(vec3(.88, .0, .08), vec3(.7, .0, .06), step(.86, s.z)) : s.w > .95 ? vec3(.88, .0, .08) : vec3(.012, .012, .016);
         vA = (.95 + .05*sin(uTime*(1.2 + 3.*s.x) + s.y*60.))*smoothstep(0., .35, q)*(1. - f.y); }`,
       fragmentShader: `uniform float uI; varying vec3 vC; varying float vA; void main(){ float a = vA*uI*(1. - smoothstep(.34, .52, length(gl_PointCoord - .5))); if (a < .01) discard; gl_FragColor = vec4(vC, a); }` }));
     harf.frustumCulled = false; harf.renderOrder = -1; ustki.add(harf); }
